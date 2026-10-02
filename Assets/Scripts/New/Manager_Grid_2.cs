@@ -93,6 +93,12 @@ public class Manager_Grid_2 : MonoBehaviour
             return;
 
         tiles.Remove(tile);
+
+        foreach (Tile targetTile in tiles)
+        {
+            targetTile.RemoveNeighbour(tile);
+        }
+
         Destroy(tile.gameObject);
     }
 

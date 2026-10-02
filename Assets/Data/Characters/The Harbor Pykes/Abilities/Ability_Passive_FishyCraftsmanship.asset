@@ -14,14 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Name: 'Passive: Fishy Craftsmanship'
   HasDescription: 1
-  Description: 'The weapon is destroyed when reaching 50 HP.
+  Description: 'The weapon is destroyed when reaching 30 HP.
 
     The weapon is instantly
     destroyed when taking Light Damage aimed at the weapon. (Tier 3)'
-  HasOutcomes: 0
-  Outcome1: 
-  Outcome2: 
-  Outcome3: 
   HasOutcome1: 0
   Outcome1Roll: 0
   Outcome1Description: 

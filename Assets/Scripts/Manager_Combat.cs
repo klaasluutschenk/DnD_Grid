@@ -1,8 +1,9 @@
-using UnityEngine;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEditor;
+using UnityEngine;
 
 public class Manager_Combat : MonoBehaviour
 {
@@ -92,6 +93,9 @@ public class Manager_Combat : MonoBehaviour
         }
 
         defaultCombatEncounter.WorldEntities = combatEncounterEntities;
+
+        EditorUtility.SetDirty(defaultCombatEncounter);
+        AssetDatabase.SaveAssetIfDirty(defaultCombatEncounter);
     }
 
     public void LoadCombatPrep()

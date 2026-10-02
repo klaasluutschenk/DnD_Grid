@@ -249,7 +249,7 @@ public class Character_World : World_Entity
             return;
 
         image_Initiative.color = character_Initative.InitativeColor;
-        SetColor(character_Initative.InitativeColor);
+        //SetColor(character_Initative.InitativeColor);
     }
 
     private void SetColor(Color color)

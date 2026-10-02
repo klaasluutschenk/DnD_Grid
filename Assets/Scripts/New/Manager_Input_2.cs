@@ -505,11 +505,13 @@ public class Manager_Input_2 : MonoBehaviour
     {
         if (characterToSpawn == null)
         {
+            // return 1
             return;
         }
 
         if (tile.HasWorldEntity)
         {
+            // return 2
             return;
         }
 

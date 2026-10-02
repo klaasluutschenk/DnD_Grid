@@ -144,5 +144,35 @@ public class Tile : MonoBehaviour
             neighbours.Add(leftNeighbour);
     }
 
+    public void RemoveNeighbour(Tile tile)
+    {
+        if (neighbours.Contains(tile))
+        {
+            neighbours.Remove(tile);
+        }
+
+        if (upNeighbour == tile)
+        {
+            upNeighbour = null;
+        }
+
+        if (rightNeighbour == tile)
+        {
+            rightNeighbour = null;
+        }
+
+        if (downNeighbour == tile)
+        {
+            downNeighbour = null;
+        }
+
+        if (leftNeighbour == tile)
+        {
+            leftNeighbour = null;
+        }
+
+    }
+
+
     #endregion
 }

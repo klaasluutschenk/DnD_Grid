@@ -31,8 +31,6 @@ MonoBehaviour:
   Armor: 12
   Barier: 0
   Movement: 8
-  Perception: 0
-  Dodge: 0
   Bleed: 0
   Blinded: 0
   Burn: 0
@@ -41,9 +39,5 @@ MonoBehaviour:
   Slowed: 0
   Stun: 0
   Venom: 0
-  Abilities:
-  - {fileID: 11400000, guid: 22a6c565f69b74f4e89f890e11ee4274, type: 2}
-  - {fileID: 11400000, guid: 14e5de3228cb1584c838c532dd2970eb, type: 2}
-  - {fileID: 11400000, guid: b11c612ff1d87a94ebf293895af5e3f4, type: 2}
-  - {fileID: 11400000, guid: d43ce020f0cc31b4980b21f87aa0373d, type: 2}
+  Abilities: []
   HasShip: 0

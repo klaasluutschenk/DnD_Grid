@@ -7,6 +7,7 @@ public class Manager_Camera : MonoBehaviour
     public static Manager_Camera Instance;
 
     [SerializeField] private Transform cameraObject = default;
+    [SerializeField] private Camera camera2 = default;
 
     [SerializeField] private float minZoom = default;
     [SerializeField] private float maxZoom = default;
@@ -64,10 +65,10 @@ public class Manager_Camera : MonoBehaviour
 
     private void Zooming()
     {
-        float currentZoom = Camera.main.orthographicSize;
+        float currentZoom = camera2.orthographicSize;
         currentZoom += Input.GetAxis("Mouse ScrollWheel") * -sensitivity;
         currentZoom = Mathf.Clamp(currentZoom, minZoom, maxZoom);
-        Camera.main.orthographicSize = currentZoom;
+        camera2.orthographicSize = currentZoom;
 
         currentZoomPercentage = currentZoom / maxZoom;
     }

@@ -30,9 +30,7 @@ MonoBehaviour:
   HealthPoints: 22
   Armor: 0
   Barier: 0
-  Movement: 7
-  Perception: 0
-  Dodge: 0
+  Movement: 9
   Bleed: 0
   Blinded: 0
   Burn: 0
