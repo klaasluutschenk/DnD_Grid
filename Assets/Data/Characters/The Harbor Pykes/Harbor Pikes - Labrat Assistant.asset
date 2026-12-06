@@ -40,6 +40,6 @@ MonoBehaviour:
   Stun: 0
   Venom: 0
   Abilities:
-  - {fileID: 11400000, guid: 33210b84575faab4cb76ab11607be82d, type: 2}
-  - {fileID: 11400000, guid: a1b51e2c17081ca4a8535b357b4088b7, type: 2}
+  - {fileID: 11400000, guid: 0f4d8447fe36c3840aee49ba41e28d7b, type: 2}
+  - {fileID: 11400000, guid: 01508a1f20b59b348afd0be42f9f42e9, type: 2}
   HasShip: 0

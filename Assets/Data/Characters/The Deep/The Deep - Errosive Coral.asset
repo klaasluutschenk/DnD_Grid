@@ -15,9 +15,12 @@ MonoBehaviour:
   Name: Errosive Coral
   Description: Corrupts everything it touches, turning it to coral reef.
   Sprite: {fileID: 21300000, guid: 7d80cd888ea64f34790e9b868942ed33, type: 3}
+  EntitySize: 1
   IsPlayer: 0
   CustomInitiative: 0
   IsMinion: 1
+  IsBig: 0
+  IsGiant: 0
   IsPlayerTeam: 0
   InitativeColor: {r: 0, g: 0, b: 0, a: 0}
   CombatPrepColor: {r: 0.9137255, g: 0.5467394, b: 0, a: 1}
@@ -28,8 +31,6 @@ MonoBehaviour:
   Armor: 0
   Barier: 0
   Movement: 9
-  Perception: 0
-  Dodge: 0
   Bleed: 0
   Blinded: 0
   Burn: 0
@@ -41,3 +42,4 @@ MonoBehaviour:
   Abilities:
   - {fileID: 11400000, guid: 95c93d29d5b83954da03bf25776e810d, type: 2}
   - {fileID: 11400000, guid: ffdcd767f98468b41b6d121e9f182900, type: 2}
+  HasShip: 0

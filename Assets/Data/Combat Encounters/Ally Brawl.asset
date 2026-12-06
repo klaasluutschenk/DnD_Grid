@@ -1,0 +1,94 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bd122d5571122a449e233422e04d423, type: 3}
+  m_Name: Ally Brawl
+  m_EditorClassIdentifier: 
+  Background: {fileID: 21300000, guid: fefd94fd241e5434781b8447434bc927, type: 3}
+  DynamicBackground: {fileID: 0}
+  defaultDynamicBackgroundSpeed: {x: 0, y: 0}
+  BackgroundSizeModifier: 1
+  PhysicsObject: {fileID: 3826081070071633804, guid: ea9b5898f3eadb04d82acbc909869c2b, type: 3}
+  FogObject: {fileID: 0}
+  Characters:
+  - Character: {fileID: 11400000, guid: a0eea5edb6a0a3c4c8ecbf7cc2cc5152, type: 2}
+    Position: {x: -2.5, y: -0.5, z: -1}
+  - Character: {fileID: 11400000, guid: 78924a4ec5a8f35439ce0c486585f7de, type: 2}
+    Position: {x: -1.5, y: -1.5, z: -1}
+  - Character: {fileID: 11400000, guid: 5fab61e35e607c04c8506098f353b618, type: 2}
+    Position: {x: -0.5, y: -0.5, z: -1}
+  - Character: {fileID: 11400000, guid: b8540cd62c000dd48b8283c3bbb3b5d3, type: 2}
+    Position: {x: 0.5, y: -1.5, z: -1}
+  - Character: {fileID: 11400000, guid: f0d24f83ac641f44c8aea0afa5070d28, type: 2}
+    Position: {x: -2.5, y: 3.5, z: -1}
+  - Character: {fileID: 11400000, guid: f0d24f83ac641f44c8aea0afa5070d28, type: 2}
+    Position: {x: 8.5, y: 2.5, z: -1}
+  - Character: {fileID: 11400000, guid: f0d24f83ac641f44c8aea0afa5070d28, type: 2}
+    Position: {x: -9.5, y: -3.5, z: -1}
+  - Character: {fileID: 11400000, guid: b03012b313be3384c8a414798936b1f5, type: 2}
+    Position: {x: -9.5, y: -0.5, z: -1}
+  - Character: {fileID: 11400000, guid: b03012b313be3384c8a414798936b1f5, type: 2}
+    Position: {x: -6.5, y: 2.5, z: -1}
+  - Character: {fileID: 11400000, guid: b03012b313be3384c8a414798936b1f5, type: 2}
+    Position: {x: 9.5, y: 0.5, z: -1}
+  - Character: {fileID: 11400000, guid: febca0f2244f9d045999a753e5f654f0, type: 2}
+    Position: {x: 3.5, y: 3.5, z: -1}
+  - Character: {fileID: 11400000, guid: febca0f2244f9d045999a753e5f654f0, type: 2}
+    Position: {x: -6.5, y: -4.5, z: -1}
+  - Character: {fileID: 11400000, guid: 5eaf7a77c0fc1284f98c059a56a3c511, type: 2}
+    Position: {x: -7.5, y: -1.5, z: -1}
+  - Character: {fileID: 11400000, guid: 5eaf7a77c0fc1284f98c059a56a3c511, type: 2}
+    Position: {x: 5.5, y: 4.5, z: -1}
+  - Character: {fileID: 11400000, guid: 5eaf7a77c0fc1284f98c059a56a3c511, type: 2}
+    Position: {x: 4.5, y: 1.5, z: -1}
+  - Character: {fileID: 11400000, guid: 5eaf7a77c0fc1284f98c059a56a3c511, type: 2}
+    Position: {x: 7.5, y: -1.5, z: -1}
+  - Character: {fileID: 11400000, guid: 5eaf7a77c0fc1284f98c059a56a3c511, type: 2}
+    Position: {x: -5.5, y: 5.5, z: -1}
+  - Character: {fileID: 11400000, guid: 5eaf7a77c0fc1284f98c059a56a3c511, type: 2}
+    Position: {x: -10.5, y: 1.5, z: -1}
+  - Character: {fileID: 11400000, guid: 5eaf7a77c0fc1284f98c059a56a3c511, type: 2}
+    Position: {x: -6.5, y: 0.5, z: -1}
+  - Character: {fileID: 11400000, guid: 5eaf7a77c0fc1284f98c059a56a3c511, type: 2}
+    Position: {x: -3.5, y: -4.5, z: -1}
+  - Character: {fileID: 11400000, guid: 5eaf7a77c0fc1284f98c059a56a3c511, type: 2}
+    Position: {x: 4.5, y: -3.5, z: -1}
+  - Character: {fileID: 11400000, guid: 5eaf7a77c0fc1284f98c059a56a3c511, type: 2}
+    Position: {x: -1.5, y: 5.5, z: -1}
+  - Character: {fileID: 11400000, guid: e8908f8e1389c284c9309f79743dd59a, type: 2}
+    Position: {x: 1.5, y: 3.5, z: -1}
+  - Character: {fileID: 11400000, guid: 4756f52a9ef9bee40ada5b34e93b7468, type: 2}
+    Position: {x: 1.5, y: -3.5, z: -1}
+  - Character: {fileID: 11400000, guid: e8908f8e1389c284c9309f79743dd59a, type: 2}
+    Position: {x: -7.5, y: -3.5, z: -1}
+  - Character: {fileID: 11400000, guid: 9d72a8bb0c04809418d55ae265ede0ba, type: 2}
+    Position: {x: -1.5, y: -3.5, z: -1}
+  - Character: {fileID: 11400000, guid: 9d72a8bb0c04809418d55ae265ede0ba, type: 2}
+    Position: {x: 4.5, y: -0.5, z: -1}
+  - Character: {fileID: 11400000, guid: 9d72a8bb0c04809418d55ae265ede0ba, type: 2}
+    Position: {x: 3.5, y: 5.5, z: -1}
+  - Character: {fileID: 11400000, guid: 9d72a8bb0c04809418d55ae265ede0ba, type: 2}
+    Position: {x: 9.5, y: 3.5, z: -1}
+  - Character: {fileID: 11400000, guid: 9d72a8bb0c04809418d55ae265ede0ba, type: 2}
+    Position: {x: -11.5, y: -3.5, z: -1}
+  - Character: {fileID: 11400000, guid: 9d72a8bb0c04809418d55ae265ede0ba, type: 2}
+    Position: {x: -10.5, y: 4.5, z: -1}
+  - Character: {fileID: 11400000, guid: 9d72a8bb0c04809418d55ae265ede0ba, type: 2}
+    Position: {x: 11.5, y: -2.5, z: -1}
+  - Character: {fileID: 11400000, guid: 9d72a8bb0c04809418d55ae265ede0ba, type: 2}
+    Position: {x: 6.5, y: -5.5, z: -1}
+  SpawnableCharacters:
+  - {fileID: 11400000, guid: 521c70e756b99b44eb79a2b482a460df, type: 2}
+  - {fileID: 11400000, guid: a0eea5edb6a0a3c4c8ecbf7cc2cc5152, type: 2}
+  - {fileID: 11400000, guid: 78924a4ec5a8f35439ce0c486585f7de, type: 2}
+  - {fileID: 11400000, guid: 5fab61e35e607c04c8506098f353b618, type: 2}
+  - {fileID: 11400000, guid: b8540cd62c000dd48b8283c3bbb3b5d3, type: 2}
+  WorldEntities: []

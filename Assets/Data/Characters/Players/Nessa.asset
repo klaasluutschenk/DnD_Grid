@@ -27,7 +27,7 @@ MonoBehaviour:
   HasNoInitiative: 0
   initiative: 0
   AdditionalInitiatives: 
-  HealthPoints: 12
+  HealthPoints: 14
   Armor: 4
   Barier: 0
   Movement: 6

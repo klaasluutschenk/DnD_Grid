@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Name: '"Red" Scully'
   Description: 
-  Sprite: {fileID: 0}
+  Sprite: {fileID: 21300000, guid: 4a479f56e61c78f4fbf5e31d070bdf71, type: 3}
   EntitySize: 4
   IsPlayer: 1
   CustomInitiative: 1

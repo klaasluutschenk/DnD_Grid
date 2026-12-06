@@ -223,7 +223,7 @@ public class Character_World : World_Entity
         if (!Burning.StatActive)
             return;
 
-        Damage(Burning.StatValue);
+        Damage(Burning.StatValue, true, false);
     }
 
     private void HandleVenom()
@@ -231,7 +231,7 @@ public class Character_World : World_Entity
         if (!Poisoned.StatActive)
             return;
 
-        Damage(Poisoned.StatValue);
+        Damage(Poisoned.StatValue, true, true);
     }
 
     private void HandleBleed()
@@ -239,7 +239,7 @@ public class Character_World : World_Entity
         if (!Bleeding.StatActive)
             return;
 
-        Damage(Bleeding.StatValue);
+        Damage(Bleeding.StatValue, true, true);
         ApplyBleed(false);
     }
 
@@ -249,7 +249,7 @@ public class Character_World : World_Entity
             return;
 
         image_Initiative.color = character_Initative.InitativeColor;
-        //SetColor(character_Initative.InitativeColor);
+        SetColor(character_Initative.InitativeColor);
     }
 
     private void SetColor(Color color)

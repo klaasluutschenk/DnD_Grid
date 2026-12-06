@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Name: Sigurd Aeressoker
   Description: 
-  Sprite: {fileID: 0}
+  Sprite: {fileID: 21300000, guid: a2da3ceb75af31c458b854c5fe9c8d41, type: 3}
   EntitySize: 4
   IsPlayer: 1
   CustomInitiative: 1
@@ -27,12 +27,10 @@ MonoBehaviour:
   HasNoInitiative: 0
   initiative: 0
   AdditionalInitiatives: 
-  HealthPoints: 26
+  HealthPoints: 22
   Armor: 12
   Barier: 0
   Movement: 6
-  Perception: 0
-  Dodge: 0
   Bleed: 0
   Blinded: 0
   Burn: 0

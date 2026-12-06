@@ -341,6 +341,16 @@ public class Manager_Input_2 : MonoBehaviour
         {
             SwitchInput(InputState.TrueDamage);
         }
+
+        if (Input.GetKeyDown(KeyCode.P))
+        {
+            SwitchInput(InputState.SpellPierce);
+        }
+
+        if (Input.GetKeyDown(KeyCode.O))
+        {
+            SwitchInput(InputState.ArmorPierce);
+        }
     }
 
     private bool IsInEffectinputState()
@@ -378,6 +388,10 @@ public class Manager_Input_2 : MonoBehaviour
             case InputState.TrueDamage:
                 return true;
             case InputState.CustomImage:
+                return true;
+            case InputState.SpellPierce:
+                return true;
+            case InputState.ArmorPierce:
                 return true;
             default:
                 return false;
@@ -430,6 +444,14 @@ public class Manager_Input_2 : MonoBehaviour
             case InputState.TrueDamage:
                 int trueDamageValue = Input.GetKey(KeyCode.LeftControl) ? 5 : 1;
                 character_World.Damage(trueDamageValue, true, true);
+                break;
+            case InputState.SpellPierce:
+                int SpellPierceDamageValue = Input.GetKey(KeyCode.LeftControl) ? 5 : 1;
+                character_World.Damage(SpellPierceDamageValue, true, false);
+                break;
+            case InputState.ArmorPierce:
+                int ArmorPierceDamageValue = Input.GetKey(KeyCode.LeftControl) ? 5 : 1;
+                character_World.Damage(ArmorPierceDamageValue, false, true);
                 break;
             default:
                 break;
@@ -624,5 +646,7 @@ public enum InputState
     Initiative = 11,
     Spawning = 12,
     TrueDamage = 13,
-    CustomImage = 14
+    CustomImage = 14,
+    SpellPierce = 15,
+    ArmorPierce = 16,
 }

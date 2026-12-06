@@ -28,11 +28,9 @@ MonoBehaviour:
   initiative: 0
   AdditionalInitiatives: 
   HealthPoints: 15
-  Armor: 12
+  Armor: 13
   Barier: 0
   Movement: 6
-  Perception: 0
-  Dodge: 0
   Bleed: 0
   Blinded: 0
   Burn: 0

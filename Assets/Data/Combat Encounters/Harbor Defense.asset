@@ -1,0 +1,197 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bd122d5571122a449e233422e04d423, type: 3}
+  m_Name: Harbor Defense
+  m_EditorClassIdentifier: 
+  Background: {fileID: 21300000, guid: 709064fbe0b899f4dbc9444d0511a093, type: 3}
+  DynamicBackground: {fileID: 2800000, guid: 52372741748977f418f4ab52a1ea3c7f, type: 3}
+  defaultDynamicBackgroundSpeed: {x: 0.001, y: 0.005}
+  BackgroundSizeModifier: 1
+  PhysicsObject: {fileID: 8635298483197016791, guid: 6f179c01a61a5674790acc8fb91861fb, type: 3}
+  FogObject: {fileID: 7528100948614626043, guid: 363d692e27aae944da371ca700d5d064, type: 3}
+  Characters:
+  - Character: {fileID: 11400000, guid: 6c2fc1158bcedee48a5628e90cc30ce7, type: 2}
+    Position: {x: -21.5, y: -5.5, z: -1}
+  - Character: {fileID: 11400000, guid: d8f6cbf62666967438a24728419f40e3, type: 2}
+    Position: {x: -22.5, y: -3.5, z: -1}
+  - Character: {fileID: 11400000, guid: 5112be58e98fb1049b26199bc05ac2bb, type: 2}
+    Position: {x: -21.5, y: -2.5, z: -1}
+  - Character: {fileID: 11400000, guid: 769aaabf426fd034b9d95cd5221c889f, type: 2}
+    Position: {x: -20.5, y: -7.5, z: -1}
+  - Character: {fileID: 11400000, guid: 91434a0ceea543148808024bc4bc4364, type: 2}
+    Position: {x: -16.5, y: -1.5, z: -1}
+  - Character: {fileID: 11400000, guid: 91434a0ceea543148808024bc4bc4364, type: 2}
+    Position: {x: -16.5, y: -6.5, z: -1}
+  - Character: {fileID: 11400000, guid: 91434a0ceea543148808024bc4bc4364, type: 2}
+    Position: {x: -24.5, y: 0.5, z: -1}
+  - Character: {fileID: 11400000, guid: 91434a0ceea543148808024bc4bc4364, type: 2}
+    Position: {x: -22.5, y: 1.5, z: -1}
+  - Character: {fileID: 11400000, guid: 91434a0ceea543148808024bc4bc4364, type: 2}
+    Position: {x: -21.5, y: 2.5, z: -1}
+  - Character: {fileID: 11400000, guid: 7bf03f26dbd53844487e1f4f3a88a3d7, type: 2}
+    Position: {x: -19.5, y: -2.5, z: -1}
+  - Character: {fileID: 11400000, guid: 7bf03f26dbd53844487e1f4f3a88a3d7, type: 2}
+    Position: {x: -19.5, y: -5.5, z: -1}
+  - Character: {fileID: 11400000, guid: 7bf03f26dbd53844487e1f4f3a88a3d7, type: 2}
+    Position: {x: -20.5, y: -3.5, z: -1}
+  - Character: {fileID: 11400000, guid: 7bf03f26dbd53844487e1f4f3a88a3d7, type: 2}
+    Position: {x: -19.5, y: -0.5, z: -1}
+  - Character: {fileID: 11400000, guid: 7bf03f26dbd53844487e1f4f3a88a3d7, type: 2}
+    Position: {x: -23.5, y: -2.5, z: -1}
+  - Character: {fileID: 11400000, guid: 7bf03f26dbd53844487e1f4f3a88a3d7, type: 2}
+    Position: {x: -23.5, y: -6.5, z: -1}
+  - Character: {fileID: 11400000, guid: 7bf03f26dbd53844487e1f4f3a88a3d7, type: 2}
+    Position: {x: -22.5, y: -7.5, z: -1}
+  - Character: {fileID: 11400000, guid: 7bf03f26dbd53844487e1f4f3a88a3d7, type: 2}
+    Position: {x: -23.5, y: -4.5, z: -1}
+  - Character: {fileID: 11400000, guid: 7bf03f26dbd53844487e1f4f3a88a3d7, type: 2}
+    Position: {x: -21.5, y: -1.5, z: -1}
+  - Character: {fileID: 11400000, guid: 7bf03f26dbd53844487e1f4f3a88a3d7, type: 2}
+    Position: {x: -20.5, y: -1.5, z: -1}
+  - Character: {fileID: 11400000, guid: 7bf03f26dbd53844487e1f4f3a88a3d7, type: 2}
+    Position: {x: -20.5, y: -5.5, z: -1}
+  - Character: {fileID: 11400000, guid: 7bf03f26dbd53844487e1f4f3a88a3d7, type: 2}
+    Position: {x: -20.5, y: -8.5, z: -1}
+  - Character: {fileID: 11400000, guid: f94a16415a1fe0743a6f369e43258fc1, type: 2}
+    Position: {x: -0.5, y: -1.5, z: -1}
+  - Character: {fileID: 11400000, guid: f94a16415a1fe0743a6f369e43258fc1, type: 2}
+    Position: {x: -0.5, y: -6.5, z: -1}
+  - Character: {fileID: 11400000, guid: f94a16415a1fe0743a6f369e43258fc1, type: 2}
+    Position: {x: 12.5, y: 1.5, z: -1}
+  - Character: {fileID: 11400000, guid: f94a16415a1fe0743a6f369e43258fc1, type: 2}
+    Position: {x: 17.5, y: -7.5, z: -1}
+  - Character: {fileID: 11400000, guid: f94a16415a1fe0743a6f369e43258fc1, type: 2}
+    Position: {x: 17.5, y: 4.5, z: -1}
+  - Character: {fileID: 11400000, guid: f94a16415a1fe0743a6f369e43258fc1, type: 2}
+    Position: {x: 5.5, y: -11.5, z: -1}
+  - Character: {fileID: 11400000, guid: 9d72a8bb0c04809418d55ae265ede0ba, type: 2}
+    Position: {x: 1.5, y: -5.5, z: -1}
+  - Character: {fileID: 11400000, guid: 9d72a8bb0c04809418d55ae265ede0ba, type: 2}
+    Position: {x: 1.5, y: -0.5, z: -1}
+  - Character: {fileID: 11400000, guid: 9d72a8bb0c04809418d55ae265ede0ba, type: 2}
+    Position: {x: 13.5, y: -1.5, z: -1}
+  - Character: {fileID: 11400000, guid: 9d72a8bb0c04809418d55ae265ede0ba, type: 2}
+    Position: {x: 13.5, y: -9.5, z: -1}
+  - Character: {fileID: 11400000, guid: 9d72a8bb0c04809418d55ae265ede0ba, type: 2}
+    Position: {x: -7.5, y: -2.5, z: -1}
+  - Character: {fileID: 11400000, guid: 9d72a8bb0c04809418d55ae265ede0ba, type: 2}
+    Position: {x: -7.5, y: -4.5, z: -1}
+  - Character: {fileID: 11400000, guid: 9d72a8bb0c04809418d55ae265ede0ba, type: 2}
+    Position: {x: -8.5, y: -6.5, z: -1}
+  - Character: {fileID: 11400000, guid: 9d72a8bb0c04809418d55ae265ede0ba, type: 2}
+    Position: {x: -17.5, y: 11.5, z: -1}
+  - Character: {fileID: 11400000, guid: 9d72a8bb0c04809418d55ae265ede0ba, type: 2}
+    Position: {x: -17.5, y: 9.5, z: -1}
+  - Character: {fileID: 11400000, guid: 9d72a8bb0c04809418d55ae265ede0ba, type: 2}
+    Position: {x: -18.5, y: 10.5, z: -1}
+  - Character: {fileID: 11400000, guid: 5eaf7a77c0fc1284f98c059a56a3c511, type: 2}
+    Position: {x: -19.5, y: 9.5, z: -1}
+  - Character: {fileID: 11400000, guid: 8583f9065839dca49bbf447b98ec02b4, type: 2}
+    Position: {x: -19.5, y: 11.5, z: -1}
+  - Character: {fileID: 11400000, guid: 8583f9065839dca49bbf447b98ec02b4, type: 2}
+    Position: {x: -1.5, y: -3.5, z: -1}
+  - Character: {fileID: 11400000, guid: 8583f9065839dca49bbf447b98ec02b4, type: 2}
+    Position: {x: -1.5, y: -4.5, z: -1}
+  - Character: {fileID: 11400000, guid: 8583f9065839dca49bbf447b98ec02b4, type: 2}
+    Position: {x: 10.5, y: -0.5, z: -1}
+  - Character: {fileID: 11400000, guid: 8583f9065839dca49bbf447b98ec02b4, type: 2}
+    Position: {x: 9.5, y: -7.5, z: -1}
+  - Character: {fileID: 11400000, guid: e8908f8e1389c284c9309f79743dd59a, type: 2}
+    Position: {x: 6.5, y: 1.5, z: -1}
+  - Character: {fileID: 11400000, guid: 9564cb9f6a2009e4789378496b233981, type: 2}
+    Position: {x: 19.5, y: -3.5, z: -1}
+  - Character: {fileID: 11400000, guid: e8908f8e1389c284c9309f79743dd59a, type: 2}
+    Position: {x: 8.5, y: 2.5, z: -1}
+  - Character: {fileID: 11400000, guid: 5eaf7a77c0fc1284f98c059a56a3c511, type: 2}
+    Position: {x: 6.5, y: -4.5, z: -1}
+  - Character: {fileID: 11400000, guid: 5eaf7a77c0fc1284f98c059a56a3c511, type: 2}
+    Position: {x: 7.5, y: -0.5, z: -1}
+  - Character: {fileID: 11400000, guid: 5eaf7a77c0fc1284f98c059a56a3c511, type: 2}
+    Position: {x: 4.5, y: 2.5, z: -1}
+  - Character: {fileID: 11400000, guid: 6a7e1a52c36e6a1419a91c180218505d, type: 2}
+    Position: {x: 14.5, y: -7.5, z: -1}
+  - Character: {fileID: 11400000, guid: 6a7e1a52c36e6a1419a91c180218505d, type: 2}
+    Position: {x: 8.5, y: -2.5, z: -1}
+  - Character: {fileID: 11400000, guid: 6a7e1a52c36e6a1419a91c180218505d, type: 2}
+    Position: {x: 9.5, y: 0.5, z: -1}
+  - Character: {fileID: 11400000, guid: 6a7e1a52c36e6a1419a91c180218505d, type: 2}
+    Position: {x: 9.5, y: 3.5, z: -1}
+  - Character: {fileID: 11400000, guid: 6a7e1a52c36e6a1419a91c180218505d, type: 2}
+    Position: {x: 4.5, y: -6.5, z: -1}
+  - Character: {fileID: 11400000, guid: 66bd5bdf563ef7048bd7d623aba31302, type: 2}
+    Position: {x: 7.5, y: -6.5, z: -1}
+  - Character: {fileID: 11400000, guid: 66bd5bdf563ef7048bd7d623aba31302, type: 2}
+    Position: {x: 8.5, y: -5.5, z: -1}
+  - Character: {fileID: 11400000, guid: 66bd5bdf563ef7048bd7d623aba31302, type: 2}
+    Position: {x: 8.5, y: -6.5, z: -1}
+  - Character: {fileID: 11400000, guid: 66bd5bdf563ef7048bd7d623aba31302, type: 2}
+    Position: {x: 15.5, y: -1.5, z: -1}
+  - Character: {fileID: 11400000, guid: 66bd5bdf563ef7048bd7d623aba31302, type: 2}
+    Position: {x: 15.5, y: -2.5, z: -1}
+  - Character: {fileID: 11400000, guid: 66bd5bdf563ef7048bd7d623aba31302, type: 2}
+    Position: {x: 16.5, y: -2.5, z: -1}
+  - Character: {fileID: 11400000, guid: 66bd5bdf563ef7048bd7d623aba31302, type: 2}
+    Position: {x: -1.5, y: -2.5, z: -1}
+  - Character: {fileID: 11400000, guid: 66bd5bdf563ef7048bd7d623aba31302, type: 2}
+    Position: {x: -1.5, y: -5.5, z: -1}
+  - Character: {fileID: 11400000, guid: 66bd5bdf563ef7048bd7d623aba31302, type: 2}
+    Position: {x: 3.5, y: 4.5, z: -1}
+  - Character: {fileID: 11400000, guid: 66bd5bdf563ef7048bd7d623aba31302, type: 2}
+    Position: {x: 2.5, y: 4.5, z: -1}
+  - Character: {fileID: 11400000, guid: 5eaf7a77c0fc1284f98c059a56a3c511, type: 2}
+    Position: {x: 6.5, y: -9.5, z: -1}
+  - Character: {fileID: 11400000, guid: 5eaf7a77c0fc1284f98c059a56a3c511, type: 2}
+    Position: {x: 10.5, y: -4.5, z: -1}
+  - Character: {fileID: 11400000, guid: febca0f2244f9d045999a753e5f654f0, type: 2}
+    Position: {x: -0.5, y: -5.5, z: -1}
+  - Character: {fileID: 11400000, guid: febca0f2244f9d045999a753e5f654f0, type: 2}
+    Position: {x: -0.5, y: -2.5, z: -1}
+  - Character: {fileID: 11400000, guid: febca0f2244f9d045999a753e5f654f0, type: 2}
+    Position: {x: 5.5, y: -1.5, z: -1}
+  - Character: {fileID: 11400000, guid: febca0f2244f9d045999a753e5f654f0, type: 2}
+    Position: {x: 19.5, y: -5.5, z: -1}
+  - Character: {fileID: 11400000, guid: febca0f2244f9d045999a753e5f654f0, type: 2}
+    Position: {x: 17.5, y: -4.5, z: -1}
+  - Character: {fileID: 11400000, guid: febca0f2244f9d045999a753e5f654f0, type: 2}
+    Position: {x: 12.5, y: -0.5, z: -1}
+  - Character: {fileID: 11400000, guid: febca0f2244f9d045999a753e5f654f0, type: 2}
+    Position: {x: -20.5, y: 9.5, z: -1}
+  - Character: {fileID: 11400000, guid: 8583f9065839dca49bbf447b98ec02b4, type: 2}
+    Position: {x: 5.5, y: 4.5, z: -1}
+  - Character: {fileID: 11400000, guid: 5eaf7a77c0fc1284f98c059a56a3c511, type: 2}
+    Position: {x: -18.5, y: 8.5, z: -1}
+  - Character: {fileID: 11400000, guid: 5eaf7a77c0fc1284f98c059a56a3c511, type: 2}
+    Position: {x: -17.5, y: 6.5, z: -1}
+  - Character: {fileID: 11400000, guid: 1bc8ef3514bf3194fa9809904cdcea60, type: 2}
+    Position: {x: -15.5, y: 10.5, z: -1}
+  - Character: {fileID: 11400000, guid: 1bc8ef3514bf3194fa9809904cdcea60, type: 2}
+    Position: {x: -9.5, y: 1.5, z: -1}
+  - Character: {fileID: 11400000, guid: 1bc8ef3514bf3194fa9809904cdcea60, type: 2}
+    Position: {x: -5.5, y: 2.5, z: -1}
+  - Character: {fileID: 11400000, guid: 1bc8ef3514bf3194fa9809904cdcea60, type: 2}
+    Position: {x: -9.5, y: -8.5, z: -1}
+  - Character: {fileID: 11400000, guid: 1bc8ef3514bf3194fa9809904cdcea60, type: 2}
+    Position: {x: -4.5, y: -10.5, z: -1}
+  SpawnableCharacters:
+  - {fileID: 11400000, guid: 6c2fc1158bcedee48a5628e90cc30ce7, type: 2}
+  - {fileID: 11400000, guid: d8f6cbf62666967438a24728419f40e3, type: 2}
+  - {fileID: 11400000, guid: 5112be58e98fb1049b26199bc05ac2bb, type: 2}
+  - {fileID: 11400000, guid: 769aaabf426fd034b9d95cd5221c889f, type: 2}
+  - {fileID: 11400000, guid: 521c70e756b99b44eb79a2b482a460df, type: 2}
+  - {fileID: 11400000, guid: 7bf03f26dbd53844487e1f4f3a88a3d7, type: 2}
+  - {fileID: 11400000, guid: 91434a0ceea543148808024bc4bc4364, type: 2}
+  - {fileID: 11400000, guid: 5eaf7a77c0fc1284f98c059a56a3c511, type: 2}
+  - {fileID: 11400000, guid: febca0f2244f9d045999a753e5f654f0, type: 2}
+  - {fileID: 11400000, guid: 8583f9065839dca49bbf447b98ec02b4, type: 2}
+  - {fileID: 11400000, guid: e8908f8e1389c284c9309f79743dd59a, type: 2}
+  - {fileID: 11400000, guid: 1bc8ef3514bf3194fa9809904cdcea60, type: 2}
+  WorldEntities: []

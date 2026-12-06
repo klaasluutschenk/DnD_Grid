@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 337912f8cb171484faa653a854864cf7, type: 3}
   m_Name: Harbor Pikes - Doctor Mastram
   m_EditorClassIdentifier: 
-  Name: Doctor Mastram
+  Name: Doctor Medipar
   Description: Lead Apothicary of the Harbor Pikes
   Sprite: {fileID: 21300000, guid: 7d80cd888ea64f34790e9b868942ed33, type: 3}
   EntitySize: 0

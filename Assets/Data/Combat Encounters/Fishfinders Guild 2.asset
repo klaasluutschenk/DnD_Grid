@@ -1,0 +1,139 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bd122d5571122a449e233422e04d423, type: 3}
+  m_Name: Fishfinders Guild 2
+  m_EditorClassIdentifier: 
+  Background: {fileID: 21300000, guid: 92336a5e171f82440abb8803b3cccc1f, type: 3}
+  DynamicBackground: {fileID: 2800000, guid: 52372741748977f418f4ab52a1ea3c7f, type: 3}
+  defaultDynamicBackgroundSpeed: {x: 0.005, y: 0.002}
+  BackgroundSizeModifier: 1
+  PhysicsObject: {fileID: 3826081070071633804, guid: f1e60ea117607dc498a7692e6389202d, type: 3}
+  FogObject: {fileID: 7528100948614626043, guid: 363d692e27aae944da371ca700d5d064, type: 3}
+  Characters:
+  - Character: {fileID: 11400000, guid: 6c2fc1158bcedee48a5628e90cc30ce7, type: 2}
+    Position: {x: -1.5, y: -2.5, z: -1}
+  - Character: {fileID: 11400000, guid: 890fccb95387f5c4e99112ca6da6a721, type: 2}
+    Position: {x: -0.5, y: -1.5, z: -1}
+  - Character: {fileID: 11400000, guid: 5112be58e98fb1049b26199bc05ac2bb, type: 2}
+    Position: {x: 0.5, y: -2.5, z: -1}
+  - Character: {fileID: 11400000, guid: 769aaabf426fd034b9d95cd5221c889f, type: 2}
+    Position: {x: -0.5, y: -3.5, z: -1}
+  - Character: {fileID: 11400000, guid: 5eaf7a77c0fc1284f98c059a56a3c511, type: 2}
+    Position: {x: -6.5, y: 3.5, z: -1}
+  - Character: {fileID: 11400000, guid: 5eaf7a77c0fc1284f98c059a56a3c511, type: 2}
+    Position: {x: -8.5, y: 3.5, z: -1}
+  - Character: {fileID: 11400000, guid: 5eaf7a77c0fc1284f98c059a56a3c511, type: 2}
+    Position: {x: 11.5, y: 2.5, z: -1}
+  - Character: {fileID: 11400000, guid: e8908f8e1389c284c9309f79743dd59a, type: 2}
+    Position: {x: 8.5, y: 1.5, z: -1}
+  - Character: {fileID: 11400000, guid: e8908f8e1389c284c9309f79743dd59a, type: 2}
+    Position: {x: -7.5, y: 0.5, z: -1}
+  - Character: {fileID: 11400000, guid: 5eaf7a77c0fc1284f98c059a56a3c511, type: 2}
+    Position: {x: -8.5, y: 4.5, z: -1}
+  - Character: {fileID: 11400000, guid: 5eaf7a77c0fc1284f98c059a56a3c511, type: 2}
+    Position: {x: -4.5, y: 2.5, z: -1}
+  - Character: {fileID: 11400000, guid: bcf53c24ff5c50b428b591b5996d8b2e, type: 2}
+    Position: {x: -3.5, y: 4.5, z: -1}
+  - Character: {fileID: 11400000, guid: bcf53c24ff5c50b428b591b5996d8b2e, type: 2}
+    Position: {x: 6.5, y: 2.5, z: -1}
+  - Character: {fileID: 11400000, guid: bcf53c24ff5c50b428b591b5996d8b2e, type: 2}
+    Position: {x: 10.5, y: 3.5, z: -1}
+  - Character: {fileID: 11400000, guid: bcf53c24ff5c50b428b591b5996d8b2e, type: 2}
+    Position: {x: 8.5, y: 5.5, z: -1}
+  - Character: {fileID: 11400000, guid: bcf53c24ff5c50b428b591b5996d8b2e, type: 2}
+    Position: {x: -11.5, y: 2.5, z: -1}
+  - Character: {fileID: 11400000, guid: 416885813fe533f499afff3b65382090, type: 2}
+    Position: {x: 1.5, y: 2.5, z: -1}
+  - Character: {fileID: 11400000, guid: 416885813fe533f499afff3b65382090, type: 2}
+    Position: {x: 12.5, y: 3.5, z: -1}
+  - Character: {fileID: 11400000, guid: 416885813fe533f499afff3b65382090, type: 2}
+    Position: {x: 4.5, y: 2.5, z: -1}
+  - Character: {fileID: 11400000, guid: 6dfd839361d0ad64ca9e18dd617d440d, type: 2}
+    Position: {x: -2.5, y: 7.5, z: -1}
+  - Character: {fileID: 11400000, guid: 6dfd839361d0ad64ca9e18dd617d440d, type: 2}
+    Position: {x: -11.5, y: 4.5, z: -1}
+  - Character: {fileID: 11400000, guid: 6dfd839361d0ad64ca9e18dd617d440d, type: 2}
+    Position: {x: 12.5, y: 2.5, z: -1}
+  - Character: {fileID: 11400000, guid: 6dfd839361d0ad64ca9e18dd617d440d, type: 2}
+    Position: {x: -1.5, y: 3.5, z: -1}
+  - Character: {fileID: 11400000, guid: 6dfd839361d0ad64ca9e18dd617d440d, type: 2}
+    Position: {x: -11.5, y: 6.5, z: -1}
+  - Character: {fileID: 11400000, guid: e759cbfa0a40ee8449ab949a3ebcdb72, type: 2}
+    Position: {x: -12.5, y: 9.5, z: -1}
+  - Character: {fileID: 11400000, guid: e759cbfa0a40ee8449ab949a3ebcdb72, type: 2}
+    Position: {x: -6.5, y: 7.5, z: -1}
+  - Character: {fileID: 11400000, guid: e759cbfa0a40ee8449ab949a3ebcdb72, type: 2}
+    Position: {x: 8.5, y: 7.5, z: -1}
+  - Character: {fileID: 11400000, guid: 5eaf7a77c0fc1284f98c059a56a3c511, type: 2}
+    Position: {x: -9.5, y: 7.5, z: -1}
+  - Character: {fileID: 11400000, guid: 5eaf7a77c0fc1284f98c059a56a3c511, type: 2}
+    Position: {x: 13.5, y: 1.5, z: -1}
+  - Character: {fileID: 11400000, guid: 9d72a8bb0c04809418d55ae265ede0ba, type: 2}
+    Position: {x: 9.5, y: -0.5, z: -1}
+  - Character: {fileID: 11400000, guid: febca0f2244f9d045999a753e5f654f0, type: 2}
+    Position: {x: 9.5, y: 1.5, z: -1}
+  - Character: {fileID: 11400000, guid: febca0f2244f9d045999a753e5f654f0, type: 2}
+    Position: {x: -3.5, y: 6.5, z: -1}
+  - Character: {fileID: 11400000, guid: febca0f2244f9d045999a753e5f654f0, type: 2}
+    Position: {x: -1.5, y: 2.5, z: -1}
+  - Character: {fileID: 11400000, guid: 9d72a8bb0c04809418d55ae265ede0ba, type: 2}
+    Position: {x: 5.5, y: 2.5, z: -1}
+  - Character: {fileID: 11400000, guid: 9d72a8bb0c04809418d55ae265ede0ba, type: 2}
+    Position: {x: -2.5, y: 3.5, z: -1}
+  - Character: {fileID: 11400000, guid: 9d72a8bb0c04809418d55ae265ede0ba, type: 2}
+    Position: {x: -4.5, y: 6.5, z: -1}
+  - Character: {fileID: 11400000, guid: febca0f2244f9d045999a753e5f654f0, type: 2}
+    Position: {x: 10.5, y: -0.5, z: -1}
+  - Character: {fileID: 11400000, guid: febca0f2244f9d045999a753e5f654f0, type: 2}
+    Position: {x: 6.5, y: 3.5, z: -1}
+  - Character: {fileID: 11400000, guid: febca0f2244f9d045999a753e5f654f0, type: 2}
+    Position: {x: 3.5, y: 1.5, z: -1}
+  - Character: {fileID: 11400000, guid: febca0f2244f9d045999a753e5f654f0, type: 2}
+    Position: {x: -9.5, y: 1.5, z: -1}
+  - Character: {fileID: 11400000, guid: 66bd5bdf563ef7048bd7d623aba31302, type: 2}
+    Position: {x: 9.5, y: 2.5, z: -1}
+  - Character: {fileID: 11400000, guid: 9bb74d0532add3b4586ae7cbab364116, type: 2}
+    Position: {x: -0.5, y: -2.5, z: -1}
+  - Character: {fileID: 11400000, guid: 363da5fd90f157d479a40582d390e723, type: 2}
+    Position: {x: -10.5, y: -6.5, z: -1}
+  - Character: {fileID: 11400000, guid: 363da5fd90f157d479a40582d390e723, type: 2}
+    Position: {x: -0.5, y: -6.5, z: -1}
+  - Character: {fileID: 11400000, guid: 363da5fd90f157d479a40582d390e723, type: 2}
+    Position: {x: 9.5, y: -6.5, z: -1}
+  - Character: {fileID: 11400000, guid: 66bd5bdf563ef7048bd7d623aba31302, type: 2}
+    Position: {x: -5.5, y: 4.5, z: -1}
+  - Character: {fileID: 11400000, guid: 66bd5bdf563ef7048bd7d623aba31302, type: 2}
+    Position: {x: 8.5, y: 3.5, z: -1}
+  - Character: {fileID: 11400000, guid: 66bd5bdf563ef7048bd7d623aba31302, type: 2}
+    Position: {x: 7.5, y: 2.5, z: -1}
+  - Character: {fileID: 11400000, guid: 66bd5bdf563ef7048bd7d623aba31302, type: 2}
+    Position: {x: 9.5, y: 3.5, z: -1}
+  - Character: {fileID: 11400000, guid: 66bd5bdf563ef7048bd7d623aba31302, type: 2}
+    Position: {x: 9.5, y: 5.5, z: -1}
+  - Character: {fileID: 11400000, guid: 66bd5bdf563ef7048bd7d623aba31302, type: 2}
+    Position: {x: 0.5, y: 1.5, z: -1}
+  - Character: {fileID: 11400000, guid: 66bd5bdf563ef7048bd7d623aba31302, type: 2}
+    Position: {x: -1.5, y: 4.5, z: -1}
+  SpawnableCharacters:
+  - {fileID: 11400000, guid: 521c70e756b99b44eb79a2b482a460df, type: 2}
+  - {fileID: 11400000, guid: 6c2fc1158bcedee48a5628e90cc30ce7, type: 2}
+  - {fileID: 11400000, guid: 890fccb95387f5c4e99112ca6da6a721, type: 2}
+  - {fileID: 11400000, guid: 5112be58e98fb1049b26199bc05ac2bb, type: 2}
+  - {fileID: 11400000, guid: 769aaabf426fd034b9d95cd5221c889f, type: 2}
+  - {fileID: 11400000, guid: 5eaf7a77c0fc1284f98c059a56a3c511, type: 2}
+  - {fileID: 11400000, guid: 9d72a8bb0c04809418d55ae265ede0ba, type: 2}
+  - {fileID: 11400000, guid: e8908f8e1389c284c9309f79743dd59a, type: 2}
+  - {fileID: 11400000, guid: bcf53c24ff5c50b428b591b5996d8b2e, type: 2}
+  - {fileID: 11400000, guid: 6dfd839361d0ad64ca9e18dd617d440d, type: 2}
+  - {fileID: 11400000, guid: 416885813fe533f499afff3b65382090, type: 2}
+  - {fileID: 11400000, guid: 363da5fd90f157d479a40582d390e723, type: 2}
+  WorldEntities: []

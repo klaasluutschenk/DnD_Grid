@@ -25,14 +25,12 @@ MonoBehaviour:
   InitativeColor: {r: 0, g: 0, b: 0, a: 0}
   CombatPrepColor: {r: 0, g: 0, b: 0, a: 0}
   HasNoInitiative: 0
-  initiative: 10
+  initiative: 1
   AdditionalInitiatives: 
   HealthPoints: 6
   Armor: 6
   Barier: 0
   Movement: 4
-  Perception: 0
-  Dodge: 0
   Bleed: 0
   Blinded: 0
   Burn: 0

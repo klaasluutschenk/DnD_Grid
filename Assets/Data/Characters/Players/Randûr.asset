@@ -31,8 +31,6 @@ MonoBehaviour:
   Armor: 4
   Barier: 0
   Movement: 6
-  Perception: 0
-  Dodge: 0
   Bleed: 0
   Blinded: 0
   Burn: 0

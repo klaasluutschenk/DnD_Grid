@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Bridge Fight
   m_EditorClassIdentifier: 
   Background: {fileID: 21300000, guid: 75e7dc95bd8a44f4ebb0c77c6b456cd9, type: 3}
-  DynamicBackground: {fileID: 2800000, guid: 52372741748977f418f4ab52a1ea3c7f, type: 3}
+  DynamicBackground: {fileID: 0}
   defaultDynamicBackgroundSpeed: {x: 0, y: 0}
   BackgroundSizeModifier: 1
   PhysicsObject: {fileID: 3826081070071633804, guid: d7a222ea15720504d856b51372639393, type: 3}
