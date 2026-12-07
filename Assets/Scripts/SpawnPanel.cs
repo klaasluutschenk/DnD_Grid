@@ -9,6 +9,7 @@ public class SpawnPanel : MonoBehaviour
     [SerializeField] private Transform container = default;
 
     private List<SpawnUI> activeSpawnUIs = new List<SpawnUI>();
+    private Tool_Spawning tool_Spawning;
 
     private void Awake()
     {
@@ -18,14 +19,22 @@ public class SpawnPanel : MonoBehaviour
     private void OnDestroy()
     {
         Manager_Input_2.OnInitialized -= OnInitialized;
-        Manager_Input_2.Instance.Tool_Spawning.OnEntered -= OnEntered;
-        Manager_Input_2.Instance.Tool_Spawning.OnExited -= OnExited;
+
+        if (tool_Spawning == null)
+        {
+            return;
+        }
+
+        tool_Spawning.OnEntered -= OnEntered;
+        tool_Spawning.OnExited -= OnExited;
     }
 
     private void OnInitialized()
     {
-        Manager_Input_2.Instance.Tool_Spawning.OnEntered += OnEntered;
-        Manager_Input_2.Instance.Tool_Spawning.OnExited += OnExited;
+        tool_Spawning = Manager_Input_2.Instance.Tool_Spawning;
+
+        tool_Spawning.OnEntered += OnEntered;
+        tool_Spawning.OnExited += OnExited;
     }
 
     private void OnEntered()
