@@ -12,11 +12,23 @@ public class SpawnPanel : MonoBehaviour
 
     private void Awake()
     {
-        Manager_Input_2.OnSpawnRequest += OnSpawnRequest;
-        Manager_Input_2.OnStopSpawnRequest += OnStopSpawnRequest;
+        Manager_Input_2.OnInitialized += OnInitialized;
     }
 
-    private void OnSpawnRequest()
+    private void OnDestroy()
+    {
+        Manager_Input_2.OnInitialized -= OnInitialized;
+        Manager_Input_2.Instance.Tool_Spawning.OnEntered -= OnEntered;
+        Manager_Input_2.Instance.Tool_Spawning.OnExited -= OnExited;
+    }
+
+    private void OnInitialized()
+    {
+        Manager_Input_2.Instance.Tool_Spawning.OnEntered += OnEntered;
+        Manager_Input_2.Instance.Tool_Spawning.OnExited += OnExited;
+    }
+
+    private void OnEntered()
     {
         container.gameObject.SetActive(true);
 
@@ -31,7 +43,7 @@ public class SpawnPanel : MonoBehaviour
         }
     }
 
-    private void OnStopSpawnRequest()
+    private void OnExited()
     {
         container.gameObject.SetActive(false);
 

@@ -1,14 +1,13 @@
 using UnityEngine;
-using System;
 using System.Collections;
-using System.Collections.Generic;
+using System;
 
 public class Manager_Input_2 : MonoBehaviour
 {
     public static Manager_Input_2 Instance;
 
-    public static Action OnSpawnRequest;
-    public static Action OnStopSpawnRequest;
+    public static Action OnInitialized;
+    public Tool_Spawning Tool_Spawning => tool_Spawning;
 
     private Tile highlightedTile;
 
@@ -43,6 +42,7 @@ public class Manager_Input_2 : MonoBehaviour
         Tile.OnTileClickedAlternate += OnTileClickedAlternate;
 
         Debug.Log("Input Loaded");
+        OnInitialized?.Invoke();
 
         yield return null;
     }
@@ -151,7 +151,6 @@ public class Manager_Input_2 : MonoBehaviour
 
             case InputState.Spawning:
                 tool_Spawning.Exit();
-                OnStopSpawnRequest?.Invoke();
                 break;
         }
     }
@@ -161,7 +160,7 @@ public class Manager_Input_2 : MonoBehaviour
         switch (state)
         {
             case InputState.Spawning:
-                OnSpawnRequest?.Invoke();
+                tool_Spawning.Enter();
                 break;
         }
     }

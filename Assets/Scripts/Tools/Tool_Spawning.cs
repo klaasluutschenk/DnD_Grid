@@ -1,5 +1,10 @@
+using System;
+
 public class Tool_Spawning
 {
+    public event Action OnEntered;
+    public event Action OnExited;
+
     private Character selectedCharacter;
 
     public void SetCharacter(Character character)
@@ -17,9 +22,15 @@ public class Tool_Spawning
         SpawnCharacter(tile);
     }
 
+    public void Enter()
+    {
+        OnEntered?.Invoke();
+    }
+
     public void Exit()
     {
         selectedCharacter = null;
+        OnExited?.Invoke();
     }
 
     private bool CanSpawnInTile(Tile tile)
