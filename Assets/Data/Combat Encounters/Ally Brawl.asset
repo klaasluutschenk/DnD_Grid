@@ -25,7 +25,7 @@ MonoBehaviour:
     Position: {x: 8.5, y: 2.5, z: -1}
   - Character: {fileID: 11400000, guid: f0d24f83ac641f44c8aea0afa5070d28, type: 2}
     Position: {x: -9.5, y: -3.5, z: -1}
-  - Character: {fileID: 11400000, guid: 5eaf7a77c0fc1284f98c059a56a3c511, type: 2}
+  - Character: {fileID: 11400000, guid: 016806f746e827546ad4783f7a0ebd45, type: 2}
     Position: {x: -9.5, y: -0.5, z: -1}
   - Character: {fileID: 11400000, guid: febca0f2244f9d045999a753e5f654f0, type: 2}
     Position: {x: -6.5, y: 2.5, z: -1}
@@ -37,4 +37,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 78924a4ec5a8f35439ce0c486585f7de, type: 2}
   - {fileID: 11400000, guid: 5fab61e35e607c04c8506098f353b618, type: 2}
   - {fileID: 11400000, guid: b8540cd62c000dd48b8283c3bbb3b5d3, type: 2}
+  - {fileID: 11400000, guid: 016806f746e827546ad4783f7a0ebd45, type: 2}
   WorldEntities: []

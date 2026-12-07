@@ -15,6 +15,7 @@ public class Manager_Input_2 : MonoBehaviour
 
     private Tool_Movement tool_Movement = new();
     private Tool_Spawning tool_Spawning = new();
+    private Tool_Effects tool_Effects = new();
 
     private void Awake()
     {
@@ -71,7 +72,9 @@ public class Manager_Input_2 : MonoBehaviour
             case InputState.TrueDamage:
             case InputState.SpellPierce:
             case InputState.ArmorPierce:
-                ApplyDefaultEffect(tile);
+                int amount = Input.GetKey(KeyCode.LeftControl) ? 5 : 1;
+
+                tool_Effects.HandlePrimaryClick(tile, inputState, amount);
                 break;
 
             case InputState.Movement:
@@ -110,7 +113,9 @@ public class Manager_Input_2 : MonoBehaviour
             case InputState.TrueDamage:
             case InputState.SpellPierce:
             case InputState.ArmorPierce:
-                ApplyAlternateEffect(tile);
+                int amount = Input.GetKey(KeyCode.LeftControl) ? 5 : 1;
+
+                tool_Effects.HandleAlternateClick(tile, inputState, amount);
                 break;
         }
     }
@@ -236,11 +241,6 @@ public class Manager_Input_2 : MonoBehaviour
 
     private void EffectsControls()
     {
-        EffectsInput();
-    }
-
-    private void EffectsInput()
-    {
         if (Input.GetKeyDown(KeyCode.Alpha1))
         {
             ToggleInputState(InputState.Armor);
@@ -304,108 +304,6 @@ public class Manager_Input_2 : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.O))
         {
             ToggleInputState(InputState.ArmorPierce);
-        }
-    }
-
-    private void ApplyDefaultEffect(Tile tile)
-    {
-        Character_World character_World = tile.World_Entity as Character_World;
-
-        if (character_World == null)
-            return;
-
-        switch (inputState)
-        {
-            case InputState.Default:
-                int damageValue = Input.GetKey(KeyCode.LeftControl) ? 5 : 1;
-                character_World.Damage(damageValue);
-                break;
-            case InputState.Armor:
-                character_World.ApplyArmor();
-                break;
-            case InputState.Barrier:
-                character_World.ApplyBarrier();
-                break;
-            case InputState.Bleed:
-                character_World.ApplyBleed();
-                break;
-            case InputState.Blinded:
-                character_World.ApplyBlinded();
-                break;
-            case InputState.Burn:
-                character_World.ApplyBurn();
-                break;
-            case InputState.Reload:
-                character_World.ApplyReloading();
-                break;
-            case InputState.Root:
-                character_World.ApplyRooted();
-                break;
-            case InputState.Slowed:
-                character_World.ApplySlowed();
-                break;
-            case InputState.Stun:
-                character_World.ApplyStunned();
-                break;
-            case InputState.Venom:
-                character_World.ApplyVenom();
-                break;
-            case InputState.TrueDamage:
-                int trueDamageValue = Input.GetKey(KeyCode.LeftControl) ? 5 : 1;
-                character_World.Damage(trueDamageValue, true, true);
-                break;
-            case InputState.SpellPierce:
-                int SpellPierceDamageValue = Input.GetKey(KeyCode.LeftControl) ? 5 : 1;
-                character_World.Damage(SpellPierceDamageValue, true, false);
-                break;
-            case InputState.ArmorPierce:
-                int ArmorPierceDamageValue = Input.GetKey(KeyCode.LeftControl) ? 5 : 1;
-                character_World.Damage(ArmorPierceDamageValue, false, true);
-                break;
-            default:
-                break;
-        }
-    }
-
-    private void ApplyAlternateEffect(Tile tile)
-    {
-        Character_World character_World = tile.World_Entity as Character_World;
-
-        if (character_World == null)
-            return;
-
-        switch (inputState)
-        {
-            case InputState.Default:
-                int healingValue = Input.GetKey(KeyCode.LeftControl) ? 5 : 1;
-                character_World.Heal(healingValue);
-                break;
-            case InputState.Bleed:
-                character_World.CleanseBleed();
-                break;
-            case InputState.Blinded:
-                character_World.CleanseBlinded();
-                break;
-            case InputState.Burn:
-                character_World.CleanseBurn();
-                break;
-            case InputState.Reload:
-                character_World.CleanseReload();
-                break;
-            case InputState.Root:
-                character_World.CleanseRoot();
-                break;
-            case InputState.Slowed:
-                character_World.CleanseSlowed();
-                break;
-            case InputState.Stun:
-                character_World.CleanseStunned();
-                break;
-            case InputState.Venom:
-                character_World.CleanseVenom();
-                break;
-            default:
-                break;
         }
     }
 
