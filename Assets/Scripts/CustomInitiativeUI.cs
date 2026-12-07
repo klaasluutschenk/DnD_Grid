@@ -5,43 +5,47 @@ using System;
 
 public class CustomInitiativeUI : MonoBehaviour
 {
-    //public static Action<Character_Initiative_Custom> OnCharacterSet;
+    public static Action<Initiative_Turn> OnTurnSet;
     
-    //public Action<CustomInitiativeUI> OnRemove;
+    public Action<CustomInitiativeUI> OnRemove;
 
-    //[SerializeField] private TextMeshProUGUI characterName = default;
-    //[SerializeField] private Image characterSprite = default;
+    [SerializeField] private TextMeshProUGUI characterName = default;
+    [SerializeField] private Image characterSprite = default;
 
-    //[SerializeField] private InitiativeButton buttonPrefab = default;
-    //[SerializeField] private Transform buttonContainer = default;
+    [SerializeField] private InitiativeButton buttonPrefab = default;
+    [SerializeField] private Transform buttonContainer = default;
 
-    //private Character character;
+    private Initiative_Record record;
 
-    //public void Setup(Character character)
-    //{
-    //    this.character = character;
+    public void Setup(Initiative_Record record)
+    {
+        this.record = record;
 
-    //    characterName.text = character.Name;
-    //    characterSprite.sprite = character.Sprite;
+        characterName.text = record.Character.Name;
+        characterSprite.sprite = record.Character.Sprite;
 
-    //    SetupButtons();
-    //}
+        SetupButtons();
+    }
 
-    //private void SetupButtons()
-    //{
-    //    for (int i = 0; i < 25; i++)
-    //    {
-    //        InitiativeButton newButton = Instantiate(buttonPrefab, buttonContainer);
+    private void SetupButtons()
+    {
+        for (int i = 0; i < 25; i++)
+        {
+            InitiativeButton newButton = Instantiate(buttonPrefab, buttonContainer);
 
-    //        newButton.Setup(i + 1);
-    //        newButton.OnClicked += OnButtonClicked;
-    //    }
-    //}
+            newButton.Setup(i + 1);
+            newButton.OnClicked += OnButtonClicked;
+        }
+    }
 
-    //private void OnButtonClicked(int index)
-    //{
-    //    Character_Initiative_Custom customInitative = new Character_Initiative_Custom(character, index);
-    //    OnCharacterSet?.Invoke(customInitative);
-    //    OnRemove?.Invoke(this);
-    //}
+    private void OnButtonClicked(int index)
+    {
+        Initiative_Turn customInitative = new Initiative_Turn();
+
+        customInitative.Record = record;
+        customInitative.Initiative = index;
+
+        OnTurnSet?.Invoke(customInitative);
+        OnRemove?.Invoke(this);
+    }
 }

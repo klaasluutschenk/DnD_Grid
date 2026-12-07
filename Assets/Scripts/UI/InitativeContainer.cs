@@ -15,9 +15,6 @@ public class InitativeContainer : MonoBehaviour
         Manager_Initative.OnInitiativeUpdated += OnInitiativeUpdated;
         Manager_Initative.OnTurnStart += OnTurnStart;
         Manager_Initative.OnTurnEnd += OnTurnEnd;
-
-        //Manager_Initative.OnInitiativeOrderUpdated += OnInitiativeOrderUpdated;
-        //Manager_Initative.OnInitiativeSelectionUpdated += OnInitiativeSelectionUpdated;
     }
 
     private void OnInitiativeUpdated(List<Initiative_Turn> initiativeTurns)
@@ -56,11 +53,6 @@ public class InitativeContainer : MonoBehaviour
 
         return null;
     }
-
-    //private void OnInitiativeSelectionUpdated(Character_Initiative character_Initative)
-    //{
-    //    activeUIs.ForEach(a => a.SetInitative(a.Character == character_Initative));
-    //}
 
     private void Setup(List<Initiative_Turn> initiativeOrder)
     {
