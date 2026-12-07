@@ -240,13 +240,39 @@ public class Manager_Initative : MonoBehaviour
 
     private void StartEncounter()
     {
+        if (!CanEncounterStart())
+        {
+            return;
+        }        
+
+        SelectTurn(InitiativeTurns.FirstOrDefault());
+    }
+
+    private bool CanEncounterStart()
+    {
         if (InitiativeTurns.Count == 0)
         {
             Debug.LogWarning("Please add at least one character to the initiative!");
-            return;
+            return false;
         }
 
-        SelectTurn(InitiativeTurns.FirstOrDefault());
+        bool hasActiveTurn = true;
+        foreach (Initiative_Turn turn in InitiativeTurns)
+        {
+            if (!turn.Record.IsActive)
+            {
+                hasActiveTurn = false;
+            }
+        }
+
+        if (!hasActiveTurn)
+        {
+            Debug.LogWarning("There are no active Initiative Entries available to start the Round with!");
+            return false;
+        }
+
+
+        return true;
     }
 
     private void SelectTurn(Initiative_Turn turn)
@@ -262,6 +288,12 @@ public class Manager_Initative : MonoBehaviour
 
     private void NextCharacter()
     {
+        if (InitiativeTurns.Count == 0)
+        {
+            Debug.LogWarning("There are no Initiative Turns to advance to!");
+            return;
+        }
+
         int index = 0;
 
         for (int i = 0; i < InitiativeTurns.Count; i++)
@@ -286,6 +318,12 @@ public class Manager_Initative : MonoBehaviour
                 index++;
 
             breakOff++;
+        }
+
+        if (breakOff == breakOffLimit)
+        {
+            Debug.LogWarning("There are no active Initiative Entries available to Advance to!");
+            return;
         }
 
         SelectTurn(InitiativeTurns[index]);
