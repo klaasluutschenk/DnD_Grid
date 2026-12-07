@@ -35,7 +35,6 @@ public class Tool_Spawning
 
     private void SpawnCharacter(Tile tile)
     {
-
         Manager_Characters_2.Instance.SpawnCharacter(
             selectedCharacter,
             tile.transform.position
