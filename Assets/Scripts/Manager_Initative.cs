@@ -245,7 +245,7 @@ public class Manager_Initative : MonoBehaviour
             return;
         }        
 
-        SelectTurn(InitiativeTurns.FirstOrDefault());
+        SelectTurn(InitiativeTurns.First(t => t.Record.IsActive));
     }
 
     private bool CanEncounterStart()
@@ -256,14 +256,7 @@ public class Manager_Initative : MonoBehaviour
             return false;
         }
 
-        bool hasActiveTurn = true;
-        foreach (Initiative_Turn turn in InitiativeTurns)
-        {
-            if (!turn.Record.IsActive)
-            {
-                hasActiveTurn = false;
-            }
-        }
+        bool hasActiveTurn = InitiativeTurns.Any(t => t.Record.IsActive);
 
         if (!hasActiveTurn)
         {
@@ -288,6 +281,12 @@ public class Manager_Initative : MonoBehaviour
 
     private void NextCharacter()
     {
+        if (CurrentTurn == null)
+        {
+            StartEncounter();
+            return;
+        }
+
         if (InitiativeTurns.Count == 0)
         {
             Debug.LogWarning("There are no Initiative Turns to advance to!");
