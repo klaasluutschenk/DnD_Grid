@@ -10,13 +10,12 @@ public class Manager_Input_2 : MonoBehaviour
     public static Action OnSpawnRequest;
     public static Action OnStopSpawnRequest;
 
-    private Character characterToSpawn;
-
     private Tile highlightedTile;
 
     private InputState inputState = InputState.Default;
 
     private Tool_Movement tool_Movement = new();
+    private Tool_Spawning tool_Spawning = new();
 
     private void Awake()
     {
@@ -84,7 +83,7 @@ public class Manager_Input_2 : MonoBehaviour
                 break;
 
             case InputState.Spawning:
-                OnTileClicked_Spawning(tile);
+                tool_Spawning.HandleClick(tile);
                 break;
 
             case InputState.CustomImage:
@@ -151,8 +150,8 @@ public class Manager_Input_2 : MonoBehaviour
                 break;
 
             case InputState.Spawning:
+                tool_Spawning.Exit();
                 OnStopSpawnRequest?.Invoke();
-                characterToSpawn = null;
                 break;
         }
     }
@@ -428,24 +427,9 @@ public class Manager_Input_2 : MonoBehaviour
         }
     }
 
-    private void OnTileClicked_Spawning(Tile tile)
-    {
-        if (characterToSpawn == null)
-        {
-            return;
-        }
-
-        if (tile.HasWorldEntity)
-        {
-            return;
-        }
-
-        Manager_Characters_2.Instance.SpawnCharacter(characterToSpawn, tile.transform.position);
-    }
-
     public void SetCharacterToSpawn(Character character)
     {
-        characterToSpawn = character;
+        tool_Spawning.SetCharacter(character);
     }
 
     #endregion
