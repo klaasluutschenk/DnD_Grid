@@ -1,7 +1,3 @@
-
-using UnityEngine;
-using UnityEngine.InputSystem.LowLevel;
-
 public class Tool_Effects
 {
     public void HandlePrimaryClick(
@@ -9,6 +5,11 @@ public class Tool_Effects
         InputState state,
         int amount)
     {
+        if (tile == null)
+        {
+            return;
+        }
+
         Character_World character_World = tile.World_Entity as Character_World;
 
         if (character_World == null)
@@ -68,6 +69,11 @@ public class Tool_Effects
         InputState state,
         int amount)
     {
+        if (tile == null)
+        {
+            return;
+        }
+
         Character_World character_World = tile.World_Entity as Character_World;
 
         if (character_World == null)
