@@ -108,6 +108,7 @@ public class Tool_Movement
             return;
         }
 
+        selectedCharacter.Tiles.ForEach(t => t.HighlightSelection(false));
         selectedCharacter.SetPosition(tile);
 
         CancelSelection();
