@@ -25,7 +25,7 @@ public class Manager_Input_2 : MonoBehaviour
 
     private void OnDestroy()
     {
-        Tile.OnTileEntered += OnTileEntered;
+        Tile.OnTileEntered -= OnTileEntered;
         Tile.OnTileClicked -= OnTileClicked;
         Tile.OnTileClickedAlternate -= OnTileClickedAlternate;
     }
