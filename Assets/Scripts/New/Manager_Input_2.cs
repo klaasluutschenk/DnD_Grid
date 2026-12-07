@@ -74,15 +74,19 @@ public class Manager_Input_2 : MonoBehaviour
             case InputState.ArmorPierce:
                 ApplyDefaultEffect(tile);
                 break;
+
             case InputState.Movement:
                 OnTileClicked_Movement(tile);
                 break;
+
             case InputState.Initiative:
                 OnTileClicked_Initiative(tile);
                 break;
+
             case InputState.Spawning:
                 OnTileClicked_Spawning(tile);
                 break;
+
             case InputState.CustomImage:
                 OnTileClicked_CustomImage(tile);
                 break;
@@ -112,20 +116,55 @@ public class Manager_Input_2 : MonoBehaviour
         }
     }
 
-    private void ToggleInputState(InputState newInputState)
+    private void SetInputState(InputState newState)
     {
-        if (inputState != newInputState)
-            inputState = newInputState;
-        else
-            inputState = InputState.Default;
+        if (inputState == newState)
+        {
+            return;
+        }
+
+        ExitInputState(inputState);
+
+        inputState = newState;
+
+        EnterInputState(inputState);
 
         Manager_Cursor.Instance.SetCursor(inputState);
     }
 
+    private void ToggleInputState(InputState newState)
+    {
+        SetInputState(inputState == newState ? InputState.Default : newState);
+    }
+
     private void ResetInputState()
     {
-        ToggleInputState(InputState.Default);
-        Manager_Cursor.Instance.ResetCursor();
+        SetInputState(InputState.Default);
+    }
+
+    private void ExitInputState(InputState state)
+    {
+        switch (state)
+        {
+            case InputState.Movement:
+                ClearMovementTiles();
+                break;
+
+            case InputState.Spawning:
+                OnStopSpawnRequest?.Invoke();
+                characterToSpawn = null;
+                break;
+        }
+    }
+
+    private void EnterInputState(InputState state)
+    {
+        switch (state)
+        {
+            case InputState.Spawning:
+                OnSpawnRequest?.Invoke();
+                break;
+        }
     }
 
     private void Controls()
@@ -170,14 +209,7 @@ public class Manager_Input_2 : MonoBehaviour
             return;
         }
 
-        inputState = InputState.Default;
-
-        ClearMovementCharacter();
-        ClearMovementTiles();
-
-        characterToSpawn = null;
-
-        Manager_Cursor.Instance.ResetCursor();
+        ResetInputState();
     }
 
     #region Movement
@@ -192,7 +224,6 @@ public class Manager_Input_2 : MonoBehaviour
         if (Input.GetKeyUp(KeyCode.LeftShift) && inputState == InputState.Movement)
         {
             ResetInputState();
-            ClearMovementTiles();
         }
 
         if (Input.GetMouseButtonDown(1) && inputState == InputState.Movement)
@@ -505,12 +536,10 @@ public class Manager_Input_2 : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Z) && inputState == InputState.Default)
         {
             ToggleInputState(InputState.Spawning);
-            OnSpawnRequest?.Invoke();
         }
 
         if (Input.GetMouseButtonDown(1) && inputState == InputState.Spawning)
         {
-            OnStopSpawnRequest?.Invoke();
             ResetInputState();
         }
     }
