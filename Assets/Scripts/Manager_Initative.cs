@@ -17,8 +17,8 @@ public class Manager_Initative : MonoBehaviour
     [SerializeField] private List<Color> initiativeColors = new List<Color>();
     [SerializeField] private List<Color> initiativeColorsPlayers = new List<Color>();
 
-    public List<Initiative_Record> InitiativeEntries;
-    public List<Initiative_Turn> InitiativeTurns;
+    public List<Initiative_Record> InitiativeEntries = new List<Initiative_Record>();
+    public List<Initiative_Turn> InitiativeTurns = new List<Initiative_Turn>();
 
     public Initiative_Turn CurrentTurn;
 
@@ -336,7 +336,6 @@ public class Manager_Initative : MonoBehaviour
     //}
 }
 
-[Serializable]
 public class Initiative_Record
 {
     public Character Character;
@@ -348,7 +347,6 @@ public class Initiative_Record
     public List<Initiative_Turn> Turns = new List<Initiative_Turn>();
 }
 
-[Serializable]
 public class Initiative_Turn
 {
     public Initiative_Record Record;
