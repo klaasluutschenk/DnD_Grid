@@ -79,7 +79,7 @@ public class Character_World : World_Entity
         if (character != turn.Record.Character)
             return;
 
-        SetInitiative(true);
+        SetInitiative(isAlive);
         StartTurn();
     }
 
