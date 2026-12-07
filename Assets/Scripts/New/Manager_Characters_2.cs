@@ -59,6 +59,8 @@ public class Manager_Characters_2 : MonoBehaviour
             return;
         }
 
+        Manager_Initative.Instance.AddToInitiative(character);
+
         Character_World newWorldCharacter = Instantiate(GetCharacterPrefab(character.EntitySize), characterContainer);
 
         newWorldCharacter.gameObject.name = character.Name;
@@ -68,8 +70,6 @@ public class Manager_Characters_2 : MonoBehaviour
         newWorldCharacter.SetPosition(targetTile);
 
         characters.Add(newWorldCharacter);
-
-        Manager_Initative.Instance.AddToInitiative(character);
     }
 
     private void OnDespawned(World_Entity world_Entity)

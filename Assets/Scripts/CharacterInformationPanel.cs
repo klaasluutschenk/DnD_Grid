@@ -19,12 +19,12 @@ public class CharacterInformationPanel : MonoBehaviour
 
     private void Awake()
     {
-        Manager_Initative.OnCharacterTurnStart += OnCharacterTurnStart;
+        Manager_Initative.OnTurnStart += OnTurnStart;
     }
 
-    private void OnCharacterTurnStart(Character_Initiative character_Initative)
+    private void OnTurnStart(Initiative_Turn turn)
     {
-        SetupCharacter(character_Initative.Character);
+        SetupCharacter(turn.Record.Character);
     }
 
     private void SetupCharacter(Character character)

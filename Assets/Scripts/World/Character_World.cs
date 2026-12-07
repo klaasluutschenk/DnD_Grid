@@ -45,16 +45,16 @@ public class Character_World : World_Entity
 
         Manager_Initative.OnInitiativeUpdated += OnInitiativeUpdated;
 
-        Manager_Initative.OnCharacterTurnStart += OnTurnStarted;
-        Manager_Initative.OnCharacterTurnEnd += OnTurnEnd;
+        Manager_Initative.OnTurnStart += OnTurnStarted;
+        Manager_Initative.OnTurnEnd += OnTurnEnd;
     }
 
     protected override void OnDestroy()
     {
         Manager_Initative.OnInitiativeUpdated -= OnInitiativeUpdated;
 
-        Manager_Initative.OnCharacterTurnStart -= OnTurnStarted;
-        Manager_Initative.OnCharacterTurnEnd -= OnTurnEnd;
+        Manager_Initative.OnTurnStart -= OnTurnStarted;
+        Manager_Initative.OnTurnEnd -= OnTurnEnd;
 
         base.OnDestroy();
     }
@@ -64,28 +64,28 @@ public class Character_World : World_Entity
         gameObject_InitiativeSelection.SetActive(active);
     }
 
-    private void OnInitiativeUpdated(List<Character_Initiative> initiativeOrder)
+    private void OnInitiativeUpdated(List<Initiative_Turn> initiativeOrder)
     {
-        Character_Initiative myCharacter = initiativeOrder.Where(c => c.Character.Name == character.Name).FirstOrDefault();
+        Initiative_Turn turn = initiativeOrder.Where(c => c.Record.Character == character).FirstOrDefault();
 
-        if (myCharacter == null)
+        if (turn == null)
             return;
 
-        SetInitativeColor(myCharacter);
+        SetInitativeColor(turn.Record.InitativeColor);
     }
 
-    private void OnTurnStarted(Character_Initiative character_Initiative)
+    private void OnTurnStarted(Initiative_Turn turn)
     {
-        if (character != character_Initiative.Character)
+        if (character != turn.Record.Character)
             return;
 
         SetInitiative(true);
         StartTurn();
     }
 
-    private void OnTurnEnd(Character_Initiative character_Initiative)
+    private void OnTurnEnd(Initiative_Turn turn)
     {
-        if (character != character_Initiative.Character)
+        if (character != turn.Record.Character)
             return;
 
         SetInitiative(false);
@@ -146,7 +146,7 @@ public class Character_World : World_Entity
 
         this.character = character;
 
-        SetInitativeColor(Manager_Initative.Instance.GetInitiativeCharacter(character.Name));
+        SetInitativeColor(Manager_Initative.Instance.GetRecord(character).InitativeColor);
 
         SetupStats();
 
@@ -243,16 +243,13 @@ public class Character_World : World_Entity
         ApplyBleed(false);
     }
 
-    private void SetInitativeColor(Character_Initiative character_Initative)
+    private void SetInitativeColor(Color initiativeColor)
     {
-        if (character_Initative == null)
-            return;
-
-        image_Initiative.color = character_Initative.InitativeColor;
-        SetColor(character_Initative.InitativeColor);
+        image_Initiative.color = initiativeColor;
+        SetCharacterImageColor(initiativeColor);
     }
 
-    private void SetColor(Color color)
+    private void SetCharacterImageColor(Color color)
     {
         float luminance = (0.299f * color.r) + (0.587f * color.g) + (0.114f * color.b);
         image_Sprite.color = (luminance > 0.8f) ? Color.black : Color.white;
@@ -413,7 +410,7 @@ public class Character_World : World_Entity
         if (isAlive)
         {
             SetLifeStatus(false);
-            Manager_Initative.Instance.RemoveCharacter(character);
+            Manager_Initative.Instance.RemoveFromInitiative(character);
             return;
         }
 

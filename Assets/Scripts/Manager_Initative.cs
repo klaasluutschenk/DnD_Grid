@@ -8,22 +8,25 @@ public class Manager_Initative : MonoBehaviour
 {
     public static Manager_Initative Instance;
 
-    public static Action<List<Character_Initiative>> OnInitiativeUpdated;
-    public static Action<Character_Initiative> OnCharacterTurnStart;
-    public static Action<Character_Initiative> OnCharacterTurnEnd;
+    public static Action<List<Initiative_Turn>> OnInitiativeUpdated;
+    public static Action<Initiative_Turn> OnTurnStart;
+    public static Action<Initiative_Turn> OnTurnEnd;
 
-    public static Action<List<Character>> OnCustomInitiativeRequest;
+    //public static Action<List<Character>> OnCustomInitiativeRequest;
 
     [SerializeField] private List<Color> initiativeColors = new List<Color>();
     [SerializeField] private List<Color> initiativeColorsPlayers = new List<Color>();
 
-    private List<Character_Initiative> activeCharacters = new List<Character_Initiative>();
-    private List<Inactive_Character_Initiative> inactiveCharacters = new List<Inactive_Character_Initiative>();
-    private List<Character> customInitiativesToSetup = new List<Character>();
+    public List<Initiative_Record> InitiativeEntries;
+    public List<Initiative_Turn> InitiativeTurns;
+
+    public Initiative_Turn CurrentTurn;
+
     private List<Color> availableColors = new List<Color>();
     private List<Color> availableColorsPlayers = new List<Color>();
+    //private List<Character> customInitiativesToSetup = new List<Character>();
 
-    private Character_Initiative activeCharacter;
+
 
     private void Awake()
     {
@@ -41,7 +44,7 @@ public class Manager_Initative : MonoBehaviour
 
         UpdateInitiativeOrder();
 
-        CustomInitiativeUI.OnCharacterSet += OnCharacterSet;
+        //CustomInitiativeUI.OnCharacterSet += OnCharacterSet;
 
         Debug.Log("Initiative Loaded");
 
@@ -59,19 +62,18 @@ public class Manager_Initative : MonoBehaviour
 
     public void AddToInitiative(Character character, int customInitative = -1)
     {
-        if (IsCharacterInPlay(character))
+        if (GetRecord(character) != null)
         {
             IncreaseCharacter(character);
             return;
         }
 
-        if (IsCharacterInactive(character))
-        {
-            ReaddCharacter(character);
-            return;
-        }
-
         AddNewCharacter(character, customInitative);
+    }
+
+    public void RemoveFromInitiative(Character character)
+    {
+        DecreaseCharacter(character);
     }
 
     private void AddNewCharacter(Character character, int customInitative = -1)
@@ -79,12 +81,12 @@ public class Manager_Initative : MonoBehaviour
         if (character.HasNoInitiative)
             return;
 
-        if (character.CustomInitiative && customInitative == -1)
-        {
-            customInitiativesToSetup.Add(character);
-            OnCustomInitiativeRequest?.Invoke(customInitiativesToSetup);
-            return;
-        }
+        //if (character.CustomInitiative && customInitative == -1)
+        //{
+        //    customInitiativesToSetup.Add(character);
+        //    OnCustomInitiativeRequest?.Invoke(customInitiativesToSetup);
+        //    return;
+        //}
 
         Color asignedColor = Color.white;
 
@@ -99,167 +101,97 @@ public class Manager_Initative : MonoBehaviour
             LockColor(asignedColor);
         }
 
-        Character_Initiative newCharacter =
-                new Character_Initiative(
-                    character,
-                    customInitative == -1 ? character.initiative : customInitative,
-                    asignedColor);
+        Initiative_Record newRecord = new Initiative_Record();
 
-        newCharacter.unitCount = 1;
-        activeCharacters.Add(newCharacter);
+        newRecord.Character = character;
+        newRecord.InitativeColor = asignedColor;
+        newRecord.UnitCount = 1;
 
-        if (character.AdditionalInitiatives.Count > 0)
-        {
-            foreach (int initiative in character.AdditionalInitiatives)
-            {
-                Character_Initiative clone = new Character_Initiative(
-                    newCharacter.Character,
-                    initiative,
-                    asignedColor);
+        InitiativeEntries.Add(newRecord);
 
-                clone.unitCount = 1;
-                activeCharacters.Add(clone);
-            }
-        }
+        Initiative_Turn newTurn = new Initiative_Turn();
 
-        UpdateInitiativeOrder();
-        OnInitiativeUpdated?.Invoke(activeCharacters);
-    }
+        newTurn.Record = newRecord;
+        newTurn.Initiative = character.initiative;
 
-    private void ReaddCharacter(Character character)
-    {
-        Inactive_Character_Initiative characterToReadd = GetInactiveCharacter(character);
-
-        inactiveCharacters.Remove(characterToReadd);
-
-        Character_Initiative newCharacter =
-                new Character_Initiative(
-                    character,
-                    characterToReadd.Initiative,
-                    characterToReadd.InitativeColor);
-
-        newCharacter.unitCount = 1;
-        activeCharacters.Add(newCharacter);
+        newRecord.Turns.Add(newTurn);
+        InitiativeTurns.Add(newTurn);
 
         if (character.AdditionalInitiatives.Count > 0)
         {
             foreach (int initiative in character.AdditionalInitiatives)
             {
-                Character_Initiative clone = new Character_Initiative(
-                    newCharacter.Character,
-                    initiative,
-                    characterToReadd.InitativeColor);
+                Initiative_Turn additionalTurn = new Initiative_Turn();
+                additionalTurn.Record = newRecord;
+                additionalTurn.Initiative = initiative;
 
-                clone.unitCount = 1;
-                activeCharacters.Add(clone);
+                newRecord.Turns.Add(newTurn);
+                InitiativeTurns.Add(additionalTurn);
             }
         }
 
+        //Character_Initiative newCharacter =
+        //        new Character_Initiative(
+        //            character,
+        //            customInitative == -1 ? character.initiative : customInitative,
+        //            asignedColor);
+
         UpdateInitiativeOrder();
-        OnInitiativeUpdated?.Invoke(activeCharacters);
+        OnInitiativeUpdated?.Invoke(InitiativeTurns);
     }
 
     private void IncreaseCharacter(Character character)
     {
-        List<Character_Initiative> characterAndClones = GetCharactersInInitiative(character);
+        Initiative_Record record = GetRecord(character);
 
-        characterAndClones.ForEach(chs => chs.unitCount += 1);
+        if (record == null)
+        {
+            return;
+        }
 
-        OnInitiativeUpdated?.Invoke(activeCharacters);
+        record.UnitCount++;
+
+        OnInitiativeUpdated?.Invoke(InitiativeTurns);
     }
 
-    public void RemoveCharacter(Character character)
+    private void DecreaseCharacter(Character character)
     {
-        if (character.HasNoInitiative)
-            return;
+        Initiative_Record record = GetRecord(character);
 
-        List<Character_Initiative> characterAndClones = GetCharactersInInitiative(character);
-
-        bool hasBeenAddedToInactiveList = false;
-
-        foreach (Character_Initiative character_Initative in characterAndClones)
+        if (record == null)
         {
-            character_Initative.unitCount -= 1;
+            return;
+        }
 
-            if (character_Initative.unitCount == 0)
+        record.UnitCount--;
+
+        OnInitiativeUpdated?.Invoke(InitiativeTurns);
+    }
+
+    public Initiative_Record GetRecord(Character character)
+    {
+        foreach (Initiative_Record record in InitiativeEntries)
+        {
+            if (record.Character == character)
             {
-                if (!hasBeenAddedToInactiveList)
-                {
-                    hasBeenAddedToInactiveList = true;
-                    inactiveCharacters.Add(new Inactive_Character_Initiative(character_Initative.Character, character_Initative.InitativeColor, character_Initative.Initiative));
-                }
-
-                activeCharacters.Remove(character_Initative);
+                return record;
             }
         }
 
-        UpdateInitiativeOrder();
-        OnInitiativeUpdated?.Invoke(activeCharacters);
+        return null;
     }
 
     private void UpdateInitiativeOrder()
     {
-        activeCharacters = activeCharacters.OrderByDescending(c => c.Initiative).ToList();
-        OnInitiativeUpdated?.Invoke(activeCharacters);
-    }
-
-    // Single Character
-    public Character_Initiative GetCharacterInInitative(Character character)
-    {
-        foreach (Character_Initiative character_Initative in activeCharacters)
-        {
-            if (character_Initative.Character.Name == character.Name)
-                return character_Initative;
-        }
-
-        return null;
-    }
-
-    // Character and their clones
-    public List<Character_Initiative> GetCharactersInInitiative(Character character)
-    {
-        List<Character_Initiative> characterAndClones = new List<Character_Initiative>();
-
-        foreach (Character_Initiative character_Initative in activeCharacters)
-        {
-            if (character_Initative.Character.Name == character.Name)
-                characterAndClones.Add(character_Initative);
-        }
-
-        return characterAndClones;
+        InitiativeTurns = InitiativeTurns.OrderByDescending(t => t.Initiative).ToList();
+        OnInitiativeUpdated?.Invoke(InitiativeTurns);
     }
 
     public bool IsCharacterInPlay(Character character)
     {
-        foreach (Character_Initiative character_Initative in activeCharacters)
-        {
-            if (character_Initative.Character.Name == character.Name)
-                return true;
-        }
+        Initiative_Record record = GetRecord(character);
 
-        return false;
-    }
-
-    public bool IsCharacterInactive(Character character)
-    {
-        foreach (Inactive_Character_Initiative character_Initative in inactiveCharacters)
-        {
-            if (character_Initative.Character.Name == character.Name)
-                return true;
-        }
-
-        return false;
-    }
-
-    public Inactive_Character_Initiative GetInactiveCharacter(Character character)
-    {
-        foreach (Inactive_Character_Initiative character_Initative in inactiveCharacters)
-        {
-            if (character_Initative.Character.Name == character.Name)
-                return character_Initative;
-        }
-
-        return null;
+        return record != null;
     }
 
     #region Colors
@@ -304,100 +236,122 @@ public class Manager_Initative : MonoBehaviour
         return randomColor;
     }
 
-    public Character_Initiative GetInitiativeCharacter(string characterName)
-    {
-        return activeCharacters.Where(c => c.Character.Name == characterName).FirstOrDefault();
-    }
-
     #endregion
 
     private void StartEncounter()
     {
-        if (activeCharacters.Count == 0)
+        if (InitiativeTurns.Count == 0)
         {
             Debug.LogWarning("Please add at least one character to the initiative!");
         }
 
-        SelectCharacter(activeCharacters.FirstOrDefault());
+        SelectTurn(InitiativeTurns.FirstOrDefault());
     }
 
-    private void SelectCharacter(Character_Initiative character_Initative)
+    private void SelectTurn(Initiative_Turn turn)
     {
-        if (activeCharacter != null)
-            OnCharacterTurnEnd?.Invoke(activeCharacter);
+        if (CurrentTurn != null)
+        {
+            OnTurnEnd?.Invoke(CurrentTurn);
+        }
 
-        activeCharacter = character_Initative;
-        OnCharacterTurnStart?.Invoke(activeCharacter);
+        CurrentTurn = turn;
+        OnTurnStart?.Invoke(CurrentTurn);
     }
 
     private void NextCharacter()
     {
         int index = 0;
 
-        for (int i = 0; i < activeCharacters.Count; i++)
+        for (int i = 0; i < InitiativeTurns.Count; i++)
         {
-            if (activeCharacters[i] == activeCharacter)
+            if (InitiativeTurns[i] == CurrentTurn)
                 index = i;
         }
 
-        if (index == activeCharacters.Count - 1)
+        if (index == InitiativeTurns.Count - 1)
             index = 0;
         else
             index++;
 
-        SelectCharacter(activeCharacters[index]);
+        int breakOff = 0;
+        int breakOffLimit = 30;
+
+        while (!InitiativeTurns[index].Record.IsActive && breakOff < breakOffLimit)
+        {
+            if (index == InitiativeTurns.Count - 1)
+                index = 0;
+            else
+                index++;
+
+            breakOff++;
+        }
+
+        SelectTurn(InitiativeTurns[index]);
     }
 
-    private void OnCharacterSet(Character_Initiative_Custom character_Initiative_Custom)
-    {
-        AddToInitiative(character_Initiative_Custom.Character, character_Initiative_Custom.Initiative);
+    //private void OnCharacterSet(Character_Initiative_Custom character_Initiative_Custom)
+    //{
+    //    AddToInitiative(character_Initiative_Custom.Character, character_Initiative_Custom.Initiative);
 
-        customInitiativesToSetup.Remove(character_Initiative_Custom.Character);
-    }
+    //    customInitiativesToSetup.Remove(character_Initiative_Custom.Character);
+    //}
 }
 
 [Serializable]
-public class Character_Initiative
-{
-    public Character Character;
-
-    public int Initiative;
-    public Color InitativeColor;
-
-    public int unitCount;
-
-    public Character_Initiative(Character character, int initiative, Color initiativeColor)
-    {
-        Character = character;
-        Initiative = initiative;
-        InitativeColor = initiativeColor;
-    }
-}
-
-[Serializable]
-public class Inactive_Character_Initiative
+public class Initiative_Record
 {
     public Character Character;
     public Color InitativeColor;
-    public int Initiative;
+    public int UnitCount;
 
-    public Inactive_Character_Initiative(Character character, Color initiativeColor, int initiative)
-    {
-        Character = character;
-        InitativeColor = initiativeColor;
-        Initiative = initiative;
-    }
+    public bool IsActive => UnitCount > 0;
+
+    public List<Initiative_Turn> Turns = new List<Initiative_Turn>();
 }
 
 [Serializable]
-public class Character_Initiative_Custom
+public class Initiative_Turn
 {
-    public Character Character;
+    public Initiative_Record Record;
     public int Initiative;
-
-    public Character_Initiative_Custom(Character character, int initiative)
-    {
-        Character = character;
-        Initiative = initiative;
-    }
 }
+
+#region Old
+
+//private List<Character_Initiative> activeCharacters = new List<Character_Initiative>();
+//private List<Initiative_Record> inactiveCharacters = new List<Initiative_Record>();
+//private Character_Initiative activeCharacter;
+
+//[Serializable]
+//public class Character_Initiative
+//{
+//    public Character Character;
+
+//    public int Initiative;
+//    public Color InitativeColor;
+
+//    public int unitCount;
+
+//    public Character_Initiative(Character character, int initiative, Color initiativeColor)
+//    {
+//        Character = character;
+//        Initiative = initiative;
+//        InitativeColor = initiativeColor;
+//    }
+//}
+
+//[Serializable]
+//public class Character_Initiative_Custom
+//{
+//    public Character Character;
+//    public int Initiative;
+
+//    public Character_Initiative_Custom(Character character, int initiative)
+//    {
+//        Character = character;
+//        Initiative = initiative;
+//    }
+//}
+
+#endregion

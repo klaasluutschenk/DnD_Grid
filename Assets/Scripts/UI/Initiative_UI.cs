@@ -6,7 +6,7 @@ using System.Collections.Generic;
 
 public class Initiative_UI : MonoBehaviour
 {
-    public Character_Initiative Character => character;
+    public Initiative_Turn Turn => turn;
 
     [SerializeField] private bool useCurve = default;
     [SerializeField] private GameObject gameobject_Initative = default;
@@ -21,25 +21,25 @@ public class Initiative_UI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI text_Initative;
     [SerializeField] private TextMeshProUGUI text_UnitCount;
 
-    private Character_Initiative character;
+    private Initiative_Turn turn;
     private bool hasInitative = false;
 
-    public void Setup(Character_Initiative character_Initative)
+    public void Setup(Initiative_Turn turn)
     {
-        character = character_Initative;
+        this.turn = turn;
 
-        image_Initiative.color = character.InitativeColor;
-        image_CharacterSprite.sprite = character.Character.Sprite;
+        image_Initiative.color = this.turn.Record.InitativeColor;
+        image_CharacterSprite.sprite = this.turn.Record.Character.Sprite;
 
-        SetColor(character.InitativeColor);
+        SetColor(this.turn.Record.InitativeColor);
 
-        text_CharacterName.text = character.Character.Name;
+        text_CharacterName.text = this.turn.Record.Character.Name;
 
         if (text_Initative != null)
-            text_Initative.text = character_Initative.Initiative.ToString();
+            text_Initative.text = turn.Initiative.ToString();
 
         if (text_UnitCount != null)
-            text_UnitCount.text = character_Initative.unitCount.ToString();
+            text_UnitCount.text = turn.Record.UnitCount.ToString();
 
         Manager_Initative.OnInitiativeUpdated += OnInitiativeUpdated;
     }
@@ -49,10 +49,10 @@ public class Initiative_UI : MonoBehaviour
         Manager_Initative.OnInitiativeUpdated -= OnInitiativeUpdated;
     }
 
-    private void OnInitiativeUpdated(List<Character_Initiative> activeCharacters)
+    private void OnInitiativeUpdated(List<Initiative_Turn> activeCharacters)
     {
         if (text_UnitCount != null)
-            text_UnitCount.text = character.unitCount.ToString();
+            text_UnitCount.text = turn.Record.UnitCount.ToString();
     }
 
     public void SetInitative(bool isActive)
@@ -70,9 +70,30 @@ public class Initiative_UI : MonoBehaviour
         }
 
         if (hasInitative)
+        {
+            if (!gameObject.activeInHierarchy)
+            {
+                InstantGrow();
+                return;
+            }
+
             StartCoroutine(Grow());
+        }
         else
+        {
+            if (!gameObject.activeInHierarchy)
+            {
+                InstantShrink();
+                return;
+            }
+
             StartCoroutine(Shrink());
+        }
+    }
+
+    private void InstantGrow()
+    {
+        SetScale(growCurve.Evaluate(curveDuration));
     }
 
     private IEnumerator Grow()
@@ -92,6 +113,11 @@ public class Initiative_UI : MonoBehaviour
         timer = curveDuration;
         scale = growCurve.Evaluate(timer);
         SetScale(scale);
+    }
+
+    private void InstantShrink()
+    {
+        SetScale(growCurve.Evaluate(0));
     }
 
     private IEnumerator Shrink()

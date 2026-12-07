@@ -8,27 +8,27 @@ public class InitativeContainer : MonoBehaviour
     [SerializeField] private Transform container = default;
 
     private List<Initiative_UI> activeUIs = new List<Initiative_UI>();
-    private List<Character_Initiative> activeCharacters = new List<Character_Initiative>();
+    private List<Initiative_Turn> initiativeTurns = new List<Initiative_Turn>();
 
     private void Awake()
     {
         Manager_Initative.OnInitiativeUpdated += OnInitiativeUpdated;
-        Manager_Initative.OnCharacterTurnStart += OnCharacterTurnStart;
-        Manager_Initative.OnCharacterTurnEnd += OnCharacterTurnEnd;
+        Manager_Initative.OnTurnStart += OnTurnStart;
+        Manager_Initative.OnTurnEnd += OnTurnEnd;
 
         //Manager_Initative.OnInitiativeOrderUpdated += OnInitiativeOrderUpdated;
         //Manager_Initative.OnInitiativeSelectionUpdated += OnInitiativeSelectionUpdated;
     }
 
-    private void OnInitiativeUpdated(List<Character_Initiative> initiativeOrder)
+    private void OnInitiativeUpdated(List<Initiative_Turn> initiativeTurns)
     {
-        Setup(initiativeOrder);
+        Setup(initiativeTurns);
         OrderUI();
     }
 
-    private void OnCharacterTurnStart(Character_Initiative character_Initative)
+    private void OnTurnStart(Initiative_Turn turn)
     {
-        Initiative_UI ui = GetUIByCharacter(character_Initative);
+        Initiative_UI ui = GetUIByTurn(turn);
 
         if (ui == null)
             return;
@@ -36,9 +36,9 @@ public class InitativeContainer : MonoBehaviour
         ui.SetInitative(true);
     }
 
-    private void OnCharacterTurnEnd(Character_Initiative character_Initative)
+    private void OnTurnEnd(Initiative_Turn turn)
     {
-        Initiative_UI ui = GetUIByCharacter(character_Initative);
+        Initiative_UI ui = GetUIByTurn(turn);
 
         if (ui == null)
             return;
@@ -46,72 +46,78 @@ public class InitativeContainer : MonoBehaviour
         ui.SetInitative(false);
     }
 
-    private Initiative_UI GetUIByCharacter(Character_Initiative character_Initativer)
+    private Initiative_UI GetUIByTurn(Initiative_Turn turn)
     {
         foreach (Initiative_UI ui in activeUIs)
         {
-            if (ui.Character == character_Initativer)
+            if (ui.Turn == turn)
                 return ui;
         }
 
         return null;
     }
 
-    private void OnInitiativeSelectionUpdated(Character_Initiative character_Initative)
-    {
-        activeUIs.ForEach(a => a.SetInitative(a.Character == character_Initative));
-    }
+    //private void OnInitiativeSelectionUpdated(Character_Initiative character_Initative)
+    //{
+    //    activeUIs.ForEach(a => a.SetInitative(a.Character == character_Initative));
+    //}
 
-    private void Setup(List<Character_Initiative> initiativeOrder)
+    private void Setup(List<Initiative_Turn> initiativeOrder)
     {
-        List<Character_Initiative> charactersToAdd = new List<Character_Initiative>();
+        List<Initiative_Turn> turnsToAdd = new List<Initiative_Turn>();
         
-        foreach (Character_Initiative character_Initative in initiativeOrder)
+        foreach (Initiative_Turn turn in initiativeOrder)
         {
-            if (!activeCharacters.Contains(character_Initative))
+            if (!initiativeTurns.Contains(turn))
             {
-                charactersToAdd.Add(character_Initative);
+                turnsToAdd.Add(turn);
             }
         }
 
-        List<Character_Initiative> charactersToRemove = new List<Character_Initiative>();
+        List<Initiative_Turn> turnsToRemove = new List<Initiative_Turn>();
 
-        foreach (Character_Initiative characterToRemove in activeCharacters)
+        foreach (Initiative_Turn turnToRemove in initiativeTurns)
         {
-            if (!initiativeOrder.Contains(characterToRemove))
+            if (!initiativeOrder.Contains(turnToRemove))
             {
-                charactersToRemove.Add(characterToRemove);
+                turnsToRemove.Add(turnToRemove);
             }
         }
 
-        foreach (Character_Initiative character in charactersToAdd)
+        foreach (Initiative_Turn turn in turnsToAdd)
         {
-            SpawnInitativeUI(character);
+            SpawnInitativeUI(turn);
         }
 
-        foreach (Character_Initiative character in charactersToRemove)
+        foreach (Initiative_Turn turn in turnsToRemove)
         {
-            DestroyInitiativeUI(character);
+            DestroyInitiativeUI(turn);
         }
+
+        foreach (Initiative_UI ui in activeUIs)
+        {
+            ui.gameObject.SetActive(ui.Turn.Record.IsActive);
+        }
+
     }
 
-    private void SpawnInitativeUI(Character_Initiative character_Initative)
+    private void SpawnInitativeUI(Initiative_Turn turn)
     {
         Initiative_UI newUI = Instantiate(Initiative_UI_Prefab, container);
 
-        newUI.Setup(character_Initative);
+        newUI.Setup(turn);
 
         activeUIs.Add(newUI);
-        activeCharacters.Add(character_Initative);
+        initiativeTurns.Add(turn);
     }
 
-    private void DestroyInitiativeUI(Character_Initiative character_Initative)
+    private void DestroyInitiativeUI(Initiative_Turn turn)
     {
         Initiative_UI targetUI = null;
 
         foreach (Initiative_UI initiative_UI in activeUIs)
         {
-            if (initiative_UI.Character == character_Initative)
+            if (initiative_UI.Turn == turn)
             {
                 targetUI = initiative_UI;
                 break;
@@ -119,14 +125,14 @@ public class InitativeContainer : MonoBehaviour
         }
 
         activeUIs.Remove(targetUI);
-        activeCharacters.Remove(character_Initative);
+        initiativeTurns.Remove(turn);
 
         Destroy(targetUI.gameObject);
     }
     
     private void OrderUI()
     {
-        activeUIs = activeUIs.OrderByDescending(a => a.Character.Initiative).ToList();
+        activeUIs = activeUIs.OrderByDescending(a => a.Turn.Initiative).ToList();
 
         foreach(Initiative_UI initiative_UI in activeUIs)
         {

@@ -4366,6 +4366,15 @@ MonoBehaviour:
   - {r: 0, g: 0, b: 0.45882353, a: 1}
   - {r: 0.043137256, g: 0.24313726, b: 0.34117648, a: 1}
   - {r: 0.5019608, g: 0, b: 0, a: 1}
+  InitiativeEntries: []
+  InitiativeTurns: []
+  CurrentTurn:
+    Record:
+      Character: {fileID: 0}
+      InitativeColor: {r: 0, g: 0, b: 0, a: 0}
+      UnitCount: 0
+      Turns: []
+    Initiative: 0
 --- !u!4 &219123302
 Transform:
   m_ObjectHideFlags: 0
@@ -10614,7 +10623,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: fefd94fd241e5434781b8447434bc927, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 75e7dc95bd8a44f4ebb0c77c6b456cd9, type: 3}
   m_Color: {r: 0.735849, g: 0.735849, b: 0.735849, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -20211,66 +20220,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1156581880}
   m_CullTransparentMesh: 1
---- !u!1 &1158484527
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1158484528}
-  - component: {fileID: 1158484529}
-  m_Layer: 0
-  m_Name: Manager_Initiative (1)
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!4 &1158484528
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1158484527}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.1615012, y: 1.2857159, z: -0.0017281302}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1171810429}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1158484529
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1158484527}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e64d182d5fc6691449bd3749f2c337bc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  initiativeColors:
-  - {r: 0.5512282, g: 0.7921569, b: 0.32549024, a: 1}
-  - {r: 0.03404235, g: 0.8018868, b: 0.11935844, a: 1}
-  - {r: 0.118265904, g: 0.3490566, b: 0.018111428, a: 1}
-  - {r: 0.9528302, g: 0.92914146, b: 0.05842829, a: 1}
-  - {r: 0.9137255, g: 0.5467394, b: 0, a: 1}
-  - {r: 1, g: 0.45637324, b: 0.3820755, a: 1}
-  - {r: 0.6981132, g: 0.16099468, b: 0, a: 1}
-  - {r: 0.2735849, g: 0.06309251, b: 0, a: 1}
-  - {r: 0.41509432, g: 0.33146483, b: 0.20950516, a: 1}
-  - {r: 0.10679956, g: 0.9056604, b: 0.79483575, a: 1}
-  - {r: 0.043137256, g: 0.4841241, b: 0.8509804, a: 1}
-  - {r: 0.043253824, g: 0.24401973, b: 0.33962262, a: 1}
-  - {r: 0.38792422, g: 0, b: 0.6886792, a: 1}
-  - {r: 0.8490566, g: 0.5486828, b: 0.8038676, a: 1}
-  initiativeColorsPlayers: []
 --- !u!1 &1163709501
 GameObject:
   m_ObjectHideFlags: 0
@@ -20458,7 +20407,6 @@ Transform:
   - {fileID: 1451410318}
   - {fileID: 352769254}
   - {fileID: 219123302}
-  - {fileID: 1158484528}
   - {fileID: 1062820660}
   - {fileID: 2136445451}
   - {fileID: 1923398932}

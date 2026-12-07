@@ -10,7 +10,7 @@ public class CustomInitativePanel : MonoBehaviour
 
     private void Awake()
     {
-        Manager_Initative.OnCustomInitiativeRequest += OnCustomInitiativeRequest;
+        //Manager_Initative.OnCustomInitiativeRequest += OnCustomInitiativeRequest;
     }
 
     private void OnCustomInitiativeRequest(List<Character> characters)
@@ -24,9 +24,9 @@ public class CustomInitativePanel : MonoBehaviour
         {
             CustomInitiativeUI newUi = Instantiate(CustomInitiativeUI_Prefab, container);
 
-            newUi.Setup(character);
+            //newUi.Setup(character);
 
-            newUi.OnRemove += Remove;
+            //newUi.OnRemove += Remove;
 
             activePanels.Add(newUi);
         }
@@ -34,7 +34,7 @@ public class CustomInitativePanel : MonoBehaviour
 
     private void Remove(CustomInitiativeUI customInitiativeUI)
     {
-        customInitiativeUI.OnRemove -= Remove;
+        //customInitiativeUI.OnRemove -= Remove;
 
         activePanels.Remove(customInitiativeUI);
         Destroy(customInitiativeUI.gameObject);
