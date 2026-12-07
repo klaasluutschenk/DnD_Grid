@@ -10,8 +10,6 @@ public class Manager_Input_2 : MonoBehaviour
     public static Action OnSpawnRequest;
     public static Action OnStopSpawnRequest;
 
-    private List<Tile> movementTiles = new List<Tile>();
-    private Character_World movementCharacter;
     private Character characterToSpawn;
 
     private Tile highlightedTile;
