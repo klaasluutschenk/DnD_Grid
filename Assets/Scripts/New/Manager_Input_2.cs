@@ -23,6 +23,13 @@ public class Manager_Input_2 : MonoBehaviour
         Instance = this;
     }
 
+    private void OnDestroy()
+    {
+        Tile.OnTileEntered += OnTileEntered;
+        Tile.OnTileClicked -= OnTileClicked;
+        Tile.OnTileClickedAlternate -= OnTileClickedAlternate;
+    }
+
     public Coroutine Initialize()
     {
         return StartCoroutine(InitializeRoutine());
@@ -30,9 +37,11 @@ public class Manager_Input_2 : MonoBehaviour
 
     private IEnumerator InitializeRoutine()
     {
-        SwitchInput(InputState.Default);
+        ToggleInputState(InputState.Default);
 
         Tile.OnTileEntered += OnTileEntered;
+        Tile.OnTileClicked += OnTileClicked;
+        Tile.OnTileClickedAlternate += OnTileClickedAlternate;
 
         Debug.Log("Input Loaded");
 
@@ -43,6 +52,128 @@ public class Manager_Input_2 : MonoBehaviour
     {
         Controls();
         HardReset();
+    }
+
+    private void OnTileClicked(Tile tile)
+    {
+        switch (inputState)
+        {
+            case InputState.Default:
+                ApplyDefaultEffect(tile);
+                break;
+            case InputState.Movement:
+                OnTileClicked_Movement(tile);
+                break;
+            case InputState.Armor:
+                ApplyDefaultEffect(tile);
+                break;
+            case InputState.Barrier:
+                ApplyDefaultEffect(tile);
+                break;
+            case InputState.Bleed:
+                ApplyDefaultEffect(tile);
+                break;
+            case InputState.Blinded:
+                ApplyDefaultEffect(tile);
+                break;
+            case InputState.Burn:
+                ApplyDefaultEffect(tile);
+                break;
+            case InputState.Reload:
+                ApplyDefaultEffect(tile);
+                break;
+            case InputState.Root:
+                ApplyDefaultEffect(tile);
+                break;
+            case InputState.Slowed:
+                ApplyDefaultEffect(tile);
+                break;
+            case InputState.Stun:
+                ApplyDefaultEffect(tile);
+                break;
+            case InputState.Venom:
+                ApplyDefaultEffect(tile);
+                break;
+            case InputState.Initiative:
+                OnTileClicked_Initiative(tile);
+                break;
+            case InputState.Spawning:
+                OnTileClicked_Spawning(tile);
+                break;
+            case InputState.TrueDamage:
+                ApplyDefaultEffect(tile);
+                break;
+            case InputState.CustomImage:
+                OnTileClicked_CustomImage(tile);
+                break;
+            case InputState.SpellPierce:
+                ApplyDefaultEffect(tile);
+                break;
+            case InputState.ArmorPierce:
+                ApplyDefaultEffect(tile);
+                break;
+            default:
+                break;
+        }
+    }
+
+    private void OnTileClickedAlternate(Tile tile)
+    {
+        switch (inputState)
+        {
+            case InputState.Default:
+                ApplyAlternateEffect(tile);
+                break;
+            case InputState.Movement:
+                break;
+            case InputState.Armor:
+                ApplyAlternateEffect(tile);
+                break;
+            case InputState.Barrier:
+                ApplyAlternateEffect(tile);
+                break;
+            case InputState.Bleed:
+                ApplyAlternateEffect(tile);
+                break;
+            case InputState.Blinded:
+                ApplyAlternateEffect(tile);
+                break;
+            case InputState.Burn:
+                ApplyAlternateEffect(tile);
+                break;
+            case InputState.Reload:
+                ApplyAlternateEffect(tile);
+                break;
+            case InputState.Root:
+                ApplyAlternateEffect(tile);
+                break;
+            case InputState.Slowed:
+                ApplyAlternateEffect(tile);
+                break;
+            case InputState.Stun:
+                ApplyAlternateEffect(tile);
+                break;
+            case InputState.Venom:
+                ApplyAlternateEffect(tile);
+                break;
+            case InputState.Initiative:
+                break;
+            case InputState.Spawning:
+                break;
+            case InputState.TrueDamage:
+                ApplyAlternateEffect(tile);
+                break;
+            case InputState.CustomImage:
+                break;
+            case InputState.SpellPierce:
+                ApplyAlternateEffect(tile);
+                break;
+            case InputState.ArmorPierce:
+                ApplyAlternateEffect(tile);
+                break;
+            default:
+                break;
+        }
     }
 
     private void ToggleInputState(InputState newInputState)
@@ -57,7 +188,7 @@ public class Manager_Input_2 : MonoBehaviour
 
     private void ResetInputState()
     {
-        SwitchInput(InputState.Default);
+        ToggleInputState(InputState.Default);
         Manager_Cursor.Instance.ResetCursor();
     }
 
@@ -96,22 +227,6 @@ public class Manager_Input_2 : MonoBehaviour
         TooltipControls();
     }
 
-    private void SwitchInput(InputState inputState)
-    {
-        Tile.OnTileClicked -= ApplyDefaultEffect;
-        Tile.OnTileClickedAlternate -= ApplyAlternateEffect;
-
-        ToggleInputState(inputState);
-
-        if (!IsInEffectinputState())
-        {
-            return;
-        }
-
-        Tile.OnTileClicked += ApplyDefaultEffect;
-        Tile.OnTileClickedAlternate += ApplyAlternateEffect;
-    }
-
     private void HardReset()
     {
         if (!Input.GetKeyDown(KeyCode.Equals))
@@ -120,13 +235,6 @@ public class Manager_Input_2 : MonoBehaviour
         }
 
         inputState = InputState.Default;
-
-        Tile.OnTileClicked -= ApplyDefaultEffect;
-        Tile.OnTileClickedAlternate -= ApplyAlternateEffect;
-        Tile.OnTileClicked -= OnTileClicked_Movement;
-        Tile.OnTileClicked -= OnTileClicked_Initiative;
-        Tile.OnTileClicked -= OnTileClicked_Spawning;
-        Tile.OnTileClicked -= OnTileClicked_CustomImage;
 
         ClearMovementCharacter();
         ClearMovementTiles();
@@ -142,14 +250,11 @@ public class Manager_Input_2 : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.LeftShift) && inputState == InputState.Default)
         {
-            SwitchInput(InputState.Movement);
-
-            Tile.OnTileClicked += OnTileClicked_Movement;
+            ToggleInputState(InputState.Movement);
         }
 
         if (Input.GetKeyUp(KeyCode.LeftShift) && inputState == InputState.Movement)
         {
-            Tile.OnTileClicked -= OnTileClicked_Movement;
             ResetInputState();
             ClearMovementTiles();
         }
@@ -289,112 +394,67 @@ public class Manager_Input_2 : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Alpha1))
         {
-            SwitchInput(InputState.Armor);
+            ToggleInputState(InputState.Armor);
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha2))
         {
-            SwitchInput(InputState.Barrier);
+            ToggleInputState(InputState.Barrier);
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha3))
         {
-            SwitchInput(InputState.Bleed);
+            ToggleInputState(InputState.Bleed);
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha4))
         {
-            SwitchInput(InputState.Blinded);
+            ToggleInputState(InputState.Blinded);
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha5))
         {
-            SwitchInput(InputState.Burn);
+            ToggleInputState(InputState.Burn);
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha6))
         {
-            SwitchInput(InputState.Reload);
+            ToggleInputState(InputState.Reload);
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha7))
         {
-            SwitchInput(InputState.Root);
+            ToggleInputState(InputState.Root);
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha8))
         {
-            SwitchInput(InputState.Slowed);
+            ToggleInputState(InputState.Slowed);
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha9))
         {
-            SwitchInput(InputState.Stun);
+            ToggleInputState(InputState.Stun);
         }
 
         if (Input.GetKeyDown(KeyCode.Alpha0))
         {
-            SwitchInput(InputState.Venom);
+            ToggleInputState(InputState.Venom);
         }
 
         if (Input.GetKeyDown(KeyCode.Tab))
         {
-            SwitchInput(InputState.TrueDamage);
+            ToggleInputState(InputState.TrueDamage);
         }
 
         if (Input.GetKeyDown(KeyCode.P))
         {
-            SwitchInput(InputState.SpellPierce);
+            ToggleInputState(InputState.SpellPierce);
         }
 
         if (Input.GetKeyDown(KeyCode.O))
         {
-            SwitchInput(InputState.ArmorPierce);
-        }
-    }
-
-    private bool IsInEffectinputState()
-    {
-        switch (inputState)
-        {
-            case InputState.Default:
-                return true;
-            case InputState.Movement:
-                return false;
-            case InputState.Armor:
-                return true;
-            case InputState.Barrier:
-                return true;
-            case InputState.Bleed:
-                return true;
-            case InputState.Blinded:
-                return true;
-            case InputState.Burn:
-                return true;
-            case InputState.Reload:
-                return true;
-            case InputState.Root:
-                return true;
-            case InputState.Slowed:
-                return true;
-            case InputState.Stun:
-                return true;
-            case InputState.Venom:
-                return true;
-            case InputState.Initiative:
-                return false;
-            case InputState.Spawning:
-                return false;
-            case InputState.TrueDamage:
-                return true;
-            case InputState.CustomImage:
-                return true;
-            case InputState.SpellPierce:
-                return true;
-            case InputState.ArmorPierce:
-                return true;
-            default:
-                return false;
+            ToggleInputState(InputState.ArmorPierce);
         }
     }
 
@@ -508,18 +568,14 @@ public class Manager_Input_2 : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Z) && inputState == InputState.Default)
         {
-            SwitchInput(InputState.Spawning);
+            ToggleInputState(InputState.Spawning);
             OnSpawnRequest?.Invoke();
-
-            Tile.OnTileClicked += OnTileClicked_Spawning;
         }
 
         if (Input.GetMouseButtonDown(1) && inputState == InputState.Spawning)
         {
             OnStopSpawnRequest?.Invoke();
             ResetInputState();
-
-            Tile.OnTileClicked -= OnTileClicked_Spawning;
         }
     }
 
@@ -527,13 +583,11 @@ public class Manager_Input_2 : MonoBehaviour
     {
         if (characterToSpawn == null)
         {
-            // return 1
             return;
         }
 
         if (tile.HasWorldEntity)
         {
-            // return 2
             return;
         }
 
@@ -574,14 +628,11 @@ public class Manager_Input_2 : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.LeftAlt) && inputState == InputState.Default)
         {
-            SwitchInput(InputState.Initiative);
-
-            Tile.OnTileClicked += OnTileClicked_Initiative;
+            ToggleInputState(InputState.Initiative);
         }
 
         if (Input.GetKeyUp(KeyCode.LeftAlt) && inputState == InputState.Initiative)
         {
-            Tile.OnTileClicked -= OnTileClicked_Initiative;
             ResetInputState();
         }
     }
@@ -604,14 +655,11 @@ public class Manager_Input_2 : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.RightAlt) && inputState == InputState.Default)
         {
-            SwitchInput(InputState.CustomImage);
-
-            Tile.OnTileClicked += OnTileClicked_CustomImage;
+            ToggleInputState(InputState.CustomImage);
         }
 
         if (Input.GetKeyUp(KeyCode.RightAlt) && inputState == InputState.CustomImage)
         {
-            Tile.OnTileClicked -= OnTileClicked_CustomImage;
             ResetInputState();
         }
     }
