@@ -125,7 +125,7 @@ public class Manager_Initative : MonoBehaviour
                 additionalTurn.Record = newRecord;
                 additionalTurn.Initiative = initiative;
 
-                newRecord.Turns.Add(newTurn);
+                newRecord.Turns.Add(additionalTurn);
                 InitiativeTurns.Add(additionalTurn);
             }
         }
@@ -243,6 +243,7 @@ public class Manager_Initative : MonoBehaviour
         if (InitiativeTurns.Count == 0)
         {
             Debug.LogWarning("Please add at least one character to the initiative!");
+            return;
         }
 
         SelectTurn(InitiativeTurns.FirstOrDefault());
@@ -275,7 +276,7 @@ public class Manager_Initative : MonoBehaviour
             index++;
 
         int breakOff = 0;
-        int breakOffLimit = 30;
+        int breakOffLimit = InitiativeTurns.Count;
 
         while (!InitiativeTurns[index].Record.IsActive && breakOff < breakOffLimit)
         {

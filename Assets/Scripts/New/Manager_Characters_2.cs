@@ -59,7 +59,10 @@ public class Manager_Characters_2 : MonoBehaviour
             return;
         }
 
-        Manager_Initative.Instance.AddToInitiative(character);
+        if (!character.HasNoInitiative)
+        {
+            Manager_Initative.Instance.AddToInitiative(character);
+        }
 
         Character_World newWorldCharacter = Instantiate(GetCharacterPrefab(character.EntitySize), characterContainer);
 

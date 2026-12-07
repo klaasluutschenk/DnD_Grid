@@ -146,7 +146,10 @@ public class Character_World : World_Entity
 
         this.character = character;
 
-        SetInitativeColor(Manager_Initative.Instance.GetRecord(character).InitativeColor);
+        if (!character.HasNoInitiative)
+        {
+            SetInitativeColor(Manager_Initative.Instance.GetRecord(character).InitativeColor);
+        }
 
         SetupStats();
 
