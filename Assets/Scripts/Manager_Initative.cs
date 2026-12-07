@@ -331,7 +331,12 @@ public class Manager_Initative : MonoBehaviour
 
     private void OnCharacterSet(Initiative_Turn turn)
     {
-        Initiative_Turn newTurn = new Initiative_Turn()
+        if (!customInitiativesToSetup.Contains(turn.Record))
+        {
+            return;
+        }
+
+            Initiative_Turn newTurn = new Initiative_Turn()
         {
             Record = turn.Record,
             Initiative = turn.Initiative
