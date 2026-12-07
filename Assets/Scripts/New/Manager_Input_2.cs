@@ -59,40 +59,23 @@ public class Manager_Input_2 : MonoBehaviour
         switch (inputState)
         {
             case InputState.Default:
+            case InputState.Armor:
+            case InputState.Barrier:
+            case InputState.Bleed:
+            case InputState.Blinded:
+            case InputState.Burn:
+            case InputState.Reload:
+            case InputState.Root:
+            case InputState.Slowed:
+            case InputState.Stun:
+            case InputState.Venom:
+            case InputState.TrueDamage:
+            case InputState.SpellPierce:
+            case InputState.ArmorPierce:
                 ApplyDefaultEffect(tile);
                 break;
             case InputState.Movement:
                 OnTileClicked_Movement(tile);
-                break;
-            case InputState.Armor:
-                ApplyDefaultEffect(tile);
-                break;
-            case InputState.Barrier:
-                ApplyDefaultEffect(tile);
-                break;
-            case InputState.Bleed:
-                ApplyDefaultEffect(tile);
-                break;
-            case InputState.Blinded:
-                ApplyDefaultEffect(tile);
-                break;
-            case InputState.Burn:
-                ApplyDefaultEffect(tile);
-                break;
-            case InputState.Reload:
-                ApplyDefaultEffect(tile);
-                break;
-            case InputState.Root:
-                ApplyDefaultEffect(tile);
-                break;
-            case InputState.Slowed:
-                ApplyDefaultEffect(tile);
-                break;
-            case InputState.Stun:
-                ApplyDefaultEffect(tile);
-                break;
-            case InputState.Venom:
-                ApplyDefaultEffect(tile);
                 break;
             case InputState.Initiative:
                 OnTileClicked_Initiative(tile);
@@ -100,19 +83,8 @@ public class Manager_Input_2 : MonoBehaviour
             case InputState.Spawning:
                 OnTileClicked_Spawning(tile);
                 break;
-            case InputState.TrueDamage:
-                ApplyDefaultEffect(tile);
-                break;
             case InputState.CustomImage:
                 OnTileClicked_CustomImage(tile);
-                break;
-            case InputState.SpellPierce:
-                ApplyDefaultEffect(tile);
-                break;
-            case InputState.ArmorPierce:
-                ApplyDefaultEffect(tile);
-                break;
-            default:
                 break;
         }
     }
@@ -122,56 +94,20 @@ public class Manager_Input_2 : MonoBehaviour
         switch (inputState)
         {
             case InputState.Default:
-                ApplyAlternateEffect(tile);
-                break;
-            case InputState.Movement:
-                break;
             case InputState.Armor:
-                ApplyAlternateEffect(tile);
-                break;
             case InputState.Barrier:
-                ApplyAlternateEffect(tile);
-                break;
             case InputState.Bleed:
-                ApplyAlternateEffect(tile);
-                break;
             case InputState.Blinded:
-                ApplyAlternateEffect(tile);
-                break;
             case InputState.Burn:
-                ApplyAlternateEffect(tile);
-                break;
             case InputState.Reload:
-                ApplyAlternateEffect(tile);
-                break;
             case InputState.Root:
-                ApplyAlternateEffect(tile);
-                break;
             case InputState.Slowed:
-                ApplyAlternateEffect(tile);
-                break;
             case InputState.Stun:
-                ApplyAlternateEffect(tile);
-                break;
             case InputState.Venom:
-                ApplyAlternateEffect(tile);
-                break;
-            case InputState.Initiative:
-                break;
-            case InputState.Spawning:
-                break;
             case InputState.TrueDamage:
-                ApplyAlternateEffect(tile);
-                break;
-            case InputState.CustomImage:
-                break;
             case InputState.SpellPierce:
-                ApplyAlternateEffect(tile);
-                break;
             case InputState.ArmorPierce:
                 ApplyAlternateEffect(tile);
-                break;
-            default:
                 break;
         }
     }
