@@ -13,6 +13,11 @@ public class CustomInitativePanel : MonoBehaviour
         Manager_Initative.OnCustomInitiativeRequest += OnCustomInitiativeRequest;
     }
 
+    private void OnDestroy()
+    {
+        Manager_Initative.OnCustomInitiativeRequest -= OnCustomInitiativeRequest;
+    }
+
     private void OnCustomInitiativeRequest(List<Initiative_Record> records)
     {
         activePanels.ForEach(ap => Destroy(ap.gameObject));

@@ -34,6 +34,11 @@ public class Manager_Initative : MonoBehaviour
         Instance = this;
     }
 
+    private void OnDestroy()
+    {
+        CustomInitiativeUI.OnTurnSet -= OnCharacterSet;
+    }
+
     public Coroutine Initialize()
     {
         return StartCoroutine(InitializeRoutine());
@@ -326,16 +331,19 @@ public class Manager_Initative : MonoBehaviour
 
     private void OnCharacterSet(Initiative_Turn turn)
     {
-        Initiative_Turn newTurn = new Initiative_Turn();
+        Initiative_Turn newTurn = new Initiative_Turn()
+        {
+            Record = turn.Record,
+            Initiative = turn.Initiative
+        };
 
-        newTurn.Record = turn.Record;
-        newTurn.Initiative = turn.Initiative;
 
         turn.Record.Turns.Add(newTurn);
         InitiativeTurns.Add(newTurn);
 
+        customInitiativesToSetup.Remove(turn.Record);
+
         UpdateInitiativeOrder();
-        OnInitiativeUpdated?.Invoke(InitiativeTurns);
     }
 }
 
@@ -355,42 +363,3 @@ public class Initiative_Turn
     public Initiative_Record Record;
     public int Initiative;
 }
-
-#region Old
-
-//private List<Character_Initiative> activeCharacters = new List<Character_Initiative>();
-//private List<Initiative_Record> inactiveCharacters = new List<Initiative_Record>();
-//private Character_Initiative activeCharacter;
-
-//[Serializable]
-//public class Character_Initiative
-//{
-//    public Character Character;
-
-//    public int Initiative;
-//    public Color InitativeColor;
-
-//    public int unitCount;
-
-//    public Character_Initiative(Character character, int initiative, Color initiativeColor)
-//    {
-//        Character = character;
-//        Initiative = initiative;
-//        InitativeColor = initiativeColor;
-//    }
-//}
-
-//[Serializable]
-//public class Character_Initiative_Custom
-//{
-//    public Character Character;
-//    public int Initiative;
-
-//    public Character_Initiative_Custom(Character character, int initiative)
-//    {
-//        Character = character;
-//        Initiative = initiative;
-//    }
-//}
-
-#endregion
