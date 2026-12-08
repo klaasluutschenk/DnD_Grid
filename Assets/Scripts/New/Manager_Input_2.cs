@@ -25,6 +25,7 @@ public class Manager_Input_2 : MonoBehaviour
     private void OnDestroy()
     {
         Tile.OnTileEntered -= OnTileEntered;
+        Tile.OnTileExited -= OnTileExited;
         Tile.OnTileClicked -= OnTileClicked;
         Tile.OnTileClickedAlternate -= OnTileClickedAlternate;
     }
@@ -36,9 +37,10 @@ public class Manager_Input_2 : MonoBehaviour
 
     private IEnumerator InitializeRoutine()
     {
-        ToggleInputState(InputState.Default);
+        Manager_Cursor.Instance.SetCursor(InputState.Default);
 
         Tile.OnTileEntered += OnTileEntered;
+        Tile.OnTileExited += OnTileExited;
         Tile.OnTileClicked += OnTileClicked;
         Tile.OnTileClickedAlternate += OnTileClickedAlternate;
 
@@ -345,9 +347,17 @@ public class Manager_Input_2 : MonoBehaviour
         highlightedTile = tile;
     }
 
+    private void OnTileExited(Tile tile)
+    {
+        if (highlightedTile == tile)
+        {
+            highlightedTile = null;
+        }
+    }
+
     private void TooltipControls()
     {
-        if (Input.GetKey(KeyCode.Space))
+        if (Input.GetKey(KeyCode.Space) && highlightedTile != null)
         {
             Manager_Tooltip.Instance.SetToolTip(highlightedTile);
         }

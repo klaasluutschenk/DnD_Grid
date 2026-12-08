@@ -65,6 +65,7 @@ public class Tile : MonoBehaviour
     public static Action<Tile> OnTileClicked;
     public static Action<Tile> OnTileClickedAlternate;
     public static Action<Tile> OnTileEntered;
+    public static Action<Tile> OnTileExited;
 
     public Tile UpNeighbour => upNeighbour;
     public Tile RightNeighbour => rightNeighbour;
@@ -103,6 +104,7 @@ public class Tile : MonoBehaviour
     private void OnMouseExit()
     {
         Highlight(false);
+        OnTileExited?.Invoke(this);
     }
 
     public void Highlight(bool isHighlighted)

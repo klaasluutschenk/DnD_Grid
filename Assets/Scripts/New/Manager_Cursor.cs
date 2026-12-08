@@ -41,6 +41,12 @@ public class Manager_Cursor : MonoBehaviour
 
         Texture2D cursorTexture = GetCursorTexture(inputState);
 
+        if (cursorTexture == null)
+        {
+            Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
+            return;
+        }
+
         Cursor.SetCursor(
             cursorTexture,
             new Vector2(cursorTexture.width / 2, cursorTexture.height / 2),
