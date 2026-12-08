@@ -207,21 +207,25 @@ public class Manager_Input_2 : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.LeftShift))
             {
                 SetInputState(InputState.Movement);
+                return;
             }
 
             if (Input.GetKeyDown(KeyCode.Z))
             {
                 ToggleInputState(InputState.Spawning);
+                return;
             }
 
             if (Input.GetKeyDown(KeyCode.LeftAlt))
             {
                 ToggleInputState(InputState.Initiative);
+                return;
             }
 
             if (Input.GetKeyDown(KeyCode.RightAlt) && inputState == InputState.Default)
             {
                 ToggleInputState(InputState.CustomImage);
+                return;
             }
         }
 
