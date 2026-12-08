@@ -50,8 +50,14 @@ public class Manager_Input_2 : MonoBehaviour
 
     private void Update()
     {
-        Controls();
-        HardReset();
+        if (Input.GetKeyDown(KeyCode.Equals))
+        {
+            ResetInputState();
+            return;
+        }
+
+        ProcessControls();
+        TooltipControls();
     }
 
     private void OnTileClicked(Tile tile)
@@ -170,60 +176,62 @@ public class Manager_Input_2 : MonoBehaviour
         }
     }
 
-    private void Controls()
+    private void ProcessControls()
     {
-        MovementControls();
-        
-        if (inputState == InputState.Movement)
+        switch(inputState)
         {
-            return;
+            case InputState.Movement:
+                MovementControls();
+                return;
+
+            case InputState.Initiative:
+                InitiativeControls();
+                return;
+
+            case InputState.CustomImage:
+                CustomImageControls();
+                return;
+
+            case InputState.Spawning:
+                SpawningControls();
+                return;
         }
 
-        InitiativeControls();
+        ProcessToolShortcuts();
+    }
 
-        if (inputState == InputState.Initiative)
+    private void ProcessToolShortcuts()
+    {
+        if (inputState == InputState.Default)
         {
-            return;
-        }
+            if (Input.GetKeyDown(KeyCode.LeftShift))
+            {
+                SetInputState(InputState.Movement);
+            }
 
-        CustomImageControls();
+            if (Input.GetKeyDown(KeyCode.Z))
+            {
+                ToggleInputState(InputState.Spawning);
+            }
 
-        if (inputState == InputState.CustomImage)
-        {
-            return;
-        }
+            if (Input.GetKeyDown(KeyCode.LeftAlt))
+            {
+                ToggleInputState(InputState.Initiative);
+            }
 
-        SpawningControls();
-
-        if (inputState == InputState.Spawning)
-        {
-            return;
+            if (Input.GetKeyDown(KeyCode.RightAlt) && inputState == InputState.Default)
+            {
+                ToggleInputState(InputState.CustomImage);
+            }
         }
 
         EffectsControls();
-
-        TooltipControls();
-    }
-
-    private void HardReset()
-    {
-        if (!Input.GetKeyDown(KeyCode.Equals))
-        {
-            return;
-        }
-
-        ResetInputState();
     }
 
     #region Movement
 
     private void MovementControls()
     {
-        if (Input.GetKeyDown(KeyCode.LeftShift) && inputState == InputState.Default)
-        {
-            SetInputState(InputState.Movement);
-        }
-
         if (Input.GetKeyUp(KeyCode.LeftShift) && inputState == InputState.Movement)
         {
             ResetInputState();
@@ -313,11 +321,6 @@ public class Manager_Input_2 : MonoBehaviour
 
     private void SpawningControls()
     {
-        if (Input.GetKeyDown(KeyCode.Z) && inputState == InputState.Default)
-        {
-            ToggleInputState(InputState.Spawning);
-        }
-
         if (Input.GetMouseButtonDown(1) && inputState == InputState.Spawning)
         {
             ResetInputState();
@@ -356,11 +359,6 @@ public class Manager_Input_2 : MonoBehaviour
 
     private void InitiativeControls()
     {
-        if (Input.GetKeyDown(KeyCode.LeftAlt) && inputState == InputState.Default)
-        {
-            ToggleInputState(InputState.Initiative);
-        }
-
         if (Input.GetKeyUp(KeyCode.LeftAlt) && inputState == InputState.Initiative)
         {
             ResetInputState();
@@ -383,11 +381,6 @@ public class Manager_Input_2 : MonoBehaviour
 
     private void CustomImageControls()
     {
-        if (Input.GetKeyDown(KeyCode.RightAlt) && inputState == InputState.Default)
-        {
-            ToggleInputState(InputState.CustomImage);
-        }
-
         if (Input.GetKeyUp(KeyCode.RightAlt) && inputState == InputState.CustomImage)
         {
             ResetInputState();
