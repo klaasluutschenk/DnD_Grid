@@ -5,6 +5,9 @@ public class Ability : ScriptableObject
 {
     public string Name;
 
+    public bool HasSubtitle;
+    [TextArea] public string Subtitle;
+
     public bool HasDescription;
     [TextArea] public string Description;
 
