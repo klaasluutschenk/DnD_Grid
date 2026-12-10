@@ -15,11 +15,7 @@ MonoBehaviour:
   Name: Filleting Knife
   HasDescription: 1
   Description: Melee Attack
-  HasOutcomes: 0
-  Outcome1: 
-  Outcome2: 
-  Outcome3: 
-  HasOutcome1: 0
+  HasOutcome1: 1
   Outcome1Roll: 0
   Outcome1Description: Miss
   HasOutcome2: 1
