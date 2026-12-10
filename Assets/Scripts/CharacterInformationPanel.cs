@@ -27,6 +27,7 @@ public class CharacterInformationPanel : MonoBehaviour
     private List<Stat_UI> activeStatUIs = new List<Stat_UI>();
     private List<StatusEffect_UI> activeStatusEffectUIs = new List<StatusEffect_UI>();
 
+    private bool isShowingDynamicCharacter = false;
     private Character currentDefaultCharacter = null;
     private Coroutine refreshRoutine = null;
 
@@ -42,6 +43,11 @@ public class CharacterInformationPanel : MonoBehaviour
 
     private void OnTurnStart(Initiative_Turn turn)
     {
+        if (isShowingDynamicCharacter)
+        {
+            return;
+        }
+
         RestorePanelToDefault();
     }
 
@@ -91,9 +97,11 @@ public class CharacterInformationPanel : MonoBehaviour
         SetupCharacter(data);
     }
 
-    public void SetupCharacter(CharacterPresentationData characterPresentationData,bool clearDefaultCharacter = false)
+    public void SetupCharacter(CharacterPresentationData characterPresentationData,bool showDynamicCharacter = false)
     {
-        if(clearDefaultCharacter)
+        isShowingDynamicCharacter = showDynamicCharacter;
+
+        if(showDynamicCharacter)
         {
             currentDefaultCharacter = null;
         }
