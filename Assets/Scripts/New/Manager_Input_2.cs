@@ -357,7 +357,7 @@ public class Manager_Input_2 : MonoBehaviour
 
     private void TooltipControls()
     {
-        if (Input.GetKeyDown(KeyCode.Space) && highlightedTile != null)
+        if (Input.GetKeyDown(KeyCode.Space))
         {
             Manager_Tooltip.Instance.StartToolTip(highlightedTile);
         }

@@ -26,7 +26,10 @@ public class CharacterInformationPanel : MonoBehaviour
     private List<PlayerAbility_UI> activeAbilityUIs = new List<PlayerAbility_UI>();
     private List<Stat_UI> activeStatUIs = new List<Stat_UI>();
     private List<StatusEffect_UI> activeStatusEffectUIs = new List<StatusEffect_UI>();
-    
+
+    private Character currentDefaultCharacter = null;
+    private Coroutine refreshRoutine = null;
+
     private void Awake()
     {
         Manager_Initative.OnTurnStart += OnTurnStart;
@@ -56,6 +59,13 @@ public class CharacterInformationPanel : MonoBehaviour
             return;
         }
 
+        if (record.Character == currentDefaultCharacter)
+        {
+            return;
+        }
+
+        currentDefaultCharacter = record.Character;
+
         CharacterPresentationData data = new()
         {
             CharacterSprite= record.Character.Sprite,
@@ -81,8 +91,13 @@ public class CharacterInformationPanel : MonoBehaviour
         SetupCharacter(data);
     }
 
-    public void SetupCharacter(CharacterPresentationData characterPresentationData)
+    public void SetupCharacter(CharacterPresentationData characterPresentationData,bool clearDefaultCharacter = false)
     {
+        if(clearDefaultCharacter)
+        {
+            currentDefaultCharacter = null;
+        }
+
         image_UnitIcon.sprite = characterPresentationData.CharacterSprite;
         image_UnitIcon.color = GetUnitIconColor(characterPresentationData.InitiativeColor);
         image_InitiativeColor.color = characterPresentationData.InitiativeColor;
@@ -192,8 +207,6 @@ public class CharacterInformationPanel : MonoBehaviour
         float luminance = (0.299f * color.r) + (0.587f * color.g) + (0.114f * color.b);
         return (luminance > 0.8f) ? Color.black : Color.white;
     }
-
-    private Coroutine refreshRoutine = null;
 
     private void RefreshContainer()
     {

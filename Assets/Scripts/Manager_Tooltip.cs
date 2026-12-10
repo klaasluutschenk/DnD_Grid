@@ -2,12 +2,15 @@ using UnityEngine;
 using System.Collections;
 using UnityEngine.UI;
 using TMPro;
+using Unity.VisualScripting;
 
 public class Manager_Tooltip : MonoBehaviour
 {
     public static Manager_Tooltip Instance;
 
     [SerializeField] private CharacterInformationPanel characterInformationPanel = default;
+
+    private Character_World displayedCharacter = null;
 
     private void Awake()
     {
@@ -49,11 +52,18 @@ public class Manager_Tooltip : MonoBehaviour
 
         Character_World character = tile.World_Entity as Character_World;
 
-        if (character == null)
+        if (character == null || character.Character == null)
         {
             ClearTooltip();
             return;
         }
+
+        if (character == displayedCharacter)
+        {
+            return;
+        }
+
+        displayedCharacter = character;
 
         Initiative_Record record = Manager_Initative.Instance.GetRecord(character.Character);
 
@@ -79,11 +89,12 @@ public class Manager_Tooltip : MonoBehaviour
             BlindedValue = (int)character.Blinded.StatValue
         };
 
-        characterInformationPanel.SetupCharacter(data);
+        characterInformationPanel.SetupCharacter(data, true);
     }
 
     public void ClearTooltip()
     {
         characterInformationPanel.RestorePanelToDefault();
+        displayedCharacter = null;
     }
 }
