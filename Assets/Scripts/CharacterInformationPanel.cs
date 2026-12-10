@@ -16,6 +16,7 @@ public class CharacterInformationPanel : MonoBehaviour
 
     [SerializeField] private Transform abilityContainer = default;
     [SerializeField] private PlayerAbility_UI abilityPrefab = default;
+    [SerializeField] private ScrollRect abilityScrollRect = default;
 
     [SerializeField] private Transform StatContainer = default;
     [SerializeField] private Stat_UI statPrefab = default;
@@ -29,7 +30,6 @@ public class CharacterInformationPanel : MonoBehaviour
 
     private bool isShowingDynamicCharacter = false;
     private Character currentDefaultCharacter = null;
-    private Coroutine refreshRoutine = null;
 
     private void Awake()
     {
@@ -218,41 +218,17 @@ public class CharacterInformationPanel : MonoBehaviour
 
     private void RefreshContainer()
     {
-        if (refreshRoutine != null)
-        {
-            StopCoroutine(refreshRoutine);
-            refreshRoutine = null;
-        }
+        abilityScrollRect.StopMovement();
+        abilityScrollRect.verticalNormalizedPosition = 1f;
 
-        refreshRoutine = StartCoroutine(RefreshContainerRoutine());
+        Canvas.ForceUpdateCanvases();
+
+        LayoutRebuilder.ForceRebuildLayoutImmediate(
+            abilityContainer.GetComponent<RectTransform>()
+        );
+
+        Canvas.ForceUpdateCanvases();
     }
-
-    // Very Hacky solution to circumvent the dynamic size breaking.
-    private IEnumerator RefreshContainerRoutine()
-    {
-        abilityContainer.gameObject.SetActive(false);
-
-        yield return null;
-
-        abilityContainer.gameObject.SetActive(true);
-
-        yield return null;
-
-        abilityContainer.gameObject.SetActive(false);
-
-        yield return null;
-
-        abilityContainer.gameObject.SetActive(true);
-
-        yield return null;
-
-        abilityContainer.gameObject.SetActive(false);
-
-        yield return null;
-
-        abilityContainer.gameObject.SetActive(true);
-    }
-
 }
 
 public class CharacterPresentationData

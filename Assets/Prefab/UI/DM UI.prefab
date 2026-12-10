@@ -1966,6 +1966,7 @@ MonoBehaviour:
   text_Team: {fileID: 0}
   abilityContainer: {fileID: 5157638777313178563}
   abilityPrefab: {fileID: 954087513227197546, guid: 91f40fa249e4ef045a3016dc3c1474be, type: 3}
+  abilityScrollRect: {fileID: 0}
   StatContainer: {fileID: 0}
   statPrefab: {fileID: 0}
   statusEffectContainer: {fileID: 0}
@@ -8799,7 +8800,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.1882353, g: 0.1882353, b: 0.1882353, a: 1}
+  m_Color: {r: 0.16078432, g: 0.16078432, b: 0.16078432, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -8835,6 +8836,7 @@ MonoBehaviour:
   text_Team: {fileID: 613539416782786815}
   abilityContainer: {fileID: 4386484311602829357}
   abilityPrefab: {fileID: 1418960124772518377, guid: 1dae6badefbe61e48be963900054bee8, type: 3}
+  abilityScrollRect: {fileID: 3551458098298663028}
   StatContainer: {fileID: 6573183494496810058}
   statPrefab: {fileID: 9208647773759581647, guid: 17a0e8cb0e9087f4c89388165c810df2, type: 3}
   statusEffectContainer: {fileID: 4602760883986364188}

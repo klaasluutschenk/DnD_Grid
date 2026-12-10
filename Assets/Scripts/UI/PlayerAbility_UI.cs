@@ -28,6 +28,10 @@ public class PlayerAbility_UI : MonoBehaviour
         abilityDescription.gameObject.SetActive(ability.HasDescription);
         abilityDescription.text = ability.Description;
 
+        bool hasOutcomes = (ability.HasOutcome1 || ability.HasOutcome2 || ability.HasOutcome3);
+        Vector4 margins = new Vector4(0, 0, 0, hasOutcomes ? 20f : 0f);
+        abilityDescription.margin = margins;
+
         outcome1.SetActive(ability.HasOutcome1);
         outcome1Roll.text = GetOutcomeText(ability.Outcome1Roll);
         outcome1Description.text = ability.Outcome1Description;
