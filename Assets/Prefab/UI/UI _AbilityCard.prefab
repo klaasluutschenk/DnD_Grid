@@ -768,6 +768,7 @@ GameObject:
   - component: {fileID: 1947530696924367395}
   - component: {fileID: 5070700848185112621}
   - component: {fileID: 7051121286376069881}
+  - component: {fileID: 1418960124772518377}
   m_Layer: 5
   m_Name: UI _AbilityCard
   m_TagString: Untagged
@@ -877,6 +878,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
   m_HorizontalFit: 0
   m_VerticalFit: 2
+--- !u!114 &1418960124772518377
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4007853590143050156}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f639e517896bb5942a500518649a0faa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  abilityName: {fileID: 65995283074313084}
+  abilitySubtitle: {fileID: 8048071228208664219}
+  abilityDescription: {fileID: 6306973470046444472}
+  outcome1: {fileID: 8395379392008341408}
+  outcome1Roll: {fileID: 1922224631056727544}
+  outcome1Description: {fileID: 2778652997312574749}
+  outcome2: {fileID: 8105128668184275867}
+  outcome2Roll: {fileID: 7040616237075295812}
+  outcome2Description: {fileID: 4154146273304217596}
+  outcome3: {fileID: 1946860720938137465}
+  outcome3Roll: {fileID: 4512538277069417901}
+  outcome3Description: {fileID: 7815187840863721784}
 --- !u!1 &4425708786876669485
 GameObject:
   m_ObjectHideFlags: 0

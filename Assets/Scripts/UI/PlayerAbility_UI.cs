@@ -5,6 +5,7 @@ using TMPro;
 public class PlayerAbility_UI : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI abilityName = default;
+    [SerializeField] private TextMeshProUGUI abilitySubtitle = default;
     [SerializeField] private TextMeshProUGUI abilityDescription = default;
     [Space]
     [SerializeField] private GameObject outcome1 = default;
@@ -22,6 +23,7 @@ public class PlayerAbility_UI : MonoBehaviour
     public void Setup(Ability ability)
     {
         abilityName.text = ability.Name;
+        abilitySubtitle.text = ability.Subtitle;
 
         abilityDescription.gameObject.SetActive(ability.HasDescription);
         abilityDescription.text = ability.Description;
