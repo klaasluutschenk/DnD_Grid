@@ -357,11 +357,12 @@ public class Manager_Input_2 : MonoBehaviour
 
     private void TooltipControls()
     {
-        if (Input.GetKey(KeyCode.Space) && highlightedTile != null)
+        if (Input.GetKeyDown(KeyCode.Space) && highlightedTile != null)
         {
             Manager_Tooltip.Instance.SetToolTip(highlightedTile);
         }
-        else
+        
+        if (Input.GetKeyUp(KeyCode.Space))
         {
             Manager_Tooltip.Instance.ClearTooltip();
         }

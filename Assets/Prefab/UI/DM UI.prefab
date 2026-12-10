@@ -1964,9 +1964,6 @@ MonoBehaviour:
   text_Name: {fileID: 7971048583952690787}
   text_Description: {fileID: 4539779773392536578}
   text_Team: {fileID: 0}
-  text_HealthPoints: {fileID: 6545606311055759679}
-  text_Armor: {fileID: 3800261273727321858}
-  text_Barrier: {fileID: 0}
   abilityContainer: {fileID: 5157638777313178563}
   abilityPrefab: {fileID: 954087513227197546, guid: 91f40fa249e4ef045a3016dc3c1474be, type: 3}
   StatContainer: {fileID: 0}
@@ -7965,8 +7962,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 40, y: 0}
+  m_SizeDelta: {x: -80, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &7742250444020714125
 GameObject:
@@ -8836,9 +8833,6 @@ MonoBehaviour:
   text_Name: {fileID: 2615637790406860717}
   text_Description: {fileID: 3341250550157923153}
   text_Team: {fileID: 613539416782786815}
-  text_HealthPoints: {fileID: 0}
-  text_Armor: {fileID: 0}
-  text_Barrier: {fileID: 0}
   abilityContainer: {fileID: 4386484311602829357}
   abilityPrefab: {fileID: 1418960124772518377, guid: 1dae6badefbe61e48be963900054bee8, type: 3}
   StatContainer: {fileID: 6573183494496810058}

@@ -12,15 +12,34 @@ public class Stat_UI : MonoBehaviour
 
     [SerializeField] private List<Stat_Data> data = new List<Stat_Data>();
 
-    public void Setup_Base(CharacterStat stat, int value)
+    public void Setup_Base(CharacterStat stat, int value, int maxValue = 0)
     {
         Stat_Data data = GetStatData(stat);
 
         text_Title.text = data.StatName;
 
-        if (stat == CharacterStat.HealthPoints)
+        if (maxValue > 0)
         {
-            text_Value.text = $"{value} / {value}";
+            text_Value.text = $"{value} / {maxValue}";
+        }
+        else
+        {
+            text_Value.text = value.ToString();
+        }
+
+        image_Icon.sprite = data.StatSprite;
+        image_Icon.color = data.StatColor;
+    }
+
+    public void Setup_Dynamic(CharacterStat stat, int value, int maxValue = 0)
+    {
+        Stat_Data data = GetStatData(stat);
+
+        text_Title.text = data.StatName;
+
+        if (maxValue > 0)
+        {
+            text_Value.text = $"{value} / {maxValue}";
         }
         else
         {
