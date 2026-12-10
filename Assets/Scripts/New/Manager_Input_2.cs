@@ -359,12 +359,12 @@ public class Manager_Input_2 : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Space) && highlightedTile != null)
         {
-            Manager_Tooltip.Instance.SetToolTip(highlightedTile);
+            Manager_Tooltip.Instance.StartToolTip(highlightedTile);
         }
         
         if (Input.GetKeyUp(KeyCode.Space))
         {
-            Manager_Tooltip.Instance.ClearTooltip();
+            Manager_Tooltip.Instance.EndTooltip();
         }
     }
 

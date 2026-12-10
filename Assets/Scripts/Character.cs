@@ -23,7 +23,7 @@ public class Character : Entity
     [Header("Base Stats")]
     public int HealthPoints;
     public int Armor;
-    public int Barier;
+    public int Barrier;
     public int Movement;
 
     [Header("Base Effects")]

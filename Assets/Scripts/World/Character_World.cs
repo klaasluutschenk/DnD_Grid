@@ -155,7 +155,7 @@ public class Character_World : World_Entity
 
         SetHP(character.HealthPoints);
         SetArmor(character.Armor);
-        SetBarrier(character.Barier);
+        SetBarrier(character.Barrier);
 
         ApplyBaseEffects();
 

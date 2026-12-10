@@ -1,8 +1,9 @@
-using UnityEngine;
-using UnityEngine.UI;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using UnityEngine;
+using UnityEngine.TextCore.Text;
+using UnityEngine.UI;
 
 public class CharacterInformationPanel : MonoBehaviour
 {
@@ -25,43 +26,78 @@ public class CharacterInformationPanel : MonoBehaviour
     private List<PlayerAbility_UI> activeAbilityUIs = new List<PlayerAbility_UI>();
     private List<Stat_UI> activeStatUIs = new List<Stat_UI>();
     private List<StatusEffect_UI> activeStatusEffectUIs = new List<StatusEffect_UI>();
-
     
-
     private void Awake()
     {
         Manager_Initative.OnTurnStart += OnTurnStart;
     }
 
+    private void OnDestroy()
+    {
+        Manager_Initative.OnTurnStart -= OnTurnStart;
+    }
+
     private void OnTurnStart(Initiative_Turn turn)
     {
-        SetupCharacter(turn.Record.Character);
+        RestorePanelToDefault();
     }
 
     public void RestorePanelToDefault()
     {
-        SetupCharacter(Manager_Initative.Instance.CurrentTurn.Record.Character);
+        if (Manager_Initative.Instance.CurrentTurn == null)
+        {
+            return;
+        }
+
+        Initiative_Record record = Manager_Initative.Instance.CurrentTurn.Record;
+
+        if (record == null || record.Character == null)
+        {
+            return;
+        }
+
+        CharacterPresentationData data = new()
+        {
+            CharacterSprite= record.Character.Sprite,
+            InitiativeColor = record.InitativeColor,
+            CharacterName = record.Character.Name,
+            CharacterDescription = record.Character.Description,
+            IsPlayerTeam = record.Character.IsPlayerTeam,
+            Abilities = record.Character.Abilities,
+            HPValue = record.Character.HealthPoints,
+            MaxHPValue = record.Character.HealthPoints,
+            Armor = record.Character.Armor,
+            Barrier = record.Character.Barrier,
+            PoisonValue = record.Character.Venom,
+            BurningValue = record.Character.Burn,
+            BleedingValue = record.Character.Bleed,
+            StunnedValue = record.Character.Stun,
+            SlowedValue = record.Character.Slowed,
+            RootedValue = record.Character.Root,
+            ReloadingValue = record.Character.Reload,
+            BlindedValue = record.Character.Blinded
+        };
+
+        SetupCharacter(data);
     }
 
-    public void SetupCharacter(Character character)
+    public void SetupCharacter(CharacterPresentationData characterPresentationData)
     {
-        Initiative_Record record = Manager_Initative.Instance.GetRecord(character);
+        image_UnitIcon.sprite = characterPresentationData.CharacterSprite;
+        image_UnitIcon.color = GetUnitIconColor(characterPresentationData.InitiativeColor);
+        image_InitiativeColor.color = characterPresentationData.InitiativeColor;
 
-        image_UnitIcon.sprite = character.Sprite;
-        image_UnitIcon.color = GetUnitIconColor(record.InitativeColor);
-        image_InitiativeColor.color = record.InitativeColor;
+        text_Name.text = characterPresentationData.CharacterName;
+        text_Description.text = characterPresentationData.CharacterDescription;
 
-        text_Name.text = character.Name;
-        text_Description.text = character.Description;
-
-        text_Team.text = character.IsPlayerTeam ? "Players" : "Enemies";
+        text_Team.text = characterPresentationData.IsPlayerTeam ? "Players" : "Enemies";
 
         // Abilities
 
         activeAbilityUIs.ForEach(ui => Destroy(ui.gameObject));
         activeAbilityUIs.Clear();
 
-        foreach (Ability ability in character.Abilities)
+        foreach (Ability ability in characterPresentationData.Abilities)
         {
             PlayerAbility_UI newUI = Instantiate(abilityPrefab, abilityContainer);
 
@@ -70,7 +106,7 @@ public class CharacterInformationPanel : MonoBehaviour
             activeAbilityUIs.Add(newUI);
         }
 
-        StartCoroutine(RefreshContainer());
+        RefreshContainer();
 
         // Stats
 
@@ -78,15 +114,15 @@ public class CharacterInformationPanel : MonoBehaviour
         activeStatUIs.Clear();
 
         Stat_UI hpUI = Instantiate(statPrefab, StatContainer);
-        hpUI.Setup_Base(CharacterStat.HealthPoints, character.HealthPoints, character.HealthPoints);
+        hpUI.Setup_Base(CharacterStat.HealthPoints, characterPresentationData.HPValue, characterPresentationData.MaxHPValue);
         activeStatUIs.Add(hpUI);
 
         Stat_UI armorUI = Instantiate(statPrefab, StatContainer);
-        armorUI.Setup_Base(CharacterStat.Armor, character.Armor);
+        armorUI.Setup_Base(CharacterStat.Armor, characterPresentationData.Armor);
         activeStatUIs.Add(armorUI);
 
         Stat_UI barrierUI = Instantiate(statPrefab, StatContainer);
-        barrierUI.Setup_Base(CharacterStat.Barrier, character.Barier);
+        barrierUI.Setup_Base(CharacterStat.Barrier, characterPresentationData.Barrier);
         activeStatUIs.Add(barrierUI);
 
         // Status Effects
@@ -94,168 +130,59 @@ public class CharacterInformationPanel : MonoBehaviour
         activeStatusEffectUIs.ForEach(ui => Destroy(ui.gameObject));
         activeStatusEffectUIs.Clear();
 
-        if (character.Venom > 0)
+        if (characterPresentationData.PoisonValue > 0)
         {
             StatusEffect_UI poisonUI = Instantiate(statusEffectPrefab, statusEffectContainer);
-            poisonUI.Setup_Base(StatusEffect.Poison, character.Venom);
+            poisonUI.Setup_Base(StatusEffect.Poison, characterPresentationData.PoisonValue);
             activeStatusEffectUIs.Add(poisonUI);
         }
 
-        if (character.Burn > 0)
+        if (characterPresentationData.BurningValue > 0)
         {
             StatusEffect_UI burningUI = Instantiate(statusEffectPrefab, statusEffectContainer);
-            burningUI.Setup_Base(StatusEffect.Burning, character.Burn);
+            burningUI.Setup_Base(StatusEffect.Burning, characterPresentationData.BurningValue);
             activeStatusEffectUIs.Add(burningUI);
         }
 
-        if (character.Bleed > 0)
+        if (characterPresentationData.BleedingValue > 0)
         {
             StatusEffect_UI bleedingUI = Instantiate(statusEffectPrefab, statusEffectContainer);
-            bleedingUI.Setup_Base(StatusEffect.Bleeding, character.Bleed);
+            bleedingUI.Setup_Base(StatusEffect.Bleeding, characterPresentationData.BleedingValue);
             activeStatusEffectUIs.Add(bleedingUI);
         }
 
-        if (character.Stun > 0)
+        if (characterPresentationData.StunnedValue > 0)
         {
             StatusEffect_UI stunUI = Instantiate(statusEffectPrefab, statusEffectContainer);
-            stunUI.Setup_Base(StatusEffect.Stun, character.Stun);
+            stunUI.Setup_Base(StatusEffect.Stun, characterPresentationData.StunnedValue);
             activeStatusEffectUIs.Add(stunUI);
         }
 
-        if (character.Slowed > 0)
+        if (characterPresentationData.SlowedValue > 0)
         {
             StatusEffect_UI slowedUI = Instantiate(statusEffectPrefab, statusEffectContainer);
-            slowedUI.Setup_Base(StatusEffect.Slowed, character.Slowed);
+            slowedUI.Setup_Base(StatusEffect.Slowed, characterPresentationData.SlowedValue);
             activeStatusEffectUIs.Add(slowedUI);
         }
 
-        if (character.Root > 0)
+        if (characterPresentationData.RootedValue > 0)
         {
             StatusEffect_UI rootedUI = Instantiate(statusEffectPrefab, statusEffectContainer);
-            rootedUI.Setup_Base(StatusEffect.Rooted, character.Root);
+            rootedUI.Setup_Base(StatusEffect.Rooted, characterPresentationData.RootedValue);
             activeStatusEffectUIs.Add(rootedUI);
         }
 
-        if (character.Reload > 0)
+        if (characterPresentationData.ReloadingValue > 0)
         {
             StatusEffect_UI reloadUI = Instantiate(statusEffectPrefab, statusEffectContainer);
-            reloadUI.Setup_Base(StatusEffect.Reloading, character.Reload);
+            reloadUI.Setup_Base(StatusEffect.Reloading, characterPresentationData.ReloadingValue);
             activeStatusEffectUIs.Add(reloadUI);
         }
 
-        if (character.Blinded > 0)
+        if (characterPresentationData.BlindedValue > 0)
         {
             StatusEffect_UI blindUI = Instantiate(statusEffectPrefab, statusEffectContainer);
-            blindUI.Setup_Base(StatusEffect.Blineded, character.Blinded);
-            activeStatusEffectUIs.Add(blindUI);
-        }
-    }
-
-    public void SetupCharacterDynamic(Character_World character_World)
-    {
-        Character character = character_World.Character;
-        Initiative_Record record = Manager_Initative.Instance.GetRecord(character);
-
-        image_UnitIcon.sprite = character.Sprite;
-        image_UnitIcon.color = GetUnitIconColor(record.InitativeColor);
-        image_InitiativeColor.color = record.InitativeColor;
-
-        text_Name.text = character.Name;
-        text_Description.text = character.Description;
-
-        text_Team.text = character.IsPlayerTeam ? "Players" : "Enemies";
-
-        // Abilities
-
-        activeAbilityUIs.ForEach(ui => Destroy(ui.gameObject));
-        activeAbilityUIs.Clear();
-
-        foreach (Ability ability in character.Abilities)
-        {
-            PlayerAbility_UI newUI = Instantiate(abilityPrefab, abilityContainer);
-
-            newUI.Setup(ability);
-
-            activeAbilityUIs.Add(newUI);
-        }
-
-        StartCoroutine(RefreshContainer());
-
-        // Stats
-
-        activeStatUIs.ForEach(ui => Destroy(ui.gameObject));
-        activeStatUIs.Clear();
-
-        Stat_UI hpUI = Instantiate(statPrefab, StatContainer);
-        hpUI.Setup_Base(CharacterStat.HealthPoints, (int)character_World.Health.StatValue, character.HealthPoints);
-        activeStatUIs.Add(hpUI);
-
-        Stat_UI armorUI = Instantiate(statPrefab, StatContainer);
-        armorUI.Setup_Base(CharacterStat.Armor, (int)character_World.Armor.StatValue);
-        activeStatUIs.Add(armorUI);
-
-        Stat_UI barrierUI = Instantiate(statPrefab, StatContainer);
-        barrierUI.Setup_Base(CharacterStat.Barrier, (int)character_World.Barrier.StatValue);
-        activeStatUIs.Add(barrierUI);
-
-        // Status Effects
-
-        activeStatusEffectUIs.ForEach(ui => Destroy(ui.gameObject));
-        activeStatusEffectUIs.Clear();
-
-        if (character_World.Poisoned.StatValue > 0)
-        {
-            StatusEffect_UI poisonUI = Instantiate(statusEffectPrefab, statusEffectContainer);
-            poisonUI.Setup_Base(StatusEffect.Poison, (int)character_World.Poisoned.StatValue);
-            activeStatusEffectUIs.Add(poisonUI);
-        }
-
-        if (character_World.Burning.StatValue > 0)
-        {
-            StatusEffect_UI burningUI = Instantiate(statusEffectPrefab, statusEffectContainer);
-            burningUI.Setup_Base(StatusEffect.Burning, (int)character_World.Burning.StatValue);
-            activeStatusEffectUIs.Add(burningUI);
-        }
-
-        if (character_World.Bleeding.StatValue > 0)
-        {
-            StatusEffect_UI bleedingUI = Instantiate(statusEffectPrefab, statusEffectContainer);
-            bleedingUI.Setup_Base(StatusEffect.Bleeding, (int)character_World.Bleeding.StatValue);
-            activeStatusEffectUIs.Add(bleedingUI);
-        }
-
-        if (character_World.Stunned.StatValue > 0)
-        {
-            StatusEffect_UI stunUI = Instantiate(statusEffectPrefab, statusEffectContainer);
-            stunUI.Setup_Base(StatusEffect.Stun, (int)character_World.Stunned.StatValue);
-            activeStatusEffectUIs.Add(stunUI);
-        }
-
-        if (character_World.Slowed.StatValue > 0)
-        {
-            StatusEffect_UI slowedUI = Instantiate(statusEffectPrefab, statusEffectContainer);
-            slowedUI.Setup_Base(StatusEffect.Slowed, (int)character_World.Slowed.StatValue);
-            activeStatusEffectUIs.Add(slowedUI);
-        }
-
-        if (character_World.Rooted.StatValue > 0)
-        {
-            StatusEffect_UI rootedUI = Instantiate(statusEffectPrefab, statusEffectContainer);
-            rootedUI.Setup_Base(StatusEffect.Rooted, (int)character_World.Rooted.StatValue);
-            activeStatusEffectUIs.Add(rootedUI);
-        }
-
-        if (character_World.Reloading.StatValue > 0)
-        {
-            StatusEffect_UI reloadUI = Instantiate(statusEffectPrefab, statusEffectContainer);
-            reloadUI.Setup_Base(StatusEffect.Reloading, (int)character_World.Reloading.StatValue);
-            activeStatusEffectUIs.Add(reloadUI);
-        }
-
-        if (character_World.Blinded.StatValue > 0)
-        {
-            StatusEffect_UI blindUI = Instantiate(statusEffectPrefab, statusEffectContainer);
-            blindUI.Setup_Base(StatusEffect.Blineded, (int)character_World.Blinded.StatValue);
+            blindUI.Setup_Base(StatusEffect.Blineded, characterPresentationData.BlindedValue);
             activeStatusEffectUIs.Add(blindUI);
         }
     }
@@ -266,8 +193,21 @@ public class CharacterInformationPanel : MonoBehaviour
         return (luminance > 0.8f) ? Color.black : Color.white;
     }
 
+    private Coroutine refreshRoutine = null;
+
+    private void RefreshContainer()
+    {
+        if (refreshRoutine != null)
+        {
+            StopCoroutine(refreshRoutine);
+            refreshRoutine = null;
+        }
+
+        refreshRoutine = StartCoroutine(RefreshContainerRoutine());
+    }
+
     // Very Hacky solution to circumvent the dynamic size breaking.
-    private IEnumerator RefreshContainer()
+    private IEnumerator RefreshContainerRoutine()
     {
         abilityContainer.gameObject.SetActive(false);
 
@@ -292,4 +232,32 @@ public class CharacterInformationPanel : MonoBehaviour
         abilityContainer.gameObject.SetActive(true);
     }
 
+}
+
+public class CharacterPresentationData
+{
+    public Sprite CharacterSprite;
+    public Color InitiativeColor;
+
+    public string CharacterName;
+    public string CharacterDescription;
+
+    public bool IsPlayerTeam;
+
+    public List<Ability> Abilities = new List<Ability>();
+
+    public int HPValue;
+    public int MaxHPValue;
+
+    public int Armor;
+    public int Barrier;
+
+    public int PoisonValue;
+    public int BurningValue;
+    public int BleedingValue;
+    public int StunnedValue;
+    public int SlowedValue;
+    public int RootedValue;
+    public int ReloadingValue;
+    public int BlindedValue;    
 }

@@ -20,7 +20,7 @@ public class Player_UI : MonoBehaviour
 
         healthValue.text = character.HealthPoints.ToString();
         armorValue.text = character.Armor.ToString();
-        barrierValue.text = character.Barier.ToString();
+        barrierValue.text = character.Barrier.ToString();
 
         foreach (Ability ability in character.Abilities)
         {
