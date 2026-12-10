@@ -223,6 +223,7 @@ GameObject:
   - component: {fileID: 5163370032359609997}
   - component: {fileID: 6455755683584114191}
   - component: {fileID: 206918788555383587}
+  - component: {fileID: 2312879964146571583}
   m_Layer: 5
   m_Name: Status Effect Card
   m_TagString: Untagged
@@ -289,3 +290,42 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &2312879964146571583
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4409195473648883150}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76034462ddc6ca5478e32e32ad7a669e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StatusEffect_UI
+  text_Value: {fileID: 9140397780826967698}
+  image_Icon: {fileID: 4933345686770967116}
+  data:
+  - StatusEffect: 0
+    StatusEffectSprite: {fileID: 21300000, guid: 7d80cd888ea64f34790e9b868942ed33, type: 3}
+    StatusEffectColor: {r: 0.21535873, g: 1, b: 0, a: 1}
+  - StatusEffect: 1
+    StatusEffectSprite: {fileID: 21300000, guid: 46bddb4ff48678243b8cef62e128a7ba, type: 3}
+    StatusEffectColor: {r: 1, g: 0.27450982, b: 0, a: 1}
+  - StatusEffect: 2
+    StatusEffectSprite: {fileID: 21300000, guid: e95a6df90c5fd124d85c8a177a07cf26, type: 3}
+    StatusEffectColor: {r: 1, g: 0, b: 0, a: 1}
+  - StatusEffect: 3
+    StatusEffectSprite: {fileID: 21300000, guid: 64374fed1c626e64c8af753d080202dc, type: 3}
+    StatusEffectColor: {r: 0.7292704, g: 0.4292453, b: 1, a: 1}
+  - StatusEffect: 4
+    StatusEffectSprite: {fileID: 21300000, guid: 6ea9869194451154fae93af0d7c50dcc, type: 3}
+    StatusEffectColor: {r: 0.4862745, g: 0.8745098, b: 1, a: 1}
+  - StatusEffect: 5
+    StatusEffectSprite: {fileID: 21300000, guid: 93c1df302f3466249962d533001e807e, type: 3}
+    StatusEffectColor: {r: 0, g: 0.6862745, b: 0.49019608, a: 1}
+  - StatusEffect: 6
+    StatusEffectSprite: {fileID: 21300000, guid: f4aaa7d9b1b47a5459d28e8cb9b25ac1, type: 3}
+    StatusEffectColor: {r: 0.7254902, g: 0.3529412, b: 0, a: 1}
+  - StatusEffect: 7
+    StatusEffectSprite: {fileID: 21300000, guid: 24088049d4e917d48a083ad00ba95004, type: 3}
+    StatusEffectColor: {r: 1, g: 0.427451, b: 0.6512624, a: 1}

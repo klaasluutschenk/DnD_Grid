@@ -13,14 +13,18 @@ public class CharacterInformationPanel : MonoBehaviour
     [SerializeField] private TextMeshProUGUI text_Description = default;
     [SerializeField] private TextMeshProUGUI text_Team = default;
 
-    [SerializeField] private TextMeshProUGUI text_HealthPoints = default;
-    [SerializeField] private TextMeshProUGUI text_Armor = default;
-    [SerializeField] private TextMeshProUGUI text_Barrier = default;
-
     [SerializeField] private Transform abilityContainer = default;
     [SerializeField] private PlayerAbility_UI abilityPrefab = default;
 
-    private List<PlayerAbility_UI> activeUIs = new List<PlayerAbility_UI>();
+    [SerializeField] private Transform StatContainer = default;
+    [SerializeField] private Stat_UI statPrefab = default;
+
+    [SerializeField] private Transform statusEffectContainer = default;
+    [SerializeField] private StatusEffect_UI statusEffectPrefab = default;
+
+    private List<PlayerAbility_UI> activeAbilityUIs = new List<PlayerAbility_UI>();
+    private List<Stat_UI> activeStatUIs = new List<Stat_UI>();
+    private List<StatusEffect_UI> activeStatusEffectUIs = new List<StatusEffect_UI>();
 
     private void Awake()
     {
@@ -45,13 +49,10 @@ public class CharacterInformationPanel : MonoBehaviour
 
         text_Team.text = character.IsPlayerTeam ? "Players" : "Enemies";
 
-        text_HealthPoints.text = $"{character.HealthPoints} / {character.HealthPoints}";
+        // Abilities
 
-        text_Armor.text = character.Armor.ToString();
-        text_Barrier.text = character.Barier.ToString();
-
-        activeUIs.ForEach(aUI => Destroy(aUI.gameObject));
-        activeUIs.Clear();
+        activeAbilityUIs.ForEach(ui => Destroy(ui.gameObject));
+        activeAbilityUIs.Clear();
 
         foreach (Ability ability in character.Abilities)
         {
@@ -59,10 +60,88 @@ public class CharacterInformationPanel : MonoBehaviour
 
             newUI.Setup(ability);
 
-            activeUIs.Add(newUI);
+            activeAbilityUIs.Add(newUI);
         }
 
         StartCoroutine(RefreshContainer());
+
+        // Stats
+
+        activeStatUIs.ForEach(ui => Destroy(ui.gameObject));
+        activeStatUIs.Clear();
+
+        Stat_UI hpUI = Instantiate(statPrefab, StatContainer);
+        hpUI.Setup_Base(CharacterStat.HealthPoints, character.HealthPoints);
+        activeStatUIs.Add(hpUI);
+
+        Stat_UI armorUI = Instantiate(statPrefab, StatContainer);
+        armorUI.Setup_Base(CharacterStat.Armor, character.Armor);
+        activeStatUIs.Add(armorUI);
+
+        Stat_UI barrierUI = Instantiate(statPrefab, StatContainer);
+        barrierUI.Setup_Base(CharacterStat.Barrier, character.Barier);
+        activeStatUIs.Add(barrierUI);
+
+        // Status Effects
+
+        activeStatusEffectUIs.ForEach(ui => Destroy(ui.gameObject));
+        activeStatusEffectUIs.Clear();
+
+        if (character.Venom > 0)
+        {
+            StatusEffect_UI poisonUI = Instantiate(statusEffectPrefab, statusEffectContainer);
+            poisonUI.Setup_Base(StatusEffect.Poison, character.Venom);
+            activeStatusEffectUIs.Add(poisonUI);
+        }
+
+        if (character.Burn > 0)
+        {
+            StatusEffect_UI burningUI = Instantiate(statusEffectPrefab, statusEffectContainer);
+            burningUI.Setup_Base(StatusEffect.Burning, character.Burn);
+            activeStatusEffectUIs.Add(burningUI);
+        }
+
+        if (character.Bleed > 0)
+        {
+            StatusEffect_UI bleedingUI = Instantiate(statusEffectPrefab, statusEffectContainer);
+            bleedingUI.Setup_Base(StatusEffect.Bleeding, character.Bleed);
+            activeStatusEffectUIs.Add(bleedingUI);
+        }
+
+        if (character.Stun > 0)
+        {
+            StatusEffect_UI stunUI = Instantiate(statusEffectPrefab, statusEffectContainer);
+            stunUI.Setup_Base(StatusEffect.Stun, character.Stun);
+            activeStatusEffectUIs.Add(stunUI);
+        }
+
+        if (character.Slowed > 0)
+        {
+            StatusEffect_UI slowedUI = Instantiate(statusEffectPrefab, statusEffectContainer);
+            slowedUI.Setup_Base(StatusEffect.Slowed, character.Slowed);
+            activeStatusEffectUIs.Add(slowedUI);
+        }
+
+        if (character.Root > 0)
+        {
+            StatusEffect_UI rootedUI = Instantiate(statusEffectPrefab, statusEffectContainer);
+            rootedUI.Setup_Base(StatusEffect.Rooted, character.Root);
+            activeStatusEffectUIs.Add(rootedUI);
+        }
+
+        if (character.Reload > 0)
+        {
+            StatusEffect_UI reloadUI = Instantiate(statusEffectPrefab, statusEffectContainer);
+            reloadUI.Setup_Base(StatusEffect.Reloading, character.Reload);
+            activeStatusEffectUIs.Add(reloadUI);
+        }
+
+        if (character.Blinded > 0)
+        {
+            StatusEffect_UI blindUI = Instantiate(statusEffectPrefab, statusEffectContainer);
+            blindUI.Setup_Base(StatusEffect.Blineded, character.Blinded);
+            activeStatusEffectUIs.Add(blindUI);
+        }
     }
 
     private Color GetUnitIconColor(Color color)
