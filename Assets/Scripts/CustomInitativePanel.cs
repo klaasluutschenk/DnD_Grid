@@ -4,6 +4,7 @@ using System.Collections.Generic;
 public class CustomInitativePanel : MonoBehaviour
 {
     [SerializeField] private CustomInitiativeUI CustomInitiativeUI_Prefab = default;
+    [SerializeField] private GameObject toggleContainer;
     [SerializeField] private Transform container;
 
     private List<CustomInitiativeUI> activePanels = new List<CustomInitiativeUI>();
@@ -23,7 +24,7 @@ public class CustomInitativePanel : MonoBehaviour
         activePanels.ForEach(ap => Destroy(ap.gameObject));
         activePanels.Clear();
 
-        container.gameObject.SetActive(true);
+        toggleContainer.SetActive(true);
 
         foreach (Initiative_Record record in records)
         {
@@ -46,7 +47,7 @@ public class CustomInitativePanel : MonoBehaviour
 
         if (activePanels.Count == 0)
         {
-            container.gameObject.SetActive(false);
+            toggleContainer.SetActive(false);
         }
     }
 }
