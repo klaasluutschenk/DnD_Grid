@@ -29,6 +29,14 @@ MonoBehaviour:
     Position: {x: -9.5, y: -0.5, z: -1}
   - Character: {fileID: 11400000, guid: febca0f2244f9d045999a753e5f654f0, type: 2}
     Position: {x: -6.5, y: 2.5, z: -1}
+  - Character: {fileID: 11400000, guid: a0eea5edb6a0a3c4c8ecbf7cc2cc5152, type: 2}
+    Position: {x: -5.5, y: -0.5, z: -1}
+  - Character: {fileID: 11400000, guid: 5112be58e98fb1049b26199bc05ac2bb, type: 2}
+    Position: {x: -4.5, y: -0.5, z: -1}
+  - Character: {fileID: 11400000, guid: 34de3d36a781e9140bb7bc1f12b40e73, type: 2}
+    Position: {x: -3.5, y: -0.5, z: -1}
+  - Character: {fileID: 11400000, guid: 20d44dc070afb8348bfdd65d050d8667, type: 2}
+    Position: {x: -2.5, y: -0.5, z: -1}
   - Character: {fileID: 11400000, guid: e2cc7a8279d39c1498ad549d3b5af181, type: 2}
     Position: {x: -6.5, y: 3.5, z: -1}
   - Character: {fileID: 11400000, guid: 521c70e756b99b44eb79a2b482a460df, type: 2}

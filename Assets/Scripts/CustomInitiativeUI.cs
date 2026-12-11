@@ -10,7 +10,8 @@ public class CustomInitiativeUI : MonoBehaviour
     public Action<CustomInitiativeUI> OnRemove;
 
     [SerializeField] private TextMeshProUGUI characterName = default;
-    [SerializeField] private Image characterSprite = default;
+    [SerializeField] private Image image_Sprite = default;
+    [SerializeField] private Image image_Initiative = default;
 
     [SerializeField] private InitiativeButton buttonPrefab = default;
     [SerializeField] private Transform buttonContainer = default;
@@ -22,7 +23,11 @@ public class CustomInitiativeUI : MonoBehaviour
         this.record = record;
 
         characterName.text = record.Character.Name;
-        characterSprite.sprite = record.Character.Sprite;
+
+        image_Sprite.sprite = record.Character.Sprite;
+        SetCharacterImageColor(record.InitativeColor);
+
+        image_Initiative.color = record.InitativeColor;
 
         SetupButtons();
     }
@@ -47,5 +52,11 @@ public class CustomInitiativeUI : MonoBehaviour
 
         OnTurnSet?.Invoke(customInitative);
         OnRemove?.Invoke(this);
+    }
+
+    private void SetCharacterImageColor(Color color)
+    {
+        float luminance = (0.299f * color.r) + (0.587f * color.g) + (0.114f * color.b);
+        image_Sprite.color = (luminance > 0.8f) ? Color.black : Color.white;
     }
 }
