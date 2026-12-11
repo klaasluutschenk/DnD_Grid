@@ -31,6 +31,8 @@ MonoBehaviour:
     Position: {x: -6.5, y: 2.5, z: -1}
   - Character: {fileID: 11400000, guid: e2cc7a8279d39c1498ad549d3b5af181, type: 2}
     Position: {x: -6.5, y: 3.5, z: -1}
+  - Character: {fileID: 11400000, guid: 521c70e756b99b44eb79a2b482a460df, type: 2}
+    Position: {x: -5.5, y: 3.5, z: -1}
   SpawnableCharacters:
   - {fileID: 11400000, guid: 521c70e756b99b44eb79a2b482a460df, type: 2}
   - {fileID: 11400000, guid: a0eea5edb6a0a3c4c8ecbf7cc2cc5152, type: 2}

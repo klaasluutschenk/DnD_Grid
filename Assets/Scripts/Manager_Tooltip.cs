@@ -67,7 +67,7 @@ public class Manager_Tooltip : MonoBehaviour
 
         Initiative_Record record = Manager_Initative.Instance.GetRecord(character.Character);
 
-        Color initativeColor = new Color(231, 31, 27);
+        Color initativeColor = new Color32(231, 31, 27, 255);
 
         if (record != null)
         {
