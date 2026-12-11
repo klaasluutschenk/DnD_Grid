@@ -64,7 +64,7 @@ MonoBehaviour:
   Barrier:
     Icon: {fileID: 0}
   Restoration:
-    Icon: {fileID: 0}
+    Icon: {fileID: 684429072615210416}
   Burning:
     Icon: {fileID: 1674402517448312488}
   Poisoned:

@@ -493,12 +493,22 @@ MonoBehaviour:
   - InputState: 12
     InputName: Spawning
     InputSprite: {fileID: 21300000, guid: c5f0f9780392f544aa4be560ee0c828e, type: 3}
-    InputShortcut: X
+    InputShortcut: Hold Z
     InputColor: {r: 0.9411765, g: 0.9411765, b: 0.9411765, a: 1}
   - InputState: 11
     InputName: Initiative
     InputSprite: {fileID: 21300000, guid: 7ea62cdfa62a2d34d9ef137e10fd0dfa, type: 3}
-    InputShortcut: Alt
+    InputShortcut: Hold Left Alt
+    InputColor: {r: 0.9411765, g: 0.9411765, b: 0.9411765, a: 1}
+  - InputState: 0
+    InputName: Movement
+    InputSprite: {fileID: 21300000, guid: f46bfe9107a33cc4788ff54f528f57be, type: 3}
+    InputShortcut: Hold Shift
+    InputColor: {r: 0.7254902, g: 0.3529412, b: 0, a: 1}
+  - InputState: 18
+    InputName: Tooltip
+    InputSprite: {fileID: 21300000, guid: 7ea62cdfa62a2d34d9ef137e10fd0dfa, type: 3}
+    InputShortcut: Hold Spacebar
     InputColor: {r: 0.9411765, g: 0.9411765, b: 0.9411765, a: 1}
   color_Default: {r: 0.21960784, g: 0.21960784, b: 0.21960784, a: 1}
   color_Highlight: {r: 0.28235295, g: 0.28235295, b: 0.28235295, a: 1}
