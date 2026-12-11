@@ -18,9 +18,6 @@ MonoBehaviour:
   EntitySize: 0
   IsPlayer: 0
   CustomInitiative: 0
-  IsMinion: 0
-  IsBig: 0
-  IsGiant: 0
   IsPlayerTeam: 0
   InitativeColor: {r: 0, g: 0, b: 0, a: 1}
   CombatPrepColor: {r: 0.03404235, g: 0.8018868, b: 0.11935844, a: 1}
@@ -29,7 +26,7 @@ MonoBehaviour:
   AdditionalInitiatives: 
   HealthPoints: 30
   Armor: 0
-  Barier: 20
+  Barrier: 20
   Movement: 5
   Bleed: 0
   Blinded: 0
