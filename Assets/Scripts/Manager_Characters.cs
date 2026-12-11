@@ -57,14 +57,14 @@ public class Manager_Characters : MonoBehaviour
     {
         Character_World newWorldCharacter = null;
 
-        if (character.IsMinion)
-            newWorldCharacter = Instantiate(character_World_Minion_Prefab, characterContainer);
-        else if(character.IsBig)
-            newWorldCharacter = Instantiate(character_World_Big_Prefab, characterContainer);
-        else if(character.IsGiant)
-            newWorldCharacter = Instantiate(character_World_Giant_Prefab, characterContainer);
-        else
-            newWorldCharacter = Instantiate(character_World_Prefab, characterContainer);
+        //if (character.IsMinion)
+        //    newWorldCharacter = Instantiate(character_World_Minion_Prefab, characterContainer);
+        //else if(character.IsBig)
+        //    newWorldCharacter = Instantiate(character_World_Big_Prefab, characterContainer);
+        //else if(character.IsGiant)
+        //    newWorldCharacter = Instantiate(character_World_Giant_Prefab, characterContainer);
+        //else
+        //    newWorldCharacter = Instantiate(character_World_Prefab, characterContainer);
 
         newWorldCharacter.gameObject.name = character.Name;
 

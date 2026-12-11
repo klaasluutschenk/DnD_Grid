@@ -125,5 +125,6 @@ public enum EntitySize
     Small = 1,
     Big = 2,
     Giant = 3,
-    Player
+    Player = 4,
+    Mini
 }

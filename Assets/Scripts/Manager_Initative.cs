@@ -10,6 +10,7 @@ public class Manager_Initative : MonoBehaviour
     public static Manager_Initative Instance;
 
     public static Action<List<Initiative_Turn>> OnInitiativeUpdated;
+    public static Action<List<Initiative_Record>> OnInitiativeRecordsUpdated;
     public static Action<Initiative_Turn> OnTurnStart;
     public static Action<Initiative_Turn> OnTurnEnd;
 
@@ -107,6 +108,7 @@ public class Manager_Initative : MonoBehaviour
         newRecord.UnitCount = 1;
 
         InitiativeEntries.Add(newRecord);
+        OnInitiativeRecordsUpdated?.Invoke(InitiativeEntries);
 
         if (character.CustomInitiative)
         {

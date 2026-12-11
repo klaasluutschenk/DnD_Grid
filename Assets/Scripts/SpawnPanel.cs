@@ -1,6 +1,8 @@
-using UnityEngine;
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.TextCore.Text;
 
 public class SpawnPanel : MonoBehaviour
 {
@@ -14,11 +16,15 @@ public class SpawnPanel : MonoBehaviour
     private void Awake()
     {
         Manager_Input_2.OnInitialized += OnInitialized;
+        Manager_Initative.OnInitiativeRecordsUpdated += OnInitiativeRecordsUpdated;
     }
 
     private void OnDestroy()
     {
         Manager_Input_2.OnInitialized -= OnInitialized;
+        Manager_Initative.OnInitiativeRecordsUpdated -= OnInitiativeRecordsUpdated;
+
+        RemoveUI();
 
         if (tool_Spawning == null)
         {
@@ -35,12 +41,12 @@ public class SpawnPanel : MonoBehaviour
 
         tool_Spawning.OnEntered += OnEntered;
         tool_Spawning.OnExited += OnExited;
+
+        SpawnUI();
     }
 
-    private void OnEntered()
+    private void SpawnUI()
     {
-        container.gameObject.SetActive(true);
-
         foreach (Character character in Manager_Encounter.Instance.CombatEncounter.SpawnableCharacters)
         {
             SpawnUI spawnUI = Instantiate(spawnUI_Prefab, prefabContainer);
@@ -52,10 +58,8 @@ public class SpawnPanel : MonoBehaviour
         }
     }
 
-    private void OnExited()
+    private void RemoveUI()
     {
-        container.gameObject.SetActive(false);
-
         foreach (SpawnUI spawnUI in activeSpawnUIs)
         {
             spawnUI.OnClicked -= OnClicked;
@@ -65,8 +69,49 @@ public class SpawnPanel : MonoBehaviour
         activeSpawnUIs.Clear();
     }
 
+    private void SetSelectedUI(Character character)
+    {
+        foreach (SpawnUI ui in activeSpawnUIs)
+        {
+            if (ui.Character == character)
+            {
+                ui.Select();
+            }
+            else
+            {
+                ui.Deselect();
+            }
+        }
+    }
+
+    private void OnInitiativeRecordsUpdated(List<Initiative_Record> records)
+    {
+        foreach (SpawnUI ui in activeSpawnUIs)
+        {
+            Initiative_Record record = records.Where(r => r.Character == ui.Character).FirstOrDefault();
+
+            if (record == null)
+            {
+                continue;
+            }
+
+            ui.SetInitiativeColor(record);
+        }
+    }
+
+    private void OnEntered()
+    {
+        container.gameObject.SetActive(true);
+    }
+
+    private void OnExited()
+    {
+        container.gameObject.SetActive(false);
+    }
+
     private void OnClicked(Character character)
     {
         Manager_Input_2.Instance.SetCharacterToSpawn(character);
+        SetSelectedUI(character);
     }
 }
