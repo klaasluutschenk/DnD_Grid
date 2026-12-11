@@ -271,6 +271,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2404991182054926492, guid: 9e4a249da1bc7244e906ef0528141331, type: 3}
+      propertyPath: m_Interactable
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2404991182054926492, guid: 9e4a249da1bc7244e906ef0528141331, type: 3}
+      propertyPath: m_Colors.m_DisabledColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2404991182054926492, guid: 9e4a249da1bc7244e906ef0528141331, type: 3}
+      propertyPath: m_Colors.m_DisabledColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2404991182054926492, guid: 9e4a249da1bc7244e906ef0528141331, type: 3}
+      propertyPath: m_Colors.m_DisabledColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2404991182054926492, guid: 9e4a249da1bc7244e906ef0528141331, type: 3}
+      propertyPath: m_Colors.m_DisabledColor.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2768556297672507030, guid: 9e4a249da1bc7244e906ef0528141331, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

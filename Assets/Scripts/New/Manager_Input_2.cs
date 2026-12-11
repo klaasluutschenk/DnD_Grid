@@ -206,65 +206,40 @@ public class Manager_Input_2 : MonoBehaviour
 
     private void ProcessControls()
     {
-        switch(inputState)
-        {
-            case InputState.Tooltip:
-                TooltipControls();
-                return;
-
-            case InputState.Movement:
-                MovementControls();
-                return;
-
-            case InputState.Initiative:
-                InitiativeControls();
-                return;
-
-            case InputState.CustomImage:
-                CustomImageControls();
-                return;
-
-            case InputState.Spawning:
-                SpawningControls();
-                return;
-        }
+        TooltipControls();
+        MovementControls();
+        InitiativeControls();
+        CustomImageControls();
+        SpawningControls();
 
         ProcessToolShortcuts();
     }
 
     private void ProcessToolShortcuts()
     {
-        if (inputState == InputState.Default)
+        if (Input.GetKeyDown(KeyCode.Space))
         {
-            if (Input.GetKeyDown(KeyCode.Space))
-            {
-                SetInputState(InputState.Tooltip);
-                return;
-            }
+            SetInputState(InputState.Tooltip);
+        }
 
-            if (Input.GetKeyDown(KeyCode.LeftShift))
-            {
-                SetInputState(InputState.Movement);
-                return;
-            }
+        if (Input.GetKeyDown(KeyCode.LeftShift))
+        {
+            SetInputState(InputState.Movement);
+        }
 
-            if (Input.GetKeyDown(KeyCode.Z))
-            {
-                ToggleInputState(InputState.Spawning);
-                return;
-            }
+        if (Input.GetKeyDown(KeyCode.Z))
+        {
+            ToggleInputState(InputState.Spawning);
+        }
 
-            if (Input.GetKeyDown(KeyCode.LeftAlt))
-            {
-                ToggleInputState(InputState.Initiative);
-                return;
-            }
+        if (Input.GetKeyDown(KeyCode.LeftAlt))
+        {
+            ToggleInputState(InputState.Initiative);
+        }
 
-            if (Input.GetKeyDown(KeyCode.RightAlt) && inputState == InputState.Default)
-            {
-                ToggleInputState(InputState.CustomImage);
-                return;
-            }
+        if (Input.GetKeyDown(KeyCode.RightAlt))
+        {
+            ToggleInputState(InputState.CustomImage);
         }
 
         EffectsControls();

@@ -40,6 +40,11 @@ public class ControlPanel_UI : MonoBehaviour
 
         Input_Data data = GetInputData(newInputState);
 
+        if (data == null)
+        {
+            return;
+        }
+
         text_Title.text = data.InputName;
 
         image_Icon.gameObject.SetActive(true);
