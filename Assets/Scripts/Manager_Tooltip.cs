@@ -67,10 +67,17 @@ public class Manager_Tooltip : MonoBehaviour
 
         Initiative_Record record = Manager_Initative.Instance.GetRecord(character.Character);
 
+        Color initativeColor = new Color(231, 31, 27);
+
+        if (record != null)
+        {
+            initativeColor = record.InitativeColor;
+        }
+
         CharacterPresentationData data = new()
         {
             CharacterSprite = character.Character.Sprite,
-            InitiativeColor = record.InitativeColor,
+            InitiativeColor = initativeColor,
             CharacterName = character.Character.Name,
             CharacterDescription = character.Character.Description,
             IsPlayerTeam = character.Character.IsPlayerTeam,

@@ -55,6 +55,8 @@ public class CombatPrepCharacter : MonoBehaviour
                 return 1.8f;
             case EntitySize.Giant:
                 return 2.8f;
+            case EntitySize.Mini:
+                return 0.6f;
         }
 
         return 0.8f;

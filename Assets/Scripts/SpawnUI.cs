@@ -43,10 +43,19 @@ public class SpawnUI : MonoBehaviour
         if (record == null)
         {
             image_Initiative.color = Color.black;
+            SetCharacterImageColor(Color.black);
             return;
         }
 
         image_Initiative.color = record.InitativeColor;
+
+        SetCharacterImageColor(record.InitativeColor);
+    }
+
+    private void SetCharacterImageColor(Color color)
+    {
+        float luminance = (0.299f * color.r) + (0.587f * color.g) + (0.114f * color.b);
+        image_Sprite.color = (luminance > 0.8f) ? Color.black : Color.white;
     }
 
     public void Select()
