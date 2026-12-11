@@ -1,12 +1,14 @@
-using UnityEngine;
-using System.Collections;
 using System;
+using System.Collections;
+using Unity.VisualScripting;
+using UnityEngine;
 
 public class Manager_Input_2 : MonoBehaviour
 {
     public static Manager_Input_2 Instance;
 
     public static Action OnInitialized;
+    public static Action<InputState> OnInputStateUpdated;
     public Tool_Spawning Tool_Spawning => tool_Spawning;
 
     private Tile highlightedTile;
@@ -28,6 +30,9 @@ public class Manager_Input_2 : MonoBehaviour
         Tile.OnTileExited -= OnTileExited;
         Tile.OnTileClicked -= OnTileClicked;
         Tile.OnTileClickedAlternate -= OnTileClickedAlternate;
+
+        ControlPanel_Button_UI.OnButtonClicked -= OnButtonClicked;
+        ControlPanel_UI.OnDefaultButtonClicked -= OnDefaultButtonClicked;
     }
 
     public Coroutine Initialize()
@@ -44,6 +49,9 @@ public class Manager_Input_2 : MonoBehaviour
         Tile.OnTileClicked += OnTileClicked;
         Tile.OnTileClickedAlternate += OnTileClickedAlternate;
 
+        ControlPanel_Button_UI.OnButtonClicked += OnButtonClicked;
+        ControlPanel_UI.OnDefaultButtonClicked += OnDefaultButtonClicked;
+
         Debug.Log("Input Loaded");
         OnInitialized?.Invoke();
 
@@ -59,7 +67,6 @@ public class Manager_Input_2 : MonoBehaviour
         }
 
         ProcessControls();
-        TooltipControls();
     }
 
     private void OnTileClicked(Tile tile)
@@ -141,6 +148,7 @@ public class Manager_Input_2 : MonoBehaviour
 
         EnterInputState(inputState);
 
+        OnInputStateUpdated?.Invoke(inputState);
         Manager_Cursor.Instance.SetCursor(inputState);
     }
 
@@ -158,6 +166,10 @@ public class Manager_Input_2 : MonoBehaviour
     {
         switch (state)
         {
+            case InputState.Tooltip:
+                Manager_Tooltip.Instance.EndTooltip();
+                break;
+
             case InputState.Movement:
                 tool_Movement.CancelSelection();
                 break;
@@ -172,16 +184,34 @@ public class Manager_Input_2 : MonoBehaviour
     {
         switch (state)
         {
+            case InputState.Tooltip:
+                Manager_Tooltip.Instance.StartToolTip(highlightedTile);
+                break;
+
             case InputState.Spawning:
                 tool_Spawning.Enter();
                 break;
         }
     }
 
+    private void OnDefaultButtonClicked()
+    {
+        ResetInputState();
+    }
+
+    private void OnButtonClicked(InputState newInputState)
+    {
+        SetInputState(newInputState);
+    }
+
     private void ProcessControls()
     {
         switch(inputState)
         {
+            case InputState.Tooltip:
+                TooltipControls();
+                return;
+
             case InputState.Movement:
                 MovementControls();
                 return;
@@ -206,6 +236,12 @@ public class Manager_Input_2 : MonoBehaviour
     {
         if (inputState == InputState.Default)
         {
+            if (Input.GetKeyDown(KeyCode.Space))
+            {
+                SetInputState(InputState.Tooltip);
+                return;
+            }
+
             if (Input.GetKeyDown(KeyCode.LeftShift))
             {
                 SetInputState(InputState.Movement);
@@ -238,14 +274,14 @@ public class Manager_Input_2 : MonoBehaviour
 
     private void MovementControls()
     {
-        if (Input.GetKeyUp(KeyCode.LeftShift) && inputState == InputState.Movement)
+        if (inputState != InputState.Movement)
         {
-            ResetInputState();
+            return;
         }
 
-        if (Input.GetMouseButtonDown(1) && inputState == InputState.Movement)
+        if (Input.GetKeyUp(KeyCode.LeftShift))
         {
-            tool_Movement.CancelSelection();
+            ResetInputState();
         }
     }
 
@@ -327,7 +363,12 @@ public class Manager_Input_2 : MonoBehaviour
 
     private void SpawningControls()
     {
-        if (Input.GetMouseButtonDown(1) && inputState == InputState.Spawning)
+        if (inputState != InputState.Spawning)
+        {
+            return;
+        }
+
+        if (Input.GetKeyUp(KeyCode.Z))
         {
             ResetInputState();
         }
@@ -342,6 +383,19 @@ public class Manager_Input_2 : MonoBehaviour
 
     #region Tooltip
 
+    private void TooltipControls()
+    {
+        if (inputState != InputState.Tooltip)
+        {
+            return;
+        }
+
+        if (Input.GetKeyUp(KeyCode.Space))
+        {
+            ResetInputState();
+        }
+    }
+
     private void OnTileEntered(Tile tile)
     {
         highlightedTile = tile;
@@ -355,26 +409,18 @@ public class Manager_Input_2 : MonoBehaviour
         }
     }
 
-    private void TooltipControls()
-    {
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            Manager_Tooltip.Instance.StartToolTip(highlightedTile);
-        }
-        
-        if (Input.GetKeyUp(KeyCode.Space))
-        {
-            Manager_Tooltip.Instance.EndTooltip();
-        }
-    }
-
     #endregion
 
     #region Initiative
 
     private void InitiativeControls()
     {
-        if (Input.GetKeyUp(KeyCode.LeftAlt) && inputState == InputState.Initiative)
+        if (inputState != InputState.Initiative)
+        {
+            return;
+        }
+
+        if (Input.GetKeyUp(KeyCode.LeftAlt))
         {
             ResetInputState();
         }
@@ -435,4 +481,6 @@ public enum InputState
     CustomImage = 14,
     SpellPierce = 15,
     ArmorPierce = 16,
+    Restoration = 17,
+    Tooltip = 18
 }

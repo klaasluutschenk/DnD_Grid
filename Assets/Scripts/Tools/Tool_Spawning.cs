@@ -29,7 +29,6 @@ public class Tool_Spawning
 
     public void Exit()
     {
-        selectedCharacter = null;
         OnExited?.Invoke();
     }
 
