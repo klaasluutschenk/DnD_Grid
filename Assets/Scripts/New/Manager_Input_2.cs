@@ -87,6 +87,7 @@ public class Manager_Input_2 : MonoBehaviour
             case InputState.TrueDamage:
             case InputState.SpellPierce:
             case InputState.ArmorPierce:
+            case InputState.Restoration:
                 int amount = Input.GetKey(KeyCode.LeftControl) ? 5 : 1;
 
                 tool_Effects.HandlePrimaryClick(tile, inputState, amount);
@@ -128,6 +129,7 @@ public class Manager_Input_2 : MonoBehaviour
             case InputState.TrueDamage:
             case InputState.SpellPierce:
             case InputState.ArmorPierce:
+            case InputState.Restoration:
                 int amount = Input.GetKey(KeyCode.LeftControl) ? 5 : 1;
 
                 tool_Effects.HandleAlternateClick(tile, inputState, amount);
@@ -329,6 +331,11 @@ public class Manager_Input_2 : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.O))
         {
             ToggleInputState(InputState.ArmorPierce);
+        }
+
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            ToggleInputState(InputState.Restoration);
         }
     }
 

@@ -93,7 +93,8 @@ public class Manager_Tooltip : MonoBehaviour
             SlowedValue = (int)character.Slowed.StatValue,
             RootedValue = (int)character.Rooted.StatValue,
             ReloadingValue = (int)character.Reloading.StatValue,
-            BlindedValue = (int)character.Blinded.StatValue
+            BlindedValue = (int)character.Blinded.StatValue,
+            RestorationValue = (int)character.Restoration.StatValue
         };
 
         characterInformationPanel.SetupCharacter(data, true);

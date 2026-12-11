@@ -27,6 +27,7 @@ public class Character_World : World_Entity
     public Stat Armor;
     public Stat Barrier;
 
+    public Stat Restoration;
     public Stat Burning;
     public Stat Poisoned;
     public Stat Bleeding;
@@ -137,6 +138,7 @@ public class Character_World : World_Entity
         Blinded.SetValue(0);
         Reloading.SetValue(0);
         Rooted.SetValue(0);
+        Restoration.SetValue(0);
     }
 
     private void SetupCharacter(Character character)
@@ -203,10 +205,16 @@ public class Character_World : World_Entity
         {
             ApplyVenom();
         }
+
+        for (int RestorationValue = 0; RestorationValue < character.Restoration; RestorationValue++)
+        {
+            ApplyRestoration();
+        }
     }
 
     private void StartTurn()
     {
+        HandleRestoration();
         HandleBurn();
         HandleVenom();
         HandleBleed();
@@ -219,6 +227,15 @@ public class Character_World : World_Entity
         CleanseSlowed();
         CleanseStunned();
         CleanseReload();
+    }
+
+    private void HandleRestoration()
+    {
+        if (!Restoration.StatActive)
+            return;
+
+        Heal(Restoration.StatValue);
+        ApplyRestoration(false);
     }
 
     private void HandleBurn()
@@ -440,6 +457,11 @@ public class Character_World : World_Entity
         SetBars();
     }
 
+    public void ApplyRestoration(bool apply = true)
+    {
+        Restoration.SetValue(apply ? Restoration.StatValue + 1 : Restoration.StatValue - 1);
+    }
+
     public void ApplyBleed(bool apply = true)
     {
         Bleeding.SetValue(apply ? Bleeding.StatValue + 1 : Bleeding.StatValue - 1);
@@ -483,6 +505,14 @@ public class Character_World : World_Entity
     #endregion
 
     #region Cleanse Effects
+
+    public void CleanseRestoration()
+    {
+        if (!Restoration.StatActive)
+            return;
+
+        ApplyRestoration(false);
+    }
 
     public void CleanseBleed()
     {

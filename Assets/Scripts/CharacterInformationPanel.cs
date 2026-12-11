@@ -91,7 +91,8 @@ public class CharacterInformationPanel : MonoBehaviour
             SlowedValue = record.Character.Slowed,
             RootedValue = record.Character.Root,
             ReloadingValue = record.Character.Reload,
-            BlindedValue = record.Character.Blinded
+            BlindedValue = record.Character.Blinded,
+            RestorationValue = record.Character.Restoration
         };
 
         SetupCharacter(data);
@@ -208,6 +209,13 @@ public class CharacterInformationPanel : MonoBehaviour
             blindUI.Setup_Base(StatusEffect.Blineded, characterPresentationData.BlindedValue);
             activeStatusEffectUIs.Add(blindUI);
         }
+
+        if (characterPresentationData.RestorationValue > 0)
+        {
+            StatusEffect_UI restorationUI = Instantiate(statusEffectPrefab, statusEffectContainer);
+            restorationUI.Setup_Base(StatusEffect.Restoration, characterPresentationData.RestorationValue);
+            activeStatusEffectUIs.Add(restorationUI);
+        }
     }
 
     private Color GetUnitIconColor(Color color)
@@ -256,5 +264,6 @@ public class CharacterPresentationData
     public int SlowedValue;
     public int RootedValue;
     public int ReloadingValue;
-    public int BlindedValue;    
+    public int BlindedValue;
+    public int RestorationValue;
 }

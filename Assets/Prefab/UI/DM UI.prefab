@@ -7309,28 +7309,18 @@ MonoBehaviour:
     InputColor: {r: 1, g: 0.427451, b: 0.6512624, a: 1}
   - InputState: 17
     InputName: Restoration
-    InputSprite: {fileID: 21300000, guid: 56b05e4f0bcc2e1428c9b9528e2da12d, type: 3}
-    InputShortcut: X
+    InputSprite: {fileID: 21300000, guid: 9367980497f86494e88408eac1fa274f, type: 3}
+    InputShortcut: E
     InputColor: {r: 0.956295, g: 1, b: 0, a: 1}
   - InputState: 12
     InputName: Spawning
     InputSprite: {fileID: 21300000, guid: c5f0f9780392f544aa4be560ee0c828e, type: 3}
-    InputShortcut: Hold Z
+    InputShortcut: X
     InputColor: {r: 0.9411765, g: 0.9411765, b: 0.9411765, a: 1}
   - InputState: 11
     InputName: Initiative
     InputSprite: {fileID: 21300000, guid: 7ea62cdfa62a2d34d9ef137e10fd0dfa, type: 3}
-    InputShortcut: Hold Alt
-    InputColor: {r: 0.9411765, g: 0.9411765, b: 0.9411765, a: 1}
-  - InputState: 0
-    InputName: Movement
-    InputSprite: {fileID: 21300000, guid: f46bfe9107a33cc4788ff54f528f57be, type: 3}
-    InputShortcut: Hold Shift
-    InputColor: {r: 0.7254902, g: 0.3529412, b: 0, a: 1}
-  - InputState: 18
-    InputName: Tooltip
-    InputSprite: {fileID: 21300000, guid: 7ea62cdfa62a2d34d9ef137e10fd0dfa, type: 3}
-    InputShortcut: Hold Spacebar
+    InputShortcut: Alt
     InputColor: {r: 0.9411765, g: 0.9411765, b: 0.9411765, a: 1}
   image_Icon: {fileID: 1338649699229414228}
   text_Title: {fileID: 8954188900469584945}

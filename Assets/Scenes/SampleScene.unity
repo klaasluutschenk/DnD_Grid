@@ -19374,6 +19374,8 @@ MonoBehaviour:
     CursorTexture: {fileID: 2800000, guid: d7402d70eef69f745b3de3121b1f7408, type: 3}
   - InputState: 16
     CursorTexture: {fileID: 2800000, guid: d7402d70eef69f745b3de3121b1f7408, type: 3}
+  - InputState: 17
+    CursorTexture: {fileID: 2800000, guid: bc6abf75a7722df40ae329f78633a6ac, type: 3}
 --- !u!1 &1479088792
 GameObject:
   m_ObjectHideFlags: 0

@@ -329,3 +329,6 @@ MonoBehaviour:
   - StatusEffect: 7
     StatusEffectSprite: {fileID: 21300000, guid: 24088049d4e917d48a083ad00ba95004, type: 3}
     StatusEffectColor: {r: 1, g: 0.427451, b: 0.6512624, a: 1}
+  - StatusEffect: 8
+    StatusEffectSprite: {fileID: 21300000, guid: 9367980497f86494e88408eac1fa274f, type: 3}
+    StatusEffectColor: {r: 0.956295, g: 1, b: 0, a: 1}

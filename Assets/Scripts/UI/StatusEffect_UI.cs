@@ -44,7 +44,8 @@ public enum StatusEffect
     Slowed = 4,
     Rooted = 5,
     Reloading = 6,
-    Blineded = 7
+    Blineded = 7,
+    Restoration = 8
 }
 
 [System.Serializable]

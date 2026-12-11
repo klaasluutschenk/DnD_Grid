@@ -32,6 +32,7 @@ public class Character : Entity
     public int Slowed;
     public int Stun;
     public int Venom;
+    public int Restoration;
 
     public List<Ability> Abilities;
 

@@ -59,6 +59,9 @@ public class Tool_Effects
             case InputState.ArmorPierce:
                 character_World.Damage(amount, false, true);
                 break;
+            case InputState.Restoration:
+                character_World.ApplyRestoration();
+                break;
             default:
                 break;
         }
@@ -107,6 +110,9 @@ public class Tool_Effects
                 break;
             case InputState.Venom:
                 character_World.CleanseVenom();
+                break;
+            case InputState.Restoration:
+                character_World.CleanseRestoration();
                 break;
             default:
                 break;
