@@ -235,7 +235,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0bea021da34d4464fb52a21bd2ce36e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  combatEncounterToLoad: {fileID: 11400000, guid: f79a188d337cf9846b40c7a1d03cc79e, type: 2}
+  combatEncounterToLoad: {fileID: 11400000, guid: 161fae453ea770a44af81a5169b3d4bc, type: 2}
 --- !u!1 &24905726
 GameObject:
   m_ObjectHideFlags: 0
@@ -3600,6 +3600,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 230499861}
+  - component: {fileID: 230499862}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
@@ -3622,6 +3623,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &230499862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 230499860}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8dd191c8267b33143bbaccb2fb37c232, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GridTest
+  width: 1000
+  height: 1000
 --- !u!1 &247250195
 GameObject:
   m_ObjectHideFlags: 0
@@ -6807,7 +6822,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2fe2fbc72a635f40afa539206bcf0b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  defaultCombatEncounter: {fileID: 11400000, guid: f79a188d337cf9846b40c7a1d03cc79e, type: 2}
+  defaultCombatEncounter: {fileID: 11400000, guid: 161fae453ea770a44af81a5169b3d4bc, type: 2}
   CharacterContainer: {fileID: 541926207}
   EntityContainer: {fileID: 95132400}
   CombatPrepCharacterPrefab: {fileID: 4024695701573059591, guid: 397d72db4db5dab48b529c5935dc03b6, type: 3}
@@ -8166,7 +8181,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: fefd94fd241e5434781b8447434bc927, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 73a82e6e995471544ac7c2ce2886ac9d, type: 3}
   m_Color: {r: 0.735849, g: 0.735849, b: 0.735849, a: 1}
   m_FlipX: 0
   m_FlipY: 0

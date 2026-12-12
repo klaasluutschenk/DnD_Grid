@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bd122d5571122a449e233422e04d423, type: 3}
+  m_Name: Ally Brawl 1
+  m_EditorClassIdentifier: 
+  Background: {fileID: 21300000, guid: 73a82e6e995471544ac7c2ce2886ac9d, type: 3}
+  DynamicBackground: {fileID: 0}
+  defaultDynamicBackgroundSpeed: {x: 0, y: 0}
+  BackgroundSizeModifier: 1
+  PhysicsObject: {fileID: 3826081070071633804, guid: d70a4e24dd7ef58428d5746d47456ab8, type: 3}
+  FogObject: {fileID: 0}
+  Characters:
+  - Character: {fileID: 11400000, guid: f0d24f83ac641f44c8aea0afa5070d28, type: 2}
+    Position: {x: -2.5, y: 3.5, z: -1}
+  SpawnableCharacters:
+  - {fileID: 11400000, guid: 521c70e756b99b44eb79a2b482a460df, type: 2}
+  - {fileID: 11400000, guid: a0eea5edb6a0a3c4c8ecbf7cc2cc5152, type: 2}
+  - {fileID: 11400000, guid: 78924a4ec5a8f35439ce0c486585f7de, type: 2}
+  - {fileID: 11400000, guid: 64ba991170abf124399de4a55b47a13f, type: 2}
+  - {fileID: 11400000, guid: 5fab61e35e607c04c8506098f353b618, type: 2}
+  - {fileID: 11400000, guid: b8540cd62c000dd48b8283c3bbb3b5d3, type: 2}
+  - {fileID: 11400000, guid: 016806f746e827546ad4783f7a0ebd45, type: 2}
+  - {fileID: 11400000, guid: e8908f8e1389c284c9309f79743dd59a, type: 2}
+  WorldEntities: []
