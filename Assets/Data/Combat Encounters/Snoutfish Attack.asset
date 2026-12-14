@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bd122d5571122a449e233422e04d423, type: 3}
+  m_Name: Snoutfish Attack
+  m_EditorClassIdentifier: 
+  Background: {fileID: 21300000, guid: 7905185f6f903e84691ef42c0ce51a8b, type: 3}
+  DynamicBackground: {fileID: 2800000, guid: 52372741748977f418f4ab52a1ea3c7f, type: 3}
+  defaultDynamicBackgroundSpeed: {x: 0.002, y: 0.005}
+  BackgroundSizeModifier: 1
+  PhysicsObject: {fileID: 3826081070071633804, guid: d2c728bf66f5d62429ebda77dcb0af9f, type: 3}
+  FogObject: {fileID: 0}
+  Characters:
+  - Character: {fileID: 11400000, guid: 6c2fc1158bcedee48a5628e90cc30ce7, type: 2}
+    Position: {x: -2.5, y: -0.5, z: -1}
+  - Character: {fileID: 11400000, guid: 5112be58e98fb1049b26199bc05ac2bb, type: 2}
+    Position: {x: -1.5, y: 0.5, z: -1}
+  - Character: {fileID: 11400000, guid: 769aaabf426fd034b9d95cd5221c889f, type: 2}
+    Position: {x: -0.5, y: -0.5, z: -1}
+  - Character: {fileID: 11400000, guid: d8f6cbf62666967438a24728419f40e3, type: 2}
+    Position: {x: -1.5, y: -1.5, z: -1}
+  - Character: {fileID: 11400000, guid: ce4e02ff561a3e84280e9e5b9167854c, type: 2}
+    Position: {x: -9.5, y: 2, z: -1}
+  - Character: {fileID: 11400000, guid: ce4e02ff561a3e84280e9e5b9167854c, type: 2}
+    Position: {x: -5.5, y: -2.5, z: -1}
+  - Character: {fileID: 11400000, guid: ce4e02ff561a3e84280e9e5b9167854c, type: 2}
+    Position: {x: 6.5, y: 0.5, z: -1}
+  - Character: {fileID: 11400000, guid: cfa1a9873680b644abcfc0851b754952, type: 2}
+    Position: {x: 5.5, y: 2.5, z: -1}
+  - Character: {fileID: 11400000, guid: cfa1a9873680b644abcfc0851b754952, type: 2}
+    Position: {x: -7.5, y: 2.5, z: -1}
+  - Character: {fileID: 11400000, guid: cfa1a9873680b644abcfc0851b754952, type: 2}
+    Position: {x: -3.5, y: 1.5, z: -1}
+  - Character: {fileID: 11400000, guid: cfa1a9873680b644abcfc0851b754952, type: 2}
+    Position: {x: 1.5, y: 2.5, z: -1}
+  - Character: {fileID: 11400000, guid: cfa1a9873680b644abcfc0851b754952, type: 2}
+    Position: {x: 4.5, y: -3.5, z: -1}
+  - Character: {fileID: 11400000, guid: a64a3eec30b19f24f90c2a69d68ea85d, type: 2}
+    Position: {x: 8.5, y: -1.5, z: -1}
+  - Character: {fileID: 11400000, guid: a64a3eec30b19f24f90c2a69d68ea85d, type: 2}
+    Position: {x: -8.5, y: -0.5, z: -1}
+  SpawnableCharacters:
+  - {fileID: 11400000, guid: 521c70e756b99b44eb79a2b482a460df, type: 2}
+  - {fileID: 11400000, guid: 769aaabf426fd034b9d95cd5221c889f, type: 2}
+  - {fileID: 11400000, guid: 6c2fc1158bcedee48a5628e90cc30ce7, type: 2}
+  - {fileID: 11400000, guid: 5112be58e98fb1049b26199bc05ac2bb, type: 2}
+  - {fileID: 11400000, guid: d8f6cbf62666967438a24728419f40e3, type: 2}
+  - {fileID: 11400000, guid: e37e7f0a5d7837345b4c0f281fb617e3, type: 2}
+  - {fileID: 11400000, guid: a64a3eec30b19f24f90c2a69d68ea85d, type: 2}
+  - {fileID: 11400000, guid: cfa1a9873680b644abcfc0851b754952, type: 2}
+  - {fileID: 11400000, guid: ce4e02ff561a3e84280e9e5b9167854c, type: 2}
+  WorldEntities:
+  - Entity: {fileID: 0}
+    Position: {x: 0, y: 0, z: 0}

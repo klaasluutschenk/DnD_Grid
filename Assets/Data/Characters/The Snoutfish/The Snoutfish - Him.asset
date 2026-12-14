@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 337912f8cb171484faa653a854864cf7, type: 3}
+  m_Name: The Snoutfish - Him
+  m_EditorClassIdentifier: 
+  Name: Him
+  Description: He is him
+  Sprite: {fileID: 21300000, guid: 3ea2ab3887181e8418c05c0dd77e1588, type: 3}
+  EntitySize: 3
+  IsPlayer: 0
+  CustomInitiative: 0
+  IsPlayerTeam: 0
+  InitativeColor: {r: 0, g: 0, b: 0, a: 1}
+  CombatPrepColor: {r: 0.03404235, g: 0.8018868, b: 0.11935844, a: 1}
+  HasNoInitiative: 0
+  initiative: 15
+  AdditionalInitiatives: 05000000
+  HealthPoints: 80
+  Armor: 20
+  Barrier: 0
+  Movement: 6
+  Bleed: 0
+  Blinded: 0
+  Burn: 0
+  Reload: 0
+  Root: 0
+  Slowed: 0
+  Stun: 0
+  Venom: 0
+  Restoration: 0
+  Abilities:
+  - {fileID: 11400000, guid: de0ea22d9ca6d3b4bacfd93e93048c8d, type: 2}
+  - {fileID: 11400000, guid: b5bc2b394e01722469c2e7834337d8d9, type: 2}
+  - {fileID: 11400000, guid: 674ec4e3e9bc3e04b973f7e1f67cb064, type: 2}
+  HasShip: 0

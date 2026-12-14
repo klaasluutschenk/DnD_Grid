@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee61d1f82d0e2224a93d4576de9fa4bb, type: 3}
+  m_Name: Ability_Active_HammerSnout
+  m_EditorClassIdentifier: 
+  Name: Tenderizing Hammer
+  HasSubtitle: 1
+  Subtitle: Melee Attack
+  HasDescription: 0
+  Description: Melee Attack
+  HasOutcome1: 1
+  Outcome1Roll: 0
+  Outcome1Description: 2 Damage
+  HasOutcome2: 1
+  Outcome2Roll: 1
+  Outcome2Description: '4 Damage
+
+    Knockback 2'
+  HasOutcome3: 1
+  Outcome3Roll: 2
+  Outcome3Description: '8 Damage
+
+    Knockback 4'
