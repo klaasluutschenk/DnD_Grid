@@ -16,6 +16,8 @@ public class GridTest : MonoBehaviour
     [SerializeField] private bool testOccupantPlacement;
     [SerializeField] private bool testOccupantMovement;
 
+    [SerializeField] private BattlefieldGridRenderer gridRenderer;
+
     private BattlefieldGrid grid;
 
     private void Start()
@@ -23,8 +25,10 @@ public class GridTest : MonoBehaviour
         Stopwatch stopwatch = Stopwatch.StartNew();
 
         grid = new BattlefieldGrid(width, height);
-
+        
         stopwatch.Stop();
+
+        gridRenderer.Initialize(grid);
 
         Debug.Log(
             $"Generated {width * height} Tiles in " +
@@ -70,6 +74,45 @@ public class GridTest : MonoBehaviour
         {
             TestOccupantMovement();
         }
+    }
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Q))
+        {
+            TestFStart();
+        }
+
+        if (Input.GetKeyDown(KeyCode.W))
+        {
+            TestFStop();
+        }
+    }
+
+    private void TestFStart()
+    {
+        for (int x = 1; x <= 3; x++)
+        {
+            for (int y = 1; y <= 3; y++)
+            {
+                grid.GetTile(new Vector2Int(x, y)).IsWalkable = false;
+            }
+        }
+
+        gridRenderer.Rebuild();
+    }
+
+    private void TestFStop()
+    {
+        for (int x = 1; x <= 3; x++)
+        {
+            for (int y = 1; y <= 3; y++)
+            {
+                grid.GetTile(new Vector2Int(x, y)).IsWalkable = true;
+            }
+        }
+
+        gridRenderer.Rebuild();
     }
 
     private void TestCoordinateConversion()

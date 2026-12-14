@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3bd122d5571122a449e233422e04d423, type: 3}
   m_Name: Ally Brawl 1
   m_EditorClassIdentifier: 
-  Background: {fileID: 21300000, guid: 73a82e6e995471544ac7c2ce2886ac9d, type: 3}
+  Background: {fileID: 21300000, guid: fefd94fd241e5434781b8447434bc927, type: 3}
   DynamicBackground: {fileID: 0}
   defaultDynamicBackgroundSpeed: {x: 0, y: 0}
   BackgroundSizeModifier: 1
