@@ -39,6 +39,8 @@ public class BattlefieldGridRenderer : MonoBehaviour
             return;
         }
 
+        mesh.Clear();
+
         if (float.IsNaN(lineThickness)
             || lineThickness <= 0f
             || lineThickness >= grid.CellSize)
@@ -179,10 +181,17 @@ public class BattlefieldGridRenderer : MonoBehaviour
     {
         int vertexIndex = vertices.Count;
 
-        vertices.Add(new Vector3(bottomLeft.x, bottomLeft.y + height, 0f));
-        vertices.Add(new Vector3(bottomLeft.x + width, bottomLeft.y + height, 0f));
-        vertices.Add(new Vector3(bottomLeft.x, bottomLeft.y, 0f));
-        vertices.Add(new Vector3(bottomLeft.x + width, bottomLeft.y, 0f));
+        vertices.Add(transform.InverseTransformPoint(
+            new Vector3(bottomLeft.x, bottomLeft.y + height, 0f)));
+
+        vertices.Add(transform.InverseTransformPoint(
+            new Vector3(bottomLeft.x + width, bottomLeft.y + height, 0f)));
+
+        vertices.Add(transform.InverseTransformPoint(
+            new Vector3(bottomLeft.x, bottomLeft.y, 0f)));
+
+        vertices.Add(transform.InverseTransformPoint(
+            new Vector3(bottomLeft.x + width, bottomLeft.y, 0f)));
 
         triangles.Add(vertexIndex);
         triangles.Add(vertexIndex + 1);
