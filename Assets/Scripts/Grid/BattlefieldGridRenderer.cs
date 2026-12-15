@@ -6,7 +6,7 @@ using UnityEngine.Rendering;
 [RequireComponent(typeof(MeshRenderer))]
 public class BattlefieldGridRenderer : MonoBehaviour
 {
-    public bool ShowInaccessibleTiles;// { get; private set; }
+    public bool ShowInaccessibleTiles { get; private set; }
 
     [SerializeField, Min(0.001f)]
     private float lineThickness = 0.02f;
@@ -39,7 +39,9 @@ public class BattlefieldGridRenderer : MonoBehaviour
             return;
         }
 
-        if (lineThickness <= 0f || lineThickness >= grid.CellSize)
+        if (float.IsNaN(lineThickness)
+            || lineThickness <= 0f
+            || lineThickness >= grid.CellSize)
         {
             Debug.LogError(
                 "Grid line thickness must be greater than zero " +
