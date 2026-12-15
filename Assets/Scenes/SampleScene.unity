@@ -3637,6 +3637,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GridTest
   width: 1000
   height: 1000
+  testCoordinates: 0
+  testConnectivity: 0
+  testFootprints: 0
+  testFootprintValidation: 0
+  testOccupantValidation: 0
+  testOccupantPlacement: 0
+  testOccupantMovement: 0
+  gridRenderer: {fileID: 0}
 --- !u!1 &247250195
 GameObject:
   m_ObjectHideFlags: 0
@@ -8179,7 +8187,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -20
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 73a82e6e995471544ac7c2ce2886ac9d, type: 3}
   m_Color: {r: 0.735849, g: 0.735849, b: 0.735849, a: 1}
