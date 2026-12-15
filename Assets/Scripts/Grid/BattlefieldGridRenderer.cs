@@ -21,6 +21,8 @@ public class BattlefieldGridRenderer : MonoBehaviour
     {
         this.grid = grid;
 
+        ConfigureRenderer();
+
         if (mesh == null)
         {
             mesh = new Mesh();
@@ -30,6 +32,24 @@ public class BattlefieldGridRenderer : MonoBehaviour
         }
 
         Rebuild();
+    }
+    private void ConfigureRenderer()
+    {
+        MeshRenderer meshRenderer = GetComponent<MeshRenderer>();
+
+        meshRenderer.sortingLayerName = "Default";
+        meshRenderer.sortingOrder = -10;
+
+        meshRenderer.shadowCastingMode = ShadowCastingMode.Off;
+        meshRenderer.receiveShadows = false;
+
+        meshRenderer.lightProbeUsage = LightProbeUsage.Off;
+        meshRenderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
+
+        meshRenderer.motionVectorGenerationMode =
+            MotionVectorGenerationMode.ForceNoMotion;
+
+        meshRenderer.allowOcclusionWhenDynamic = false;
     }
 
     public void Rebuild()
@@ -59,8 +79,6 @@ public class BattlefieldGridRenderer : MonoBehaviour
         GenerateVerticalEdges();
         GenerateHorizontalEdges();
         GenerateIntersections();
-
-        mesh.Clear();
 
         mesh.indexFormat = vertices.Count > 65535
             ? IndexFormat.UInt32

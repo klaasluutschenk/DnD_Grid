@@ -3591,60 +3591,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &230499860
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 230499861}
-  - component: {fileID: 230499862}
-  m_Layer: 0
-  m_Name: GameObject
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &230499861
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 230499860}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.41641, y: 3.297, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &230499862
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 230499860}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8dd191c8267b33143bbaccb2fb37c232, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GridTest
-  width: 1000
-  height: 1000
-  testCoordinates: 0
-  testConnectivity: 0
-  testFootprints: 0
-  testFootprintValidation: 0
-  testOccupantValidation: 0
-  testOccupantPlacement: 0
-  testOccupantMovement: 0
-  gridRenderer: {fileID: 0}
 --- !u!1 &247250195
 GameObject:
   m_ObjectHideFlags: 0
@@ -31449,5 +31395,4 @@ SceneRoots:
   - {fileID: 1169088051}
   - {fileID: 221540273}
   - {fileID: 1171810429}
-  - {fileID: 230499861}
   - {fileID: 213165048}
