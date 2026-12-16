@@ -1,7 +1,6 @@
 using System.Diagnostics;
 using UnityEngine;
 using Debug = UnityEngine.Debug;
-using System.Collections.Generic;
 
 public class GridTest : MonoBehaviour
 {
