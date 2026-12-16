@@ -119,6 +119,56 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &658106487
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 658106489}
+  - component: {fileID: 658106488}
+  m_Layer: 0
+  m_Name: Manager_Camera
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &658106488
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 658106487}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e225f150f8e79d54ea27daf2e9403df0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Manager_Camera
+  cameraObject: {fileID: 0}
+  camera2: {fileID: 0}
+  minZoom: 0
+  maxZoom: 0
+  sensitivity: 0
+  MoveSensitivity: 0
+--- !u!4 &658106489
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 658106487}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.36164, y: 0.45451, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &836480133
 GameObject:
   m_ObjectHideFlags: 0
@@ -204,8 +254,8 @@ MonoBehaviour:
   gridRenderer: {fileID: 1287913652}
   battlefieldPointer: {fileID: 836480134}
   logPerformance: 1
-  logHoveredTiles: 0
-  enableTerrainTesting: 0
+  logHoveredTiles: 1
+  enableTerrainTesting: 1
 --- !u!4 &1287913651
 Transform:
   m_ObjectHideFlags: 0
@@ -670,3 +720,4 @@ SceneRoots:
   - {fileID: 1287913651}
   - {fileID: 1524305377}
   - {fileID: 836480135}
+  - {fileID: 658106489}

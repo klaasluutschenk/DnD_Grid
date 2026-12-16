@@ -23,6 +23,16 @@ public class BattlefieldPointer : MonoBehaviour
         this.grid = grid;
     }
 
+    public GridTile GetCurrentTile()
+    {
+        if (!isActiveAndEnabled)
+        {
+            return null;
+        }
+
+        return ResolveHoveredTile();
+    }
+
     private void LateUpdate()
     {
         SetHoveredTile(ResolveHoveredTile());

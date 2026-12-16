@@ -79,20 +79,27 @@ public class GridTest : MonoBehaviour
             return;
         }
 
-        GridTile tile = battlefieldPointer.HoveredTile;
+        bool makeInaccessible = Input.GetKeyDown(KeyCode.Q);
+        bool makeAccessible = Input.GetKeyDown(KeyCode.W);
+
+        if (makeInaccessible == makeAccessible)
+        {
+            return;
+        }
+
+        GridTile tile = battlefieldPointer.GetCurrentTile();
 
         if (tile == null)
         {
             return;
         }
 
-        if (Input.GetKeyDown(KeyCode.Q) && tile.IsWalkable)
+        if (makeInaccessible && tile.IsWalkable)
         {
             tile.IsWalkable = false;
             RebuildRenderer();
         }
-
-        if (Input.GetKeyDown(KeyCode.W) && !tile.IsWalkable)
+        else if (makeAccessible && !tile.IsWalkable)
         {
             tile.IsWalkable = true;
             RebuildRenderer();
