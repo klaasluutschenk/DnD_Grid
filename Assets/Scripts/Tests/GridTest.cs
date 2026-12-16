@@ -80,7 +80,7 @@ public class GridTest : MonoBehaviour
         }
 
         bool makeInaccessible = Input.GetKeyDown(KeyCode.Q);
-        bool makeAccessible = Input.GetKeyDown(KeyCode.W);
+        bool makeAccessible = Input.GetKeyDown(KeyCode.E);
 
         if (makeInaccessible == makeAccessible)
         {

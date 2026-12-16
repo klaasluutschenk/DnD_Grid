@@ -147,13 +147,13 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e225f150f8e79d54ea27daf2e9403df0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Manager_Camera
-  cameraObject: {fileID: 0}
-  camera2: {fileID: 0}
-  minZoom: 0
-  maxZoom: 0
-  sensitivity: 0
-  MoveSensitivity: 0
+  m_EditorClassIdentifier: 
+  cameraObject: {fileID: 1301986673}
+  camera2: {fileID: 1301986672}
+  minZoom: 5
+  maxZoom: 15
+  sensitivity: 10
+  MoveSensitivity: 30
 --- !u!4 &658106489
 Transform:
   m_ObjectHideFlags: 0
