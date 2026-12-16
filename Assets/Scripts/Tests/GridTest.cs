@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using UnityEngine;
 using Debug = UnityEngine.Debug;
+using System.Collections.Generic;
 
 public class GridTest : MonoBehaviour
 {
@@ -14,12 +15,38 @@ public class GridTest : MonoBehaviour
 
     [Header("Components")]
     [SerializeField] private BattlefieldGridRenderer gridRenderer;
+    [SerializeField] private BattlefieldHighlightRenderer highlightRenderer;
+    [SerializeField] private BattlefieldOutlineRenderer outlineRenderer;
     [SerializeField] private BattlefieldPointer battlefieldPointer;
 
     [Header("Debug Settings")]
     [SerializeField] private bool logPerformance = true;
     [SerializeField] private bool logHoveredTiles;
     [SerializeField] private bool enableTerrainTesting;
+
+    [Header("Highlight Testing")]
+    [SerializeField] private bool enableHighlightTesting;
+
+    [SerializeField]
+    private Color storedAreaColor =
+        new Color(1f, 0.5f, 0f, 0.4f);
+
+    [SerializeField]
+    private Color movementColor =
+        new Color(0f, 1f, 0f, 0.4f);
+
+    [SerializeField]
+    private Color radiusColor =
+        new Color(0f, 0f, 1f, 0.4f);
+
+    [SerializeField]
+    private Color selectionColor =
+        new Color(1f, 1f, 0f, 0.4f);
+
+    private bool showStoredArea;
+    private bool showMovement;
+    private bool showRadius;
+    private bool showSelection;
 
     private BattlefieldGrid grid;
 
@@ -70,10 +97,22 @@ public class GridTest : MonoBehaviour
 
             battlefieldPointer.Initialize(grid);
         }
+
+        if (highlightRenderer != null)
+        {
+            highlightRenderer.Initialize(grid);
+        }
+
+        if (outlineRenderer != null)
+        {
+            outlineRenderer.Initialize(grid);
+        }
     }
 
     private void Update()
     {
+        TestHighlightInput();
+
         if (!enableTerrainTesting || battlefieldPointer == null)
         {
             return;
@@ -115,9 +154,14 @@ public class GridTest : MonoBehaviour
     }
 
     private void OnHoveredTileChanged(
-        GridTile previousTile,
-        GridTile currentTile)
+    GridTile previousTile,
+    GridTile currentTile)
     {
+        if (outlineRenderer != null)
+        {
+            outlineRenderer.SetOutline(currentTile?.Coordinates);
+        }
+
         if (!logHoveredTiles)
         {
             return;
@@ -138,6 +182,106 @@ public class GridTest : MonoBehaviour
         {
             battlefieldPointer.HoveredTileChanged -=
                 OnHoveredTileChanged;
+        }
+    }
+
+    private void TestHighlightInput()
+    {
+        if (!enableHighlightTesting || highlightRenderer == null)
+        {
+            return;
+        }
+
+        if (Input.GetKeyDown(KeyCode.Alpha1))
+        {
+            showStoredArea = !showStoredArea;
+
+            if (showStoredArea)
+            {
+                highlightRenderer.SetGroup(
+                    "Test.StoredArea",
+                    grid.GetFootprintCoordinates(
+                        new Vector2Int(1, 3), 3, 3),
+                    storedAreaColor,
+                    1
+                );
+            }
+            else
+            {
+                highlightRenderer.RemoveGroup("Test.StoredArea");
+            }
+        }
+
+        if (Input.GetKeyDown(KeyCode.Alpha2))
+        {
+            showMovement = !showMovement;
+
+            if (showMovement)
+            {
+                highlightRenderer.SetGroup(
+                    "Test.Movement",
+                    grid.GetFootprintCoordinates(
+                        new Vector2Int(2, 4), 2, 3),
+                    movementColor,
+                    2
+                );
+            }
+            else
+            {
+                highlightRenderer.RemoveGroup("Test.Movement");
+            }
+        }
+
+        if (Input.GetKeyDown(KeyCode.Alpha3))
+        {
+            showRadius = !showRadius;
+
+            if (showRadius)
+            {
+                highlightRenderer.SetGroup(
+                    "Test.Radius",
+                    grid.GetFootprintCoordinates(
+                        new Vector2Int(0, 2), 3, 2),
+                    radiusColor,
+                    3
+                );
+            }
+            else
+            {
+                highlightRenderer.RemoveGroup("Test.Radius");
+            }
+        }
+
+        if (Input.GetKeyDown(KeyCode.Alpha4))
+        {
+            showSelection = !showSelection;
+
+            if (showSelection)
+            {
+                highlightRenderer.SetGroup(
+                    "Test.Selection",
+                    new Vector2Int[]
+                    {
+                    new Vector2Int(2, 2)
+                    },
+                    selectionColor,
+                    4
+                );
+            }
+            else
+            {
+                highlightRenderer.RemoveGroup("Test.Selection");
+            }
+        }
+
+        if (Input.GetKeyDown(KeyCode.Alpha5))
+        {
+            highlightRenderer.ClearHighlights();
+
+            showStoredArea = false;
+            showMovement = false;
+            showRadius = false;
+            showSelection = false;
         }
     }
 }
