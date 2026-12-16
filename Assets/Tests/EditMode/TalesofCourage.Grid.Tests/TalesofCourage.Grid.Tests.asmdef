@@ -1,5 +1,5 @@
 {
-    "name": "TalesofCourage.Grid.Tests",
+    "name": "TalesOfCourage.Grid.Tests",
     "rootNamespace": "",
     "references": [
         "UnityEngine.TestRunner",

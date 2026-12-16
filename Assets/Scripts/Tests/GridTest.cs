@@ -86,13 +86,13 @@ public class GridTest : MonoBehaviour
             return;
         }
 
-        if (Input.GetKeyDown(KeyCode.Q))
+        if (Input.GetKeyDown(KeyCode.Q) && tile.IsWalkable)
         {
             tile.IsWalkable = false;
             RebuildRenderer();
         }
 
-        if (Input.GetKeyDown(KeyCode.W))
+        if (Input.GetKeyDown(KeyCode.W) && !tile.IsWalkable)
         {
             tile.IsWalkable = true;
             RebuildRenderer();

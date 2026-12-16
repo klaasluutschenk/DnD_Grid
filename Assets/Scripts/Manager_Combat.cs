@@ -94,7 +94,7 @@ public class Manager_Combat : MonoBehaviour
 
         defaultCombatEncounter.WorldEntities = combatEncounterEntities;
 
-#if unityed
+#if UNITY_EDITOR
 
         EditorUtility.SetDirty(defaultCombatEncounter);
         AssetDatabase.SaveAssetIfDirty(defaultCombatEncounter);
