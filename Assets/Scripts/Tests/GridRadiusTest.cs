@@ -153,7 +153,7 @@ public class GridRadiusTest : MonoBehaviour
         int direction = scroll > 0f ? 1 : -1;
 
         int newRadius = Mathf.Clamp(
-            radius + direction, 1, 20);
+            radius + direction, 0, 20);
 
         if (newRadius == radius)
         {
