@@ -26,6 +26,17 @@ public class GridRadiusTest : MonoBehaviour
     private const string PreviewIdentity =
         "Radius.Preview";
 
+    public const string StoredAreaPrefix =
+        "StoredArea.";
+
+    public bool IsRadiusActive =>
+        isActiveAndEnabled &&
+        grid != null &&
+        !requireFreshInput &&
+        Application.isFocused &&
+        Input.GetKey(KeyCode.R) &&
+        !Input.GetKey(KeyCode.LeftShift);
+
     private BattlefieldGrid grid;
     private BattlefieldPointer battlefieldPointer;
     private BattlefieldHighlightRenderer highlightRenderer;
@@ -328,7 +339,7 @@ public class GridRadiusTest : MonoBehaviour
 
     private string GetIdentity(StoredArea area)
     {
-        return $"StoredArea.{area.Id}";
+        return $"{StoredAreaPrefix}{area.Id}";
     }
 
     private void OnApplicationFocus(bool hasFocus)

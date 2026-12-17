@@ -48,7 +48,7 @@ public class GridTest : MonoBehaviour
     private bool showMovement;
     private bool showRadius;
     private bool showSelection;
-
+    private bool previousRadiusActive;
     private BattlefieldGrid grid;
 
     private void Start()
@@ -167,6 +167,26 @@ public class GridTest : MonoBehaviour
         }
     }
 
+    private void LateUpdate()
+    {
+        bool radiusActive =
+            radiusTest != null &&
+            radiusTest.IsRadiusActive;
+
+        if (radiusActive == previousRadiusActive)
+        {
+            return;
+        }
+
+        previousRadiusActive = radiusActive;
+
+        GridTile currentTile = battlefieldPointer != null
+            ? battlefieldPointer.GetCurrentTile()
+            : null;
+
+        UpdateHoverOutline(currentTile);
+    }
+
     private void RebuildRenderer()
     {
         if (gridRenderer != null)
@@ -202,6 +222,18 @@ public class GridTest : MonoBehaviour
 
     private void OnHoverFootprintChanged()
     {
+        bool hasMovementSelection =
+            movementTest != null &&
+            movementTest.isActiveAndEnabled &&
+            movementTest.HasMovementSelection;
+
+        if (highlightRenderer != null)
+        {
+            highlightRenderer.SetGroupFamilyVisible(
+                GridRadiusTest.StoredAreaPrefix,
+                !hasMovementSelection);
+        }
+
         GridTile currentTile = battlefieldPointer != null
             ? battlefieldPointer.GetCurrentTile()
             : null;
@@ -233,6 +265,15 @@ public class GridTest : MonoBehaviour
                 tile.Coordinates,
                 size.x,
                 size.y);
+
+            return;
+        }
+
+        // Radius Viewer targets individual Tiles.
+        if (radiusTest != null &&
+            radiusTest.IsRadiusActive)
+        {
+            outlineRenderer.SetOutline(tile.Coordinates);
 
             return;
         }

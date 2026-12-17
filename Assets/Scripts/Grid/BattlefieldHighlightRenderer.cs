@@ -39,6 +39,9 @@ public class BattlefieldHighlightRenderer : MonoBehaviour
     private readonly Dictionary<string, HighlightGroup>
         groups = new();
 
+    private readonly HashSet<string>
+    hiddenGroupPrefixes = new();
+
     private readonly Dictionary<Vector2Int, ResolvedHighlight>
         resolvedHighlights = new();
 
@@ -71,6 +74,7 @@ public class BattlefieldHighlightRenderer : MonoBehaviour
         }
 
         groups.Clear();
+        hiddenGroupPrefixes.Clear();
         resolvedHighlights.Clear();
         renderedHighlights.Clear();
         coordinateBuffer.Clear();
@@ -209,6 +213,39 @@ public class BattlefieldHighlightRenderer : MonoBehaviour
         ResolveHighlights();
     }
 
+    public void SetGroupFamilyVisible(
+        string prefix,
+        bool visible)
+    {
+        if (string.IsNullOrEmpty(prefix))
+        {
+            return;
+        }
+
+        bool changed = visible
+            ? hiddenGroupPrefixes.Remove(prefix)
+            : hiddenGroupPrefixes.Add(prefix);
+
+        if (changed)
+        {
+            ResolveHighlights();
+        }
+    }
+
+    private bool IsGroupVisible(string identity)
+    {
+        foreach (string prefix in hiddenGroupPrefixes)
+        {
+            if (identity.StartsWith(
+                prefix, System.StringComparison.Ordinal))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     #endregion
 
     #region Highlight Resolution
@@ -217,8 +254,15 @@ public class BattlefieldHighlightRenderer : MonoBehaviour
     {
         resolvedHighlights.Clear();
 
-        foreach (HighlightGroup group in groups.Values)
+        foreach (var entry in groups)
         {
+            if (!IsGroupVisible(entry.Key))
+            {
+                continue;
+            }
+
+            HighlightGroup group = entry.Value;
+
             foreach (Vector2Int coordinate in group.Coordinates)
             {
                 if (!resolvedHighlights.TryGetValue(
