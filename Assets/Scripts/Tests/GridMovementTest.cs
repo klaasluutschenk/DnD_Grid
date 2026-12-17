@@ -428,7 +428,7 @@ public class GridMovementTest : MonoBehaviour
             $"Reachable: {result.ReachableDestinations.Count} | " +
             $"Unreachable: {result.UnreachableDestinations.Count} | " +
             $"Blocked: {result.BlockedDestinations.Count}");
-            }
+    }
 
     private void MoveSelectedOccupant(GridTile tile)
     {
