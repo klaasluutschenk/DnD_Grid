@@ -110,6 +110,9 @@ public class GridTest : MonoBehaviour
 
         if (movementTest != null)
         {
+            movementTest.HoverFootprintChanged +=
+                OnHoverFootprintChanged;
+
             movementTest.Initialize(
                 grid,
                 battlefieldPointer,
@@ -169,13 +172,10 @@ public class GridTest : MonoBehaviour
     }
 
     private void OnHoveredTileChanged(
-    GridTile previousTile,
-    GridTile currentTile)
+        GridTile previousTile,
+        GridTile currentTile)
     {
-        if (outlineRenderer != null)
-        {
-            outlineRenderer.SetOutline(currentTile?.Coordinates);
-        }
+        UpdateHoverOutline(currentTile);
 
         if (!logHoveredTiles)
         {
@@ -191,12 +191,48 @@ public class GridTest : MonoBehaviour
         Debug.Log($"Hovered Tile: {currentTile.Coordinates}");
     }
 
+    private void OnHoverFootprintChanged()
+    {
+        GridTile currentTile = battlefieldPointer != null
+            ? battlefieldPointer.GetCurrentTile()
+            : null;
+
+        UpdateHoverOutline(currentTile);
+    }
+
+    private void UpdateHoverOutline(GridTile tile)
+    {
+        if (outlineRenderer == null)
+        {
+            return;
+        }
+
+        Vector2Int size = Vector2Int.one;
+
+        if (movementTest != null &&
+            movementTest.isActiveAndEnabled)
+        {
+            size = movementTest.HoverFootprintSize;
+        }
+
+        outlineRenderer.SetOutline(
+            tile?.Coordinates,
+            size.x,
+            size.y);
+    }
+
     private void OnDestroy()
     {
         if (battlefieldPointer != null)
         {
             battlefieldPointer.HoveredTileChanged -=
                 OnHoveredTileChanged;
+        }
+
+        if (movementTest != null)
+        {
+            movementTest.HoverFootprintChanged -=
+                OnHoverFootprintChanged;
         }
     }
 

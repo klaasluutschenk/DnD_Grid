@@ -19,6 +19,7 @@ public class BattlefieldOutlineRenderer : MonoBehaviour
     private Mesh mesh;
 
     private Vector2Int? outlinedTile;
+    private Vector2Int outlineSize = Vector2Int.one;
 
     public void Initialize(BattlefieldGrid grid)
     {
@@ -36,6 +37,7 @@ public class BattlefieldOutlineRenderer : MonoBehaviour
         }
 
         outlinedTile = null;
+        outlineSize = Vector2Int.one;
 
         Rebuild();
     }
@@ -59,25 +61,36 @@ public class BattlefieldOutlineRenderer : MonoBehaviour
         meshRenderer.allowOcclusionWhenDynamic = false;
     }
 
-    public void SetOutline(Vector2Int? coordinate)
+    public void SetOutline(
+        Vector2Int? coordinate,
+        int width = 1,
+        int height = 1)
     {
         if (grid == null)
         {
             return;
         }
 
-        if (coordinate.HasValue
-            && !grid.IsInBounds(coordinate.Value))
+        if (coordinate.HasValue &&
+            (!grid.IsInBounds(coordinate.Value) ||
+            width <= 0 ||
+            height <= 0))
         {
             coordinate = null;
         }
 
-        if (outlinedTile == coordinate)
+        Vector2Int size = coordinate.HasValue
+            ? new Vector2Int(width, height)
+            : Vector2Int.one;
+
+        if (outlinedTile == coordinate &&
+            outlineSize == size)
         {
             return;
         }
 
         outlinedTile = coordinate;
+        outlineSize = size;
 
         Rebuild();
     }
@@ -128,52 +141,51 @@ public class BattlefieldOutlineRenderer : MonoBehaviour
 
     private void GenerateOutline(Vector2Int coordinate)
     {
-        float size = grid.CellSize;
-        float halfSize = size / 2f;
+        float cellSize = grid.CellSize;
+        float halfSize = cellSize / 2f;
         float thickness = outlineThickness;
+
+        float width = outlineSize.x * cellSize;
+        float height = outlineSize.y * cellSize;
 
         Vector2 center = grid.GridToWorld(coordinate);
 
-        Vector2 bottomLeft = center - new Vector2(
-            halfSize,
-            halfSize
-        );
+        Vector2 bottomLeft = center + new Vector2(
+            -halfSize,
+            halfSize - height);
 
         Color32 color = outlineColor;
 
         // Bottom edge.
         AddQuad(
             bottomLeft,
-            size,
+            width,
             thickness,
-            color
-        );
+            color);
 
         // Top edge.
         AddQuad(
-            bottomLeft + new Vector2(0f, size - thickness),
-            size,
+            bottomLeft + new Vector2(
+                0f, height - thickness),
+            width,
             thickness,
-            color
-        );
+            color);
 
         // Left edge.
         AddQuad(
             bottomLeft + new Vector2(0f, thickness),
             thickness,
-            size - thickness * 2f,
-            color
-        );
+            height - thickness * 2f,
+            color);
 
         // Right edge.
         AddQuad(
             bottomLeft + new Vector2(
-                size - thickness,
+                width - thickness,
                 thickness),
             thickness,
-            size - thickness * 2f,
-            color
-        );
+            height - thickness * 2f,
+            color);
     }
 
     private void AddQuad(

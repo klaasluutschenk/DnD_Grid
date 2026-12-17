@@ -48,6 +48,15 @@ public class GridMovementTest : MonoBehaviour
 
     private GridOccupant selectedOccupant;
 
+    public Vector2Int HoverFootprintSize =>
+    selectedOccupant != null
+        ? new Vector2Int(
+            selectedOccupant.Width,
+            selectedOccupant.Height)
+        : Vector2Int.one;
+
+    public event System.Action HoverFootprintChanged;
+
     private int lastCalculatedMovement;
 
     private BattlefieldGrid grid;
@@ -372,6 +381,8 @@ public class GridMovementTest : MonoBehaviour
         selectedOccupant = tile.Occupant;
 
         RefreshMovement();
+
+        HoverFootprintChanged?.Invoke();
     }
 
     public void RefreshMovement()
@@ -460,6 +471,8 @@ public class GridMovementTest : MonoBehaviour
             highlightRenderer.RemoveGroup("Movement.Selection");
             highlightRenderer.RemoveGroup("Movement.Unreachable");
         }
+
+        HoverFootprintChanged?.Invoke();
     }
 
     private void OnApplicationFocus(bool hasFocus)
