@@ -13,10 +13,10 @@ public static class MovementCalculator
     };
 
     public static Dictionary<Vector2Int, int> CalculateDistances(
-    BattlefieldGrid grid,
-    GridOccupant occupant,
-    int movement,
-    Func<GridOccupant, bool> canPassThrough = null)
+        BattlefieldGrid grid,
+        GridOccupant occupant,
+        int movement,
+        Func<GridOccupant, bool> canPassThrough = null)
     {
         Dictionary<Vector2Int, int> distances =
             new Dictionary<Vector2Int, int>();
@@ -79,6 +79,78 @@ public static class MovementCalculator
         }
 
         return distances;
+    }
+
+    public static MovementResult CalculateMovement(
+    BattlefieldGrid grid,
+    GridOccupant occupant,
+    int movement,
+    Func<GridOccupant, bool> canPassThrough = null)
+    {
+        Dictionary<Vector2Int, int> distances =
+            CalculateDistances(
+                grid, occupant, movement, canPassThrough);
+
+        List<Vector2Int> reachableDestinations =
+            new List<Vector2Int>();
+
+        List<Vector2Int> blockedDestinations =
+            new List<Vector2Int>();
+
+        if (distances.Count == 0)
+        {
+            return new MovementResult(
+                distances,
+                reachableDestinations,
+                blockedDestinations);
+        }
+
+        Vector2Int start = occupant.Anchor.Value;
+
+        int minY = (int)Math.Max(
+            0L, (long)start.y - movement);
+
+        int maxY = (int)Math.Min(
+            grid.Height - 1L, (long)start.y + movement);
+
+        for (int y = minY; y <= maxY; y++)
+        {
+            int remaining = movement -
+                Mathf.Abs(y - start.y);
+
+            int minX = (int)Math.Max(
+                0L, (long)start.x - remaining);
+
+            int maxX = (int)Math.Min(
+                grid.Width - 1L, (long)start.x + remaining);
+
+            for (int x = minX; x <= maxX; x++)
+            {
+                Vector2Int coordinates = new Vector2Int(x, y);
+
+                GridTile tile = grid.GetTile(coordinates);
+
+                if (!tile.IsWalkable)
+                {
+                    continue;
+                }
+
+                if (distances.ContainsKey(coordinates) &&
+                    grid.CanPlaceOccupant(occupant, coordinates))
+                {
+                    reachableDestinations.Add(coordinates);
+                }
+                else
+                {
+                    blockedDestinations.Add(coordinates);
+                }
+            }
+        }
+
+        return new MovementResult(
+            distances,
+            reachableDestinations,
+            blockedDestinations);
     }
 
     public static bool CanTraverseStep(
