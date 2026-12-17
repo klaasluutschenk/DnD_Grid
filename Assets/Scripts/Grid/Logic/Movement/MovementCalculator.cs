@@ -82,10 +82,10 @@ public static class MovementCalculator
     }
 
     public static MovementResult CalculateMovement(
-    BattlefieldGrid grid,
-    GridOccupant occupant,
-    int movement,
-    Func<GridOccupant, bool> canPassThrough = null)
+        BattlefieldGrid grid,
+        GridOccupant occupant,
+        int movement,
+        Func<GridOccupant, bool> canPassThrough = null)
     {
         Dictionary<Vector2Int, int> distances =
             CalculateDistances(
