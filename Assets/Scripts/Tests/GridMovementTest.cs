@@ -47,6 +47,8 @@ public class GridMovementTest : MonoBehaviour
         new Color(1f, 0.5f, 0f, 0.4f);
 
     private GridOccupant selectedOccupant;
+    public bool HasMovementSelection =>
+    selectedOccupant != null;
 
     public Vector2Int HoverFootprintSize =>
     selectedOccupant != null
@@ -273,6 +275,8 @@ public class GridMovementTest : MonoBehaviour
             new TestUnit(renderer, spawnPlayerTeam));
 
         UpdateUnitTransform(occupant);
+
+        HoverFootprintChanged?.Invoke();
     }
 
     private void UpdateUnitTransform(GridOccupant occupant)
@@ -326,6 +330,8 @@ public class GridMovementTest : MonoBehaviour
         units.Remove(occupant);
 
         Destroy(unit.Renderer.gameObject);
+
+        HoverFootprintChanged?.Invoke();
     }
 
     private void HandleMovementInput()

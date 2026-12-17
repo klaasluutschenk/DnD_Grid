@@ -207,18 +207,42 @@ public class GridTest : MonoBehaviour
             return;
         }
 
-        Vector2Int size = Vector2Int.one;
-
-        if (movementTest != null &&
-            movementTest.isActiveAndEnabled)
+        if (tile == null)
         {
-            size = movementTest.HoverFootprintSize;
+            outlineRenderer.ClearOutline();
+            return;
         }
 
-        outlineRenderer.SetOutline(
-            tile?.Coordinates,
-            size.x,
-            size.y);
+        // Preview the selected character's destination.
+        if (movementTest != null &&
+            movementTest.isActiveAndEnabled &&
+            movementTest.HasMovementSelection)
+        {
+            Vector2Int size = movementTest.HoverFootprintSize;
+
+            outlineRenderer.SetOutline(
+                tile.Coordinates,
+                size.x,
+                size.y);
+
+            return;
+        }
+
+        // Outline the entire hovered character.
+        GridOccupant occupant = tile.Occupant;
+
+        if (occupant != null && occupant.IsPlaced)
+        {
+            outlineRenderer.SetOutline(
+                occupant.Anchor,
+                occupant.Width,
+                occupant.Height);
+
+            return;
+        }
+
+        // Default single-Tile outline.
+        outlineRenderer.SetOutline(tile.Coordinates);
     }
 
     private void OnDestroy()
