@@ -13,12 +13,17 @@ public sealed class MovementResult
     { get; }
 
     public IReadOnlyList<Vector2Int>
+        UnreachableDestinations
+    { get; }
+
+    public IReadOnlyList<Vector2Int>
         BlockedDestinations
     { get; }
 
     internal MovementResult(
         Dictionary<Vector2Int, int> traversalDistances,
         List<Vector2Int> reachableDestinations,
+        List<Vector2Int> unreachableDestinations,
         List<Vector2Int> blockedDestinations)
     {
         TraversalDistances =
@@ -27,6 +32,9 @@ public sealed class MovementResult
 
         ReachableDestinations =
             reachableDestinations.AsReadOnly();
+
+        UnreachableDestinations =
+            unreachableDestinations.AsReadOnly();
 
         BlockedDestinations =
             blockedDestinations.AsReadOnly();

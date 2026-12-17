@@ -82,16 +82,19 @@ public static class MovementCalculator
     }
 
     public static MovementResult CalculateMovement(
-        BattlefieldGrid grid,
-        GridOccupant occupant,
-        int movement,
-        Func<GridOccupant, bool> canPassThrough = null)
+    BattlefieldGrid grid,
+    GridOccupant occupant,
+    int movement,
+    Func<GridOccupant, bool> canPassThrough = null)
     {
         Dictionary<Vector2Int, int> distances =
             CalculateDistances(
                 grid, occupant, movement, canPassThrough);
 
         List<Vector2Int> reachableDestinations =
+            new List<Vector2Int>();
+
+        List<Vector2Int> unreachableDestinations =
             new List<Vector2Int>();
 
         List<Vector2Int> blockedDestinations =
@@ -102,6 +105,7 @@ public static class MovementCalculator
             return new MovementResult(
                 distances,
                 reachableDestinations,
+                unreachableDestinations,
                 blockedDestinations);
         }
 
@@ -135,14 +139,17 @@ public static class MovementCalculator
                     continue;
                 }
 
-                if (distances.ContainsKey(coordinates) &&
-                    grid.CanPlaceOccupant(occupant, coordinates))
+                if (!grid.CanPlaceOccupant(occupant, coordinates))
+                {
+                    blockedDestinations.Add(coordinates);
+                }
+                else if (distances.ContainsKey(coordinates))
                 {
                     reachableDestinations.Add(coordinates);
                 }
                 else
                 {
-                    blockedDestinations.Add(coordinates);
+                    unreachableDestinations.Add(coordinates);
                 }
             }
         }
@@ -150,6 +157,7 @@ public static class MovementCalculator
         return new MovementResult(
             distances,
             reachableDestinations,
+            unreachableDestinations,
             blockedDestinations);
     }
 

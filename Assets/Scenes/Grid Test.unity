@@ -119,6 +119,62 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &533009529
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 533009531}
+  - component: {fileID: 533009530}
+  m_Layer: 0
+  m_Name: GridMovementTest
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &533009530
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 533009529}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b2f93fb81b9c77418bc5e18b384acde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GridMovementTest
+  useAlleyWalls: 1
+  occupantSprite: {fileID: 21300000, guid: b73a0a89ca298f24bbfceab786c45438, type: 3}
+  playerTeamColor: {r: 0.2, g: 0.6, b: 1, a: 1}
+  enemyTeamColor: {r: 0.65, g: 0.2, b: 0.65, a: 1}
+  occupantScale: 0.7
+  spawnSize: 1
+  spawnPlayerTeam: 1
+  movement: 6
+  reachableColor: {r: 0, g: 1, b: 0, a: 0.4}
+  blockedColor: {r: 1, g: 0, b: 0, a: 0.4}
+  selectionColor: {r: 1, g: 1, b: 0, a: 0.4}
+  unreachableColor: {r: 1, g: 0.5, b: 0, a: 0.4}
+--- !u!4 &533009531
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 533009529}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &658106487
 GameObject:
   m_ObjectHideFlags: 0
@@ -360,11 +416,12 @@ MonoBehaviour:
   highlightRenderer: {fileID: 1686765664}
   outlineRenderer: {fileID: 875524807}
   battlefieldPointer: {fileID: 836480134}
+  movementTest: {fileID: 533009530}
   logPerformance: 1
   logHoveredTiles: 0
   enableTerrainTesting: 1
-  enableHighlightTesting: 1
-  storedAreaColor: {r: 1, g: 0.5, b: 0, a: 0.4}
+  enableHighlightTesting: 0
+  storedAreaColor: {r: 0.6509804, g: 0.2, b: 0.9019608, a: 0.4}
   movementColor: {r: 0, g: 1, b: 0, a: 0.4}
   radiusColor: {r: 0, g: 0, b: 1, a: 0.4}
   selectionColor: {r: 1, g: 1, b: 0, a: 0.4}
@@ -619,7 +676,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!212 &1524305376
 SpriteRenderer:
   serializedVersion: 3
@@ -933,6 +990,7 @@ SceneRoots:
   - {fileID: 1301986673}
   - {fileID: 1994516037}
   - {fileID: 1287913651}
+  - {fileID: 533009531}
   - {fileID: 1524305377}
   - {fileID: 658106489}
   - {fileID: 836480135}

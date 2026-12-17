@@ -17,6 +17,7 @@ public class GridTest : MonoBehaviour
     [SerializeField] private BattlefieldHighlightRenderer highlightRenderer;
     [SerializeField] private BattlefieldOutlineRenderer outlineRenderer;
     [SerializeField] private BattlefieldPointer battlefieldPointer;
+    [SerializeField] private GridMovementTest movementTest;
 
     [Header("Debug Settings")]
     [SerializeField] private bool logPerformance = true;
@@ -28,7 +29,7 @@ public class GridTest : MonoBehaviour
 
     [SerializeField]
     private Color storedAreaColor =
-        new Color(1f, 0.5f, 0f, 0.4f);
+        new Color(0.65f, 0.2f, 0.9f, 0.4f);
 
     [SerializeField]
     private Color movementColor =
@@ -106,6 +107,14 @@ public class GridTest : MonoBehaviour
         {
             outlineRenderer.Initialize(grid);
         }
+
+        if (movementTest != null)
+        {
+            movementTest.Initialize(
+                grid,
+                battlefieldPointer,
+                highlightRenderer);
+        }
     }
 
     private void Update()
@@ -132,7 +141,9 @@ public class GridTest : MonoBehaviour
             return;
         }
 
-        if (makeInaccessible && tile.IsWalkable)
+        if (makeInaccessible &&
+        tile.IsWalkable &&
+        !tile.IsOccupied)
         {
             tile.IsWalkable = false;
             RebuildRenderer();
@@ -149,6 +160,11 @@ public class GridTest : MonoBehaviour
         if (gridRenderer != null)
         {
             gridRenderer.Rebuild();
+        }
+
+        if (movementTest != null)
+        {
+            movementTest.RefreshMovement();
         }
     }
 

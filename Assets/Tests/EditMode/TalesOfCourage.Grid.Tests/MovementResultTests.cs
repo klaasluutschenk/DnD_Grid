@@ -44,6 +44,7 @@ public class MovementResultTests
             expectedCount, result.ReachableDestinations.Count);
 
         Assert.IsEmpty(result.BlockedDestinations);
+        Assert.IsEmpty(result.UnreachableDestinations);
     }
 
     [Test]
@@ -70,6 +71,9 @@ public class MovementResultTests
         CollectionAssert.DoesNotContain(
             result.ReachableDestinations, allyPosition);
 
+        CollectionAssert.DoesNotContain(
+            result.UnreachableDestinations, allyPosition);
+
         CollectionAssert.Contains(
             result.ReachableDestinations, destination);
     }
@@ -89,16 +93,20 @@ public class MovementResultTests
                 grid, occupant, 4);
 
         Assert.AreEqual(2, result.ReachableDestinations.Count);
-        Assert.AreEqual(3, result.BlockedDestinations.Count);
+        Assert.AreEqual(1, result.BlockedDestinations.Count);
+        Assert.AreEqual(2, result.UnreachableDestinations.Count);
 
         CollectionAssert.Contains(
             result.BlockedDestinations, new Vector2Int(2, 0));
 
         CollectionAssert.Contains(
-            result.BlockedDestinations, new Vector2Int(4, 0));
+            result.UnreachableDestinations, new Vector2Int(3, 0));
+
+        CollectionAssert.Contains(
+            result.UnreachableDestinations, new Vector2Int(4, 0));
 
         CollectionAssert.DoesNotContain(
-            result.BlockedDestinations, new Vector2Int(5, 0));
+            result.UnreachableDestinations, new Vector2Int(5, 0));
     }
 
     [Test]
@@ -116,10 +124,11 @@ public class MovementResultTests
                 grid, occupant, 1);
 
         CollectionAssert.Contains(
-            result.BlockedDestinations, target);
+            result.UnreachableDestinations, target);
 
         Assert.AreEqual(4, result.ReachableDestinations.Count);
-        Assert.AreEqual(1, result.BlockedDestinations.Count);
+        Assert.AreEqual(1, result.UnreachableDestinations.Count);
+        Assert.IsEmpty(result.BlockedDestinations);
     }
 
     [Test]
@@ -141,6 +150,9 @@ public class MovementResultTests
 
         CollectionAssert.DoesNotContain(
             result.BlockedDestinations, target);
+
+        CollectionAssert.DoesNotContain(
+            result.UnreachableDestinations, target);
 
         Assert.AreEqual(3, result.TraversalDistances[target]);
     }
@@ -164,6 +176,9 @@ public class MovementResultTests
 
         CollectionAssert.DoesNotContain(
             result.BlockedDestinations, target);
+
+        CollectionAssert.DoesNotContain(
+            result.UnreachableDestinations, target);
     }
 
     [Test]
@@ -182,6 +197,12 @@ public class MovementResultTests
 
         CollectionAssert.Contains(
             result.BlockedDestinations, target);
+
+        CollectionAssert.DoesNotContain(
+            result.ReachableDestinations, target);
+
+        CollectionAssert.DoesNotContain(
+            result.UnreachableDestinations, target);
     }
 
     [Test]
@@ -205,6 +226,12 @@ public class MovementResultTests
 
         CollectionAssert.Contains(
             result.BlockedDestinations, target);
+
+        CollectionAssert.DoesNotContain(
+            result.ReachableDestinations, target);
+
+        CollectionAssert.DoesNotContain(
+            result.UnreachableDestinations, target);
     }
 
     [Test]
@@ -221,6 +248,12 @@ public class MovementResultTests
 
         CollectionAssert.Contains(
             result.BlockedDestinations, target);
+
+        CollectionAssert.DoesNotContain(
+            result.ReachableDestinations, target);
+
+        CollectionAssert.DoesNotContain(
+            result.UnreachableDestinations, target);
     }
 
     [Test]
@@ -235,6 +268,7 @@ public class MovementResultTests
 
         Assert.AreEqual(3, result.ReachableDestinations.Count);
         Assert.IsEmpty(result.BlockedDestinations);
+        Assert.IsEmpty(result.UnreachableDestinations);
     }
 
     [Test]
@@ -255,7 +289,23 @@ public class MovementResultTests
         {
             CollectionAssert.DoesNotContain(
                 result.BlockedDestinations, coordinate);
+
+            CollectionAssert.DoesNotContain(
+                result.UnreachableDestinations, coordinate);
         }
+
+        foreach (Vector2Int coordinate in
+            result.UnreachableDestinations)
+        {
+            CollectionAssert.DoesNotContain(
+                result.BlockedDestinations, coordinate);
+        }
+
+        Assert.AreEqual(
+            25,
+            result.ReachableDestinations.Count +
+            result.UnreachableDestinations.Count +
+            result.BlockedDestinations.Count);
     }
 
     [Test]
@@ -270,5 +320,6 @@ public class MovementResultTests
         Assert.IsEmpty(result.TraversalDistances);
         Assert.IsEmpty(result.ReachableDestinations);
         Assert.IsEmpty(result.BlockedDestinations);
+        Assert.IsEmpty(result.UnreachableDestinations);
     }
 }
