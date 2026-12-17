@@ -111,6 +111,11 @@ public class GridMovementTest : MonoBehaviour
 
         ClearSelection();
 
+        if (Input.GetKey(KeyCode.R))
+        {
+            return;
+        }
+
         HandleSpawnSettings();
 
         if (Input.GetKey(KeyCode.Z) &&

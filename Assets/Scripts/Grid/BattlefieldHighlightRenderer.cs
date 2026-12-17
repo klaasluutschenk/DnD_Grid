@@ -157,6 +157,31 @@ public class BattlefieldHighlightRenderer : MonoBehaviour
         ResolveHighlights();
     }
 
+    public void SetGroupColor(
+        string identity,
+        Color32 color)
+    {
+        if (string.IsNullOrEmpty(identity))
+        {
+            return;
+        }
+
+        if (!groups.TryGetValue(
+            identity, out HighlightGroup group))
+        {
+            return;
+        }
+
+        if (group.Color.Equals(color))
+        {
+            return;
+        }
+
+        group.Color = color;
+
+        ResolveHighlights();
+    }
+
     public void RemoveGroup(string identity)
     {
         if (string.IsNullOrEmpty(identity))

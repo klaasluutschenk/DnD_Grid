@@ -18,6 +18,7 @@ public class GridTest : MonoBehaviour
     [SerializeField] private BattlefieldOutlineRenderer outlineRenderer;
     [SerializeField] private BattlefieldPointer battlefieldPointer;
     [SerializeField] private GridMovementTest movementTest;
+    [SerializeField] private GridRadiusTest radiusTest;
 
     [Header("Debug Settings")]
     [SerializeField] private bool logPerformance = true;
@@ -114,6 +115,14 @@ public class GridTest : MonoBehaviour
                 OnHoverFootprintChanged;
 
             movementTest.Initialize(
+                grid,
+                battlefieldPointer,
+                highlightRenderer);
+        }
+
+        if (radiusTest != null)
+        {
+            radiusTest.Initialize(
                 grid,
                 battlefieldPointer,
                 highlightRenderer);

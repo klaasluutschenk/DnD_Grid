@@ -15,6 +15,8 @@ public class Manager_Camera : MonoBehaviour
 
     [SerializeField] private float MoveSensitivity = default;
 
+    [SerializeField] private bool reserveRadiusShortcut;
+
     private float currentZoomPercentage = 1;
 
     private void Awake()
@@ -65,6 +67,12 @@ public class Manager_Camera : MonoBehaviour
 
     private void Zooming()
     {
+        if (reserveRadiusShortcut &&
+            Input.GetKey(KeyCode.R))
+        {
+            return;
+        }
+
         float currentZoom = camera2.orthographicSize;
         currentZoom += Input.GetAxis("Mouse ScrollWheel") * -sensitivity;
         currentZoom = Mathf.Clamp(currentZoom, minZoom, maxZoom);
