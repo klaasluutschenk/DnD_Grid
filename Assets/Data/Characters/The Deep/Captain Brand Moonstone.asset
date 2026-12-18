@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Name: Captain Brand Shaw
   Description: Captain of the Moonstone Navy
-  Sprite: {fileID: 21300000, guid: c1d0f02e726982a4092fe4bace1e1b13, type: 3}
+  Sprite: {fileID: 21300000, guid: 585ddfedbce23a54e9fbc75ca3741724, type: 3}
+  EntitySize: 0
   IsPlayer: 0
   CustomInitiative: 0
-  IsMinion: 1
   IsPlayerTeam: 1
   InitativeColor: {r: 0, g: 0, b: 0, a: 0}
   CombatPrepColor: {r: 0, g: 0, b: 0, a: 0}
@@ -26,10 +26,8 @@ MonoBehaviour:
   AdditionalInitiatives: 
   HealthPoints: 15
   Armor: 5
-  Barier: 0
+  Barrier: 0
   Movement: 6
-  Perception: 0
-  Dodge: 0
   Bleed: 0
   Blinded: 0
   Burn: 0
@@ -38,6 +36,8 @@ MonoBehaviour:
   Slowed: 0
   Stun: 0
   Venom: 0
+  Restoration: 0
   Abilities:
   - {fileID: 11400000, guid: 250ea2f37ae6cb441b8bf841e5d6cc2e, type: 2}
   - {fileID: 11400000, guid: 3f0279839a3c38d4284b80e0a8e8d0e3, type: 2}
+  HasShip: 0

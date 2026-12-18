@@ -14,13 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Name: Allan Johnson
   Description: 
-  Sprite: {fileID: 0}
+  Sprite: {fileID: 21300000, guid: dd5fe43c84c35e74a805d80b946e0976, type: 3}
   EntitySize: 4
   IsPlayer: 1
   CustomInitiative: 1
-  IsMinion: 0
-  IsBig: 0
-  IsGiant: 0
   IsPlayerTeam: 1
   InitativeColor: {r: 0, g: 0, b: 0, a: 0}
   CombatPrepColor: {r: 0, g: 0, b: 0, a: 0}
@@ -29,10 +26,8 @@ MonoBehaviour:
   AdditionalInitiatives: 
   HealthPoints: 24
   Armor: 4
-  Barier: 0
+  Barrier: 0
   Movement: 6
-  Perception: 0
-  Dodge: 0
   Bleed: 0
   Blinded: 0
   Burn: 0
@@ -41,5 +36,6 @@ MonoBehaviour:
   Slowed: 0
   Stun: 0
   Venom: 0
+  Restoration: 0
   Abilities: []
   HasShip: 0
