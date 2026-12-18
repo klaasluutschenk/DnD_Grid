@@ -9,7 +9,6 @@ public class CombatEncounter : ScriptableObject
     public Vector2 defaultDynamicBackgroundSpeed;
     public int BackgroundSizeModifier = 1;
     public GameObject PhysicsObject;
-    public GameObject FogObject;
 
     public List<CombatEncounter_Character> Characters;
     public List<Character> SpawnableCharacters;
