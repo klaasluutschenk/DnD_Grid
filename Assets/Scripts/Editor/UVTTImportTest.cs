@@ -21,26 +21,27 @@ public static class UVTTImportTest
 
         UVTTValidator.Validate(data);
 
-        UVTTPoint originalPoint = data.LineOfSight[0][0];
+        // Wall Segments
+        int segmentCount = UVTTWallExtractor.Extract(data).Count;
 
-        GridGeometryPoint convertedPoint =
-            UVTTCoordinateConverter.ToGridPoint(
-                originalPoint,
-                (int)data.Resolution.MapSize.Y
-            );
+        // Background Image
+        byte[] imageBytes = UVTTImageExtractor.Extract(data);
 
-        Debug.Log(
-            $"UVTT Point: ({originalPoint.X:F6}, {originalPoint.Y:F6})\n" +
-            $"Grid Point: ({convertedPoint.X:F6}, {convertedPoint.Y:F6})"
+        string outputPath = EditorUtility.SaveFilePanel(
+            "Save Extracted Background",
+            "",
+            Path.GetFileNameWithoutExtension(filePath),
+            "png"
         );
 
-        int segmentCount = 0;
-
-        foreach (UVTTPoint[] path in data.LineOfSight)
+        if (!string.IsNullOrEmpty(outputPath))
         {
-            segmentCount += Mathf.Max(0, path.Length - 1);
+            File.WriteAllBytes(outputPath, imageBytes);
+
+            AssetDatabase.Refresh();
         }
 
+        // Logging
         Debug.Log(
             $"UVTT Import: {Path.GetFileName(filePath)}\n" +
             $"Format: {data.Format}\n" +

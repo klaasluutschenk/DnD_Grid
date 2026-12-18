@@ -52,6 +52,8 @@ public static class UVTTValidator
             throw new InvalidDataException(
                 "Pixels per grid must be positive.");
         }
+
+        ValidateWallPaths(data);
     }
 
     private static bool IsValidDimension(double value)
@@ -59,5 +61,40 @@ public static class UVTTValidator
         return value > 0
             && value <= int.MaxValue
             && value == Math.Floor(value);
+    }
+
+    private static void ValidateWallPaths(UVTTData data)
+    {
+        if (data.LineOfSight == null)
+        {
+            throw new InvalidDataException(
+                "The UVTT wall paths are missing.");
+        }
+
+        for (int i = 0; i < data.LineOfSight.Length; i++)
+        {
+            UVTTPoint[] path = data.LineOfSight[i];
+
+            if (path == null || path.Length < 2)
+            {
+                throw new InvalidDataException(
+                    $"Wall path {i} contains fewer than two points.");
+            }
+
+            for (int j = 0; j < path.Length; j++)
+            {
+                UVTTPoint point = path[j];
+
+                if (point == null ||
+                    double.IsNaN(point.X) ||
+                    double.IsInfinity(point.X) ||
+                    double.IsNaN(point.Y) ||
+                    double.IsInfinity(point.Y))
+                {
+                    throw new InvalidDataException(
+                        $"Wall path {i} contains an invalid point at index {j}.");
+                }
+            }
+        }
     }
 }
