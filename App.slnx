@@ -3,4 +3,6 @@
   <Project Path="TalesOfCourage.Grid.Tests.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />
   <Project Path="TalesOfCourage.Grid.csproj" />
+  <Project Path="TalesOfCourage.UVTT.Editor.csproj" />
+  <Project Path="TalesOfCourage.UVTT.Editor.Tests.csproj" />
 </Solution>
