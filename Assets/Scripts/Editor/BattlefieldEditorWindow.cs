@@ -108,7 +108,19 @@ public class BattlefieldEditorWindow : EditorWindow
 
     private void DrawScene(SceneView sceneView)
     {
-        if (grid == null || Event.current.type != EventType.Repaint)
+        if (grid == null)
+        {
+            return;
+        }
+
+        if (Event.current.type == EventType.MouseMove ||
+            Event.current.type == EventType.KeyDown ||
+            Event.current.type == EventType.KeyUp)
+        {
+            sceneView.Repaint();
+        }
+
+        if (Event.current.type != EventType.Repaint)
         {
             return;
         }
@@ -127,6 +139,8 @@ public class BattlefieldEditorWindow : EditorWindow
         {
             DrawGeneratedWalls();
         }
+
+        DrawMousePreview();
     }
 
     private Vector3 GridPointToWorld(double x, double y)
@@ -206,5 +220,123 @@ public class BattlefieldEditorWindow : EditorWindow
                 }
             }
         }
+    }
+
+    private bool TryGetMouseGridPosition(out Vector2 position)
+    {
+        Ray ray = HandleUtility.GUIPointToWorldRay(
+            Event.current.mousePosition);
+
+        Plane plane = new Plane(
+            Vector3.forward, Vector3.zero);
+
+        if (!plane.Raycast(ray, out float distance))
+        {
+            position = default;
+            return false;
+        }
+
+        Vector3 worldPosition = ray.GetPoint(distance);
+
+        position =
+            ((Vector2)worldPosition - grid.Origin) / grid.CellSize;
+
+        return position.x >= 0 &&
+               position.x < grid.Width &&
+               position.y >= 0 &&
+               position.y < grid.Height;
+    }
+
+    private void DrawMousePreview()
+    {
+        if (!TryGetHoveredConnection(
+            out Vector2Int from, out Vector2Int to))
+        {
+            return;
+        }
+
+        using (new Handles.DrawingScope(
+            Event.current.control ? Color.white : Color.green))
+        {
+            if (from.x != to.x)
+            {
+                int x = Mathf.Max(from.x, to.x);
+
+                Handles.DrawLine(
+                    GridPointToWorld(x, from.y),
+                    GridPointToWorld(x, from.y + 1),
+                    4f);
+            }
+            else
+            {
+                int y = Mathf.Max(from.y, to.y);
+
+                Handles.DrawLine(
+                    GridPointToWorld(from.x, y),
+                    GridPointToWorld(from.x + 1, y),
+                    4f);
+            }
+        }
+    }
+
+    private bool TryGetHoveredConnection(
+        out Vector2Int from,
+        out Vector2Int to)
+    {
+        from = default;
+        to = default;
+
+        if (!TryGetMouseGridPosition(out Vector2 position))
+        {
+            return false;
+        }
+
+        from = Vector2Int.FloorToInt(position);
+        to = from;
+
+        Vector2 localPosition = position - from;
+
+        float closestDistance = Event.current.control
+            ? 0.25f
+            : float.PositiveInfinity;
+
+        ConsiderEdge(from, Vector2Int.left,
+            localPosition.x, ref to, ref closestDistance);
+
+        ConsiderEdge(from, Vector2Int.right,
+            1f - localPosition.x, ref to, ref closestDistance);
+
+        ConsiderEdge(from, Vector2Int.down,
+            localPosition.y, ref to, ref closestDistance);
+
+        ConsiderEdge(from, Vector2Int.up,
+            1f - localPosition.y, ref to, ref closestDistance);
+
+        return from != to;
+    }
+
+    private void ConsiderEdge(
+        Vector2Int tile,
+        Vector2Int direction,
+        float distance,
+        ref Vector2Int closestTile,
+        ref float closestDistance)
+    {
+        Vector2Int neighbor = tile + direction;
+
+        if (!grid.IsValidConnection(tile, neighbor) ||
+            distance >= closestDistance)
+        {
+            return;
+        }
+
+        if (Event.current.control &&
+            !grid.HasWall(tile, neighbor))
+        {
+            return;
+        }
+
+        closestDistance = distance;
+        closestTile = neighbor;
     }
 }
