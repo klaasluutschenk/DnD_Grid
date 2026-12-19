@@ -22,7 +22,15 @@ public static class UVTTImportTest
         UVTTValidator.Validate(data);
 
         // Wall Segments
-        int segmentCount = UVTTWallExtractor.Extract(data).Count;
+        var wallSegments = UVTTWallExtractor.Extract(data);
+
+        BattlefieldGrid grid = UVTTGridGenerator.Generate(
+            (int)data.Resolution.MapSize.X,
+            (int)data.Resolution.MapSize.Y,
+            wallSegments);
+
+        int segmentCount = wallSegments.Count;
+        int wallCount = CountWalls(grid);
 
         // Background Image
         byte[] imageBytes = UVTTImageExtractor.Extract(data);
@@ -54,7 +62,35 @@ public static class UVTTImportTest
             $"Wall Paths: {data.LineOfSight.Length}\n" +
             $"Wall Segments: {segmentCount}\n" +
             $"Portals: {data.Portals.Length}\n" +
+            $"Blocked Connections: {wallCount}\n" +
             $"Contains Image: {!string.IsNullOrEmpty(data.Image)}"
         );
+    }
+
+    private static int CountWalls(BattlefieldGrid grid)
+    {
+        int count = 0;
+
+        for (int x = 0; x < grid.Width; x++)
+        {
+            for (int y = 0; y < grid.Height; y++)
+            {
+                Vector2Int tile = new Vector2Int(x, y);
+
+                if (x + 1 < grid.Width &&
+                    grid.HasWall(tile, tile + Vector2Int.right))
+                {
+                    count++;
+                }
+
+                if (y + 1 < grid.Height &&
+                    grid.HasWall(tile, tile + Vector2Int.up))
+                {
+                    count++;
+                }
+            }
+        }
+
+        return count;
     }
 }

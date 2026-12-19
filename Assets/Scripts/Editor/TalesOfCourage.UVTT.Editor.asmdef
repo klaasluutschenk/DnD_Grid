@@ -1,7 +1,9 @@
 {
     "name": "TalesOfCourage.UVTT.Editor",
     "rootNamespace": "",
-    "references": [],
+    "references": [
+        "GUID:2b21bbe821544724ea6afe25a3304683"
+    ],
     "includePlatforms": [
         "Editor"
     ],
